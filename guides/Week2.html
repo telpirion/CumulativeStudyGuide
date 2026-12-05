@@ -11,7 +11,7 @@
 
 <meta name="author" content="Eric Schmidt" />
 
-<meta name="date" content="2026-11-25" />
+<meta name="date" content="2026-12-05" />
 
 <title>Week 2 Study Guide</title>
 
@@ -1481,7 +1481,7 @@ border-radius: 0px;
 
 <h1 class="title toc-ignore">Week 2 Study Guide</h1>
 <h4 class="author">Eric Schmidt</h4>
-<h4 class="date">2026-11-25</h4>
+<h4 class="date">2026-12-05</h4>
 
 </div>
 
@@ -1842,12 +1842,9 @@ dispersion_summary &lt;- data.frame(
 )
 
 print(dispersion_summary)</code></pre>
-<pre><code>##                    Dataset  Mean Range  IQR   MAD Pop_Variance Sample_Variance
-## 1   Top 15 US Exports ($B) 77.49 290.2 35.5 59.18      6795.15         7280.51
-## 2 Accounting Firm Partners 48.33  67.0 55.0 22.11       627.22          752.67
-##   Sample_StdDev Winsorized_Var CV_Pct
-## 1         85.33         202.42 110.11
-## 2         27.43         545.87  56.76</code></pre>
+<pre><code>##                    Dataset  Mean Range  IQR   MAD Pop_Variance Sample_Variance Sample_StdDev Winsorized_Var CV_Pct
+## 1   Top 15 US Exports ($B) 77.49 290.2 35.5 59.18      6795.15         7280.51         85.33         202.42 110.11
+## 2 Accounting Firm Partners 48.33  67.0 55.0 22.11       627.22          752.67         27.43         545.87  56.76</code></pre>
 <pre class="r"><code>chebyshev_bounds &lt;- sapply(c(2, 3), function(k) 1 - 1 / k^2)
 empirical_bounds &lt;- sapply(c(1, 2, 3), function(k) pnorm(k) - pnorm(-k))
 print(sprintf(&quot;Chebyshev min proportion (k=2, k=3): %.4f, %.4f&quot;, chebyshev_bounds[1], chebyshev_bounds[2]))</code></pre>
@@ -1972,12 +1969,9 @@ grouped_table &lt;- data.frame(
 )
 
 print(grouped_table)</code></pre>
-<pre><code>##                                Dataset Total_n Grouped_Mean Grouped_Median
-## 1 Canadian Unemployment (Ch. 3 Slides)      60       6.9333         7.1053
-## 2               Practice Problem 32-35      58       7.7241         7.7143
-##   Grouped_Mode Grouped_Variance Grouped_StdDev
-## 1            8           7.2497         2.6925
-## 2            9           7.5366         2.7453</code></pre>
+<pre><code>##                                Dataset Total_n Grouped_Mean Grouped_Median Grouped_Mode Grouped_Variance Grouped_StdDev
+## 1 Canadian Unemployment (Ch. 3 Slides)      60       6.9333         7.1053            8           7.2497         2.6925
+## 2               Practice Problem 32-35      58       7.7241         7.7143            9           7.5366         2.7453</code></pre>
 <hr />
 </div>
 <div id="measures-of-shape-outlier-detection" class="section level2">
@@ -2090,12 +2084,9 @@ print(sprintf(&quot;Wait Times Skewness S_k = %.4f&quot;, sk_wait))</code></pre>
 outlier_comparison$Outliers_Identified[outlier_comparison$Outliers_Identified == &quot;&quot;] &lt;- &quot;None (Masked)&quot;
 
 print(outlier_comparison)</code></pre>
-<pre><code>##                                   Method           Test_Metric
-## 1        Classic z-Score Rule (|z| &gt;= 2)       Max |z| = 1.897
-## 2 Tukey Boxplot Rule (Upper Inner Fence) Upper Fence = 62503.4
-##   Outliers_Identified
-## 1       None (Masked)
-## 2        1e+05, 1e+05</code></pre>
+<pre><code>##                                   Method           Test_Metric Outliers_Identified
+## 1        Classic z-Score Rule (|z| &gt;= 2)       Max |z| = 1.897       None (Masked)
+## 2 Tukey Boxplot Rule (Upper Inner Fence) Upper Fence = 62503.4        1e+05, 1e+05</code></pre>
 <hr />
 </div>
 <div id="measures-of-association-pearsons-correlation-coefficient" class="section level2">

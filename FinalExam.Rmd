@@ -1,0 +1,452 @@
+---
+title: "MSDS 401 Final Exam Study Guide & Practice Exam"
+subtitle: "Comprehensive Review of Weeks 1–9: Statistical Terms, Classical Inference & Bayesian Foundations"
+author: "Eric Schmidt"
+date: "`r Sys.Date()`"
+output-dir: guides
+knit: |
+  (function(input, ...) {
+    rmarkdown::render(
+      input,
+      output_dir = "guides",
+      ...
+    )
+  })
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: true
+    theme: readable
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+library(ggplot2)
+library(gridExtra)
+library(knitr)
+```
+
+# Final Exam Overview & Logistics
+
+The **MSDS 401 Final Exam** is a comprehensive, conceptual assessment covering material from **Weeks 1 through 9**, with a special emphasis on **classical statistical inference**.
+
+| Exam Attribute | Details |
+| :--- | :--- |
+| **Format** | 25 multiple-choice questions (1 point each, **25 points total**) |
+| **Time Limit** | **90 minutes**, completed in a single sitting (cannot pause and return later) |
+| **Resources Allowed** | **Open-book, open-notes** (no web resources may be consulted during the exam) |
+| **Scope** | Comprehensive across Weeks 1–9; emphasis on **classical inference** |
+| **Calculations / Coding** | **None** — there are no numerical calculations and no programs to write |
+
+* **Original Course Documents:**
+  * [MSDS 401 Final Exam Study Guide (`StudyGuide.pdf`)](../StudyGuide.pdf)
+  * [Practice Final Exam (`PracticeFinalExam.pdf`)](../PracticeFinalExam.pdf)
+
+---
+
+# Comprehensive Glossary of Statistical Terms
+
+Every term listed in the official MSDS 401 Final Exam Study Guide is defined below, grouped by topic and cross-referenced to the corresponding weekly module.
+
+## Probability & Events (Week 3)
+
+| Term | Definition & Key Conceptual Properties |
+| :--- | :--- |
+| **Event** | A subset of outcomes from a sample space $S$ (a single outcome or a collection of outcomes of a random experiment). |
+| **Joint Event** | An event that represents the simultaneous occurrence of two or more events, written as the intersection $A \cap B$ (both $A$ and $B$ occur). |
+| **Exhaustive Set of Events** | A collection of events $E_1, E_2, \dots, E_k$ whose union equals the entire sample space ($E_1 \cup E_2 \cup \dots \cup E_k = S$), so at least one of the events must occur. |
+| **Mutually Exclusive Events** | Events that cannot occur simultaneously ($A \cap B = \emptyset$, so $P(A \cap B) = 0$). If $A$ occurs, $B$ cannot occur. (Note: Two events with positive probability that are mutually exclusive are *not* independent.) |
+| **Independent Events** | Two events $A$ and $B$ where the occurrence of one does not change the probability of the other: $P(A \mid B) = P(A)$, $P(B \mid A) = P(B)$, and equivalently $P(A \cap B) = P(A)P(B)$. |
+| **Probability** | A numerical measure between $0$ and $1$ inclusive ($0 \le P(A) \le 1$) quantifying the likelihood that an event $A$ occurs. Sum of probabilities over all elementary outcomes in $S$ equals $1$. |
+| **Joint Probability** | The probability that two or more events occur together, denoted $P(A \cap B)$. By the general multiplication rule, $P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)$. |
+| **Conditional Probability** | The probability of event $A$ occurring given that event $B$ has already occurred: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ for $P(B) > 0$. |
+| **Bayes' Theorem** | A rule for revising (updating) prior probabilities in light of new evidence or current data: $P(A_i \mid B) = \frac{P(B \mid A_i)P(A_i)}{\sum_j P(B \mid A_j)P(A_j)}$. |
+
+## Sampling & Foundations (Weeks 1 & 4)
+
+| Term | Definition & Key Conceptual Properties |
+| :--- | :--- |
+| **Population** | The complete set of all individuals, items, measurements, or observations of interest in a study. |
+| **Population Parameter** | A numerical characteristic or summary measure of an entire population (typically unknown and fixed in classical inference), e.g., $\mu$, $\sigma$, $\sigma^2$, $p$, $\rho$, $\beta_1$. |
+| **Statistic** | A numerical characteristic computed from a sample (used to estimate a population parameter), e.g., $\bar{x}$, $s$, $s^2$, $\hat{p}$, $r$, $b_1$. |
+| **Random Sample** | A sample selected such that every individual (or every subset of size $n$ in a simple random sample) has a known, nonzero—and for SRS, equal—chance of selection, minimizing selection bias. |
+| **Sampling Distribution** | The probability distribution of a sample statistic (such as $\bar{x}$ or $\hat{p}$) across all possible random samples of a fixed size $n$ drawn from the same population. |
+| **Standard Error** | The standard deviation of a sampling distribution (e.g., $SE(\bar{x}) = \sigma / \sqrt{n}$ or $s / \sqrt{n}$). It measures the sample-to-sample variability of the statistic and decreases as $n$ increases. |
+| **Central Limit Theorem (CLT)** | States that for a sufficiently large sample size $n$ (commonly $n \ge 30$), the sampling distribution of the sample mean $\bar{x}$ is approximately normal with mean $\mu_{\bar{x}} = \mu$ and standard deviation $\sigma_{\bar{x}} = \sigma / \sqrt{n}$, regardless of the population's shape. |
+
+## Descriptive Statistics: Center, Spread & Position (Week 2)
+
+| Term | Definition & Key Conceptual Properties |
+| :--- | :--- |
+| **Mean** | The arithmetic average of observations ($\mu = \frac{1}{N}\sum x_i$ or $\bar{x} = \frac{1}{n}\sum x_i$). Sensitive to outliers; the sum of deviations from the mean is always zero: $\sum (x_i - \bar{x}) = 0$. |
+| **Trimmed Mean** | A robust measure of center computed after removing a specified percentage (e.g., 20%) of the smallest and largest ordered observations, reducing sensitivity to extreme values. |
+| **Median** | The middle value (50th percentile / $Q_2$) of an ordered dataset (or average of the two middle values when $n$ is even). Resistant to outliers and skewness. |
+| **Mode** | The most frequently occurring value in a dataset. A distribution can be unimodal, bimodal, multimodal, or have no mode. |
+| **Maximum** | The largest observed value in a dataset ($x_{(n)}$). |
+| **Minimum** | The smallest observed value in a dataset ($x_{(1)}$). |
+| **Percentile** | A measure of relative position such that at least $P\%$ of observations fall at or below the $P$-th percentile and at least $(100 - P)\%$ fall at or above it. |
+| **Quartile ($Q_1, Q_2, Q_3$)** | Values dividing ordered data into four equal parts: **First quartile ($Q_1$)** = 25th percentile; **Second quartile ($Q_2$)** = 50th percentile (median); **Third quartile ($Q_3$)** = 75th percentile. |
+| **Variance** | The average squared deviation from the mean ($\sigma^2 = \frac{1}{N}\sum(x_i - \mu)^2$; sample $s^2 = \frac{1}{n-1}\sum(x_i - \bar{x})^2$). Expressed in squared units; sensitive to outliers. |
+| **Standard Deviation** | The positive square root of variance ($\sigma = \sqrt{\sigma^2}$, $s = \sqrt{s^2}$). Measures spread in the original units of the data; strongly affected by outliers. |
+| **Range** | The simplest measure of dispersion: $\text{Range} = \text{Maximum} - \text{Minimum}$. Highly sensitive to extreme values. |
+| **Interquartile Range ($IQR$)** | The spread of the middle 50% of the data: $IQR = Q_3 - Q_1$. Resistant to outliers. |
+| **Outlier** | An observation that lies unusually far from the bulk of the data; under Tukey's fences, values below $Q_1 - 1.5 \cdot IQR$ or above $Q_3 + 1.5 \cdot IQR$. |
+| **Extreme Outlier** | Under Tukey's outer fences, an observation below $Q_1 - 3.0 \cdot IQR$ or above $Q_3 + 3.0 \cdot IQR$. |
+
+## Classical Inference & Hypothesis Testing (Weeks 5, 6, 7)
+
+| Term | Definition & Key Conceptual Properties |
+| :--- | :--- |
+| **Alpha Level ($\alpha$)** | The pre-specified significance level of a hypothesis test—the maximum tolerable probability of committing a **Type I error** ($P(\text{Reject } H_0 \mid H_0 \text{ is true})$). Also defines the confidence level $1 - \alpha$. |
+| **$p$-value** | The probability, assuming $H_0$ is true, of observing a test statistic at least as extreme as the one obtained from the sample data. Reject $H_0$ when $p\text{-value} \le \alpha$. |
+| **Statistical Significance** | A result is statistically significant at level $\alpha$ when the observed data provide sufficient evidence to reject $H_0$ ($p\text{-value} \le \alpha$), indicating the result is unlikely due to random sampling chance alone. (Not synonymous with practical importance.) |
+| **Type I Error** | Rejecting a true null hypothesis ($H_0$). Its probability is $\alpha$ ("false positive"). |
+| **Type II Error** | Failing to reject a false null hypothesis ($H_0$). Its probability is $\beta$ ("false negative"). |
+| **Power ($1 - \beta$)** | The probability of correctly rejecting a false null hypothesis: $\text{Power} = 1 - \beta = P(\text{Reject } H_0 \mid H_0 \text{ is false})$. Increases with larger $n$, larger $\alpha$, larger true effect size, or smaller $\sigma$. |
+| **Point Estimate** | A single numerical value computed from sample data used to estimate an unknown population parameter (e.g., $\bar{x}$ for $\mu$, $\hat{p}$ for $p$). |
+| **Interval Estimate (Confidence Interval)** | A range of plausible values $(\text{Lower Bound}, \text{Upper Bound}) = \text{Point Estimate} \pm \text{Margin of Error}$ constructed so that, in repeated sampling, $(1 - \alpha)100\%$ of such intervals contain the true population parameter. |
+| **Null Hypothesis ($H_0$)** | The baseline statement of no effect, no difference, or status quo assumed true until sample evidence contradicts it (always contains equality: $=$, $\le$, or $\ge$). |
+| **Alternative Hypothesis ($H_a$ or $H_1$)** | The competing claim the researcher seeks evidence to support. **Directional** (one-sided: $>$ or $<$) specifies a direction; **non-directional** (two-sided: $\ne$) tests for any difference. |
+| **Hypothesis Test (One- and Two-Tailed)** | A **one-tailed** test places the entire rejection region $\alpha$ in one tail of the sampling distribution (matching a directional $H_a$). A **two-tailed** test splits $\alpha$ equally ($\alpha / 2$ in each tail) to match a non-directional $H_a: \theta \ne \theta_0$. |
+
+## Regression & Correlation (Weeks 2, 8, 9)
+
+| Term | Definition & Key Conceptual Properties |
+| :--- | :--- |
+| **Covariance** | A measure of the joint linear variability of two variables ($\text{Cov}(X, Y) = \frac{1}{n-1}\sum(x_i - \bar{x})(y_i - \bar{y})$). Positive if they move together, negative if inversely; scale-dependent. |
+| **Correlation ($r$ / $\rho$)** | A dimensionless measure of the strength and direction of a **linear** relationship between two quantitative variables, bounded in $[-1, +1]$. |
+| **Response (Dependent) Variable ($Y$)** | The outcome variable being predicted or explained in a regression model. |
+| **Explanatory (Independent) Variable ($X$)** | The predictor variable(s) used to explain or forecast variation in the response variable $Y$. |
+| **Linear Regression** | A statistical method modeling the relationship between a response $Y$ and one or more explanatory variables $X$ via a linear equation ($\hat{y} = b_0 + b_1 x$ in simple regression). |
+| **Squared Correlation / Coefficient of Determination ($r^2$ or $R^2$)** | The proportion of total variation in the response variable $Y$ explained by the linear regression model ($R^2 = SSR / SST = 1 - SSE / SST$, bounded in $[0, 1]$). |
+| **Regression Coefficient ($\beta_j$ / $b_j$)** | The slope parameter representing the expected change in $Y$ for a one-unit increase in predictor $X_j$ (holding other predictors constant in multiple regression). $\beta_0$ ($b_0$) is the intercept. |
+| **Principle of Least Squares** | The estimation criterion for ordinary least squares (OLS) regression that chooses $b_0, b_1, \dots, b_k$ to minimize the **Sum of Squares of Error** $SSE = \sum_{i=1}^n (y_i - \hat{y}_i)^2$. |
+
+## Visualization & Distribution Shape (Weeks 1, 2, 4)
+
+| Term | Definition & Key Conceptual Properties |
+| :--- | :--- |
+| **Histogram** | A bar-like display of a continuous variable's frequency (or density) distribution across contiguous class intervals; reveals center, spread, modality, and skewness. |
+| **Box Plot** | A five-number-summary display ($\text{Min}, Q_1, \text{Median}, Q_3, \text{Max}$) with a box spanning $IQR = Q_3 - Q_1$, whiskers extending to non-outlier extremes, and individual points for outliers. |
+| **Scatter Plot** | A two-dimensional plot of paired observations $(x_i, y_i)$ used to inspect linear/nonlinear association, direction, strength, and bivariate outliers. |
+| **Q-Q Plot** | A quantile-quantile plot comparing sample quantiles against theoretical quantiles (typically Normal). Points falling closely along a straight diagonal line support normality. |
+| **Skewness** | A measure of distributional asymmetry. **Right-skewed** (positive): long right tail, $\text{mean} > \text{median}$. **Left-skewed** (negative): long left tail, $\text{mean} < \text{median}$. **Symmetric**: skewness $= 0$, $\text{mean} \approx \text{median}$. |
+| **Kurtosis** | A measure of the "tailedness" and peakedness of a distribution relative to a normal distribution (excess kurtosis $= 0$ for Normal; $>0$ heavy-tailed/leptokurtic; $<0$ light-tailed/platykurtic). |
+
+---
+
+# Concepts from Classical Inference
+
+## Probability Distributions & Their Roles in Classical Inference
+
+A **discrete** random variable takes countable values (probabilities given by a PMF $P(X = x)$ summing to 1), whereas a **continuous** random variable takes uncountably many values over an interval (probabilities given by area under a PDF curve $f(x)$, with $P(X = c) = 0$ for any single point $c$).
+
+| Distribution | Type | Parameters | Key Characteristics & Shape | Primary Use in Classical Inference |
+| :--- | :--- | :--- | :--- | :--- |
+| **Binomial** | Discrete | $n$ (trials), $p$ (success prob.) | Counts successes in $n$ independent Bernoulli trials; $\mu = np$, $\sigma^2 = np(1-p)$. | Exact inference for proportions/counts; basis for normal approximation when $np \ge 5, n(1-p) \ge 5$. |
+| **Poisson** | Discrete | $\lambda$ (mean rate) | Counts rare events in a fixed interval of time/space; $\mu = \lambda$, $\sigma^2 = \lambda$. | Modeling arrival/defect rates; Poisson approximation to Binomial when $n$ is large and $p$ is small. |
+| **Normal** | Continuous | $\mu$ (mean), $\sigma$ (SD) | Symmetric, bell-shaped, unimodal; mean = median = mode; Empirical Rule (68–95–99.7%). | Modeling continuous measurements; sampling distribution of $\bar{x}$ and $\hat{p}$ via the CLT. |
+| **Standard Normal ($Z$)** | Continuous | $\mu = 0, \sigma = 1$ | Standardized normal $Z = \frac{X - \mu}{\sigma}$; tabulated critical values ($z_{\alpha/2}$). | $z$-tests & CIs for $\mu$ ($\sigma$ known), single proportion $p$, and two proportions $p_1 - p_2$. |
+| **Student's $t$** | Continuous | $df$ (degrees of freedom) | Symmetric, bell-shaped around $0$ with **heavier tails** than $Z$; approaches $Z$ as $df \to \infty$. | Inference for $\mu$ ($\sigma$ unknown), two means (pooled/Welch/paired), correlation $\rho$, and regression slope $\beta_1$. |
+| **Chi-Square ($\chi^2$)** | Continuous | $df$ (degrees of freedom) | Non-negative ($\ge 0$), right-skewed; becomes more symmetric as $df$ grows; $\mu = df$, $\sigma^2 = 2\,df$. | Single variance $\sigma^2$ tests/CIs; Goodness-of-Fit tests and Contingency Table tests of independence. |
+| **$F$-Distribution** | Continuous | $df_1, df_2$ (num., den. $df$) | Non-negative ($\ge 0$), right-skewed; ratio of two scaled $\chi^2$ variables. | Comparing two population variances ($\sigma_1^2 / \sigma_2^2$); **ANOVA** ($F$-test for $\ge 3$ means); overall regression $F$-test. |
+
+```{r dist-comparison, fig.width=10, fig.height=4.5, echo=FALSE}
+x_zt <- seq(-4, 4, length.out = 400)
+df_zt <- data.frame(
+  x = rep(x_zt, 3),
+  y = c(dnorm(x_zt), dt(x_zt, df = 3), dt(x_zt, df = 15)),
+  Distribution = factor(
+    rep(c("Standard Normal (Z)", "Student's t (df = 3)", "Student's t (df = 15)"), each = length(x_zt)),
+    levels = c("Standard Normal (Z)", "Student's t (df = 3)", "Student's t (df = 15)")
+  )
+)
+
+p1 <- ggplot(df_zt, aes(x = x, y = y, color = Distribution, linetype = Distribution)) +
+  geom_line(linewidth = 0.9) +
+  labs(title = "Symmetric Sampling Distributions", x = "Test Statistic", y = "Density") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+x_cf <- seq(0.01, 15, length.out = 400)
+df_cf <- data.frame(
+  x = rep(x_cf, 3),
+  y = c(dchisq(x_cf, df = 4), dchisq(x_cf, df = 8), df(x_cf, df1 = 5, df2 = 20)),
+  Distribution = factor(
+    rep(c("Chi-Square (df = 4)", "Chi-Square (df = 8)", "F (df1 = 5, df2 = 20)"), each = length(x_cf)),
+    levels = c("Chi-Square (df = 4)", "Chi-Square (df = 8)", "F (df1 = 5, df2 = 20)")
+  )
+)
+
+p2 <- ggplot(df_cf, aes(x = x, y = y, color = Distribution, linetype = Distribution)) +
+  geom_line(linewidth = 0.9) +
+  coord_cartesian(ylim = c(0, 0.8)) +
+  labs(title = "Right-Skewed Test Distributions", x = "Test Statistic", y = "Density") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+grid.arrange(p1, p2, ncol = 2)
+```
+
+## Logic of Hypothesis Tests & Confidence Intervals Across Parameters
+
+In classical inference, **hypothesis tests** and **confidence intervals** are dual views of the same sampling distribution: a two-sided $(1-\alpha)100\%$ CI contains all null values $\theta_0$ that would *not* be rejected at significance level $\alpha$.
+
+| Parameter / Problem | Distribution & Statistic | Key Conditions & Conceptual Notes |
+| :--- | :--- | :--- |
+| **Single Mean ($\mu$)** | $Z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$ ($\sigma$ known)<br>$t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}$ ($df = n - 1$, $\sigma$ unknown) | Normal population or $n \ge 30$ (CLT). Use $t$ in practice whenever $\sigma$ is estimated by $s$. |
+| **Two Means: Independent ($\mu_1 - \mu_2$)** | $Z$ ($\sigma_1, \sigma_2$ known);<br>Pooled $t$ ($df = n_1 + n_2 - 2$, equal $\sigma^2$);<br>Welch's $t$ (unequal $\sigma^2$) | Check variance equality first with an $F$-test (or default to Welch's $t$, which does not assume equal variances). |
+| **Two Means: Dependent / Paired ($\mu_d$)** | $t = \frac{\bar{d} - \mu_{d0}}{s_d / \sqrt{n}}$ ($df = n - 1$) | Observations are matched/paired; reduces a two-sample problem to a one-sample $t$-test on the differences $d_i = x_{1i} - x_{2i}$. |
+| **Single Proportion ($p$)** | $Z = \frac{\hat{p} - p_0}{\sqrt{p_0(1 - p_0)/n}}$ | Test uses $p_0$ in the SE; CI uses $\hat{p}$ in the SE. Requires $np_0 \ge 5$ and $n(1-p_0) \ge 5$. |
+| **Two Proportions ($p_1 - p_2$)** | $Z = \frac{(\hat{p}_1 - \hat{p}_2) - 0}{\sqrt{\bar{p}(1-\bar{p})(1/n_1 + 1/n_2)}}$ | Under $H_0: p_1 = p_2$, use the **pooled** proportion $\bar{p} = \frac{x_1 + x_2}{n_1 + n_2}$ for the test; CI uses **unpooled** SE. |
+| **Normal Approx. to Binomial** | $Z = \frac{(x \pm 0.5) - np}{\sqrt{np(1-p)}}$ | Valid when $np \ge 5$ and $n(1-p) \ge 5$. The **$\pm 0.5$ continuity correction** adjusts discrete integer counts to continuous interval boundaries. |
+| **Single Variance ($\sigma^2$)** | $\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2}$ ($df = n - 1$) | **Requires normality** of the underlying population (very sensitive to non-normality). CI is asymmetric around $s^2$. |
+| **Two Variances ($\sigma_1^2 / \sigma_2^2$)** | $F = \frac{s_1^2}{s_2^2}$ ($df_1 = n_1 - 1, df_2 = n_2 - 1$) | Tests $H_0: \sigma_1^2 = \sigma_2^2$ (often as a pre-check before a two-sample $t$-test). Requires normality in both populations. |
+| **Three or More Means (ANOVA)** | $F = \frac{MSB}{MSW} = \frac{SSB/(k-1)}{SSE/(N-k)}$ | Tests $H_0: \mu_1 = \mu_2 = \dots = \mu_k$ vs. $H_a$: at least one mean differs. Avoids inflated Type I error from multiple $t$-tests. Follow up with **Tukey / Tukey-Kramer** (supports unequal $n_i$) for pairwise differences. |
+| **Correlation ($\rho$) & Slope ($\beta_1$)** | $t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$ ($df = n - 2$);<br>$t = \frac{b_1 - \beta_{1,0}}{s_{b_1}}$ ($df = n - 2$) | In simple linear regression, testing $H_0: \beta_1 = 0$ is equivalent to testing $H_0: \rho = 0$, and $F = t^2$ in the regression ANOVA table. In multiple regression, the **global $F$-test** tests $H_0: \beta_1 = \dots = \beta_k = 0$. |
+
+## Sensitivity Analysis: Effects of $\alpha$, Sample Size ($n$), and Parameter Values
+
+Understanding how inference outcomes respond when inputs change is a central theme on the final exam:
+
+| Change in Input | Rejection of $H_0$ & $p$-value | Type II Error ($\beta$) & Power ($1 - \beta$) | Confidence Interval Bounds & Width |
+| :--- | :--- | :--- | :--- |
+| **Increase $\alpha$** (e.g., $0.01 \to 0.05$) | **Easier** to reject $H_0$ (larger rejection region, smaller critical value); **$p$-value itself does not change** (depends only on data & $H_0$). | $\beta$ **decreases**; **Power increases** (inverse trade-off between $\alpha$ and $\beta$ for fixed $n$). | Confidence level $1 - \alpha$ **decreases**; critical value shrinks $\implies$ **narrower CI** (lower bound moves up, upper bound moves down). |
+| **Increase Sample Size ($n$)** | Standard error shrinks ($\propto 1/\sqrt{n}$); for a true effect, test statistic grows in magnitude $\implies$ **$p$-value decreases**, easier to reject $H_0$. | $\beta$ **decreases**; **Power increases** (sampling distributions separate). | Margin of error **decreases** $\implies$ **narrower CI** (higher precision around the point estimate). |
+| **Larger True Effect Size ($|\theta - \theta_0|$)** | Larger signal-to-noise ratio $\implies$ larger test statistic on average, smaller $p$-value, more likely to reject $H_0$. | $\beta$ **decreases**; **Power increases** (easier to detect a large difference than a subtle one). | Does not directly change CI width (width depends on $n$, $\alpha$, and $s$ or $\sigma$). |
+| **Larger Population SD ($\sigma$)** | Larger standard error $\implies$ smaller test statistic on average, larger $p$-value, harder to reject $H_0$. | $\beta$ **increases**; **Power decreases** (more noise obscures the signal). | Margin of error **increases** $\implies$ **wider CI** (lower bound moves down, upper bound moves up). |
+
+```{r power-sensitivity, fig.width=9, fig.height=4, echo=FALSE}
+n_grid <- seq(10, 120, by = 2)
+calc_power <- function(n, alpha, delta = 0.5) {
+  z_crit <- qnorm(1 - alpha / 2)
+  pnorm(delta * sqrt(n) - z_crit) + pnorm(-delta * sqrt(n) - z_crit)
+}
+
+power_df <- data.frame(
+  n = rep(n_grid, 3),
+  Power = c(
+    calc_power(n_grid, 0.01),
+    calc_power(n_grid, 0.05),
+    calc_power(n_grid, 0.10)
+  ),
+  Alpha = factor(
+    rep(c("alpha = 0.01", "alpha = 0.05", "alpha = 0.10"), each = length(n_grid)),
+    levels = c("alpha = 0.01", "alpha = 0.05", "alpha = 0.10")
+  )
+)
+
+ggplot(power_df, aes(x = n, y = Power, color = Alpha)) +
+  geom_line(linewidth = 1) +
+  geom_hline(yintercept = 0.80, linetype = "dashed", color = "gray40") +
+  labs(
+    title = "Statistical Power as a Function of Sample Size (n) and Alpha Level",
+    x = "Sample Size (n)",
+    y = "Power (1 - beta)"
+  ) +
+  theme_minimal()
+```
+
+## Classical (Frequentist) vs. Bayesian Inference
+
+| Dimension | Classical (Frequentist) Inference | Bayesian Inference |
+| :--- | :--- | :--- |
+| **Nature of Parameter $\theta$** | Treated as a **fixed, unknown constant**. | Treated as a **random variable** with its own probability distribution. |
+| **Meaning of Probability** | Long-run relative frequency across infinitely repeated random samples. | Degree of belief or plausibility updated as new data arrive. |
+| **Role of Prior Information** | Not formally incorporated into the probability model. | Encoded explicitly in a **prior probability distribution** $P(\theta)$. |
+| **Inference Output** | $p$-values (probability of data given $H_0$) and confidence intervals (long-run coverage). | **Posterior probability distribution** $P(\theta \mid \text{data})$, yielding direct probability statements about $\theta$ (credible intervals). |
+
+### Core Bayesian Components
+
+* **Prior Distribution $P(\theta)$:** Represents beliefs about the parameter $\theta$ *before* observing the current sample data.
+* **Likelihood Function $L(\theta \mid \text{data}) = P(\text{data} \mid \theta)$:** Measures how probable the observed data are under each possible value of the parameter $\theta$.
+* **Posterior Distribution $P(\theta \mid \text{data})$:** Combines prior beliefs and current data via Bayes' Theorem:
+
+$$P(\theta \mid \text{data}) = \frac{P(\text{data} \mid \theta) \, P(\theta)}{P(\text{data})} \propto \text{Likelihood} \times \text{Prior}$$
+
+---
+
+# Practice Final Exam (20 Questions & Solutions)
+
+Below are all 20 multiple-choice questions from `PracticeFinalExam.pdf` along with the official Answer Key and conceptual explanations.
+
+> **1.** If data are used to reach conclusions only about the group from which the data are gathered, then the statistics are referred to as _______________ statistics.
+>
+> (a) Inferential &emsp; (b) Descriptive &emsp; (c) Sample &emsp; (d) Population
+
+* **Answer:** **`(b) Descriptive`**
+* **Explanation:** Descriptive statistics summarize and describe the observed dataset itself without generalizing beyond it. Inferential statistics use sample data to draw conclusions about a larger population.
+
+---
+
+> **2.** In estimating what proportion of values fall within so many standard deviations of the mean, you should use _______________ if the shape of the distribution of numbers is unknown.
+>
+> (a) Chebyshev's Theorem &emsp; (b) Central Limit Theorem &emsp; (c) t-statistic &emsp; (d) z-statistic
+
+* **Answer:** **`(a) Chebyshev's Theorem`**
+* **Explanation:** Chebyshev's Theorem guarantees that at least $1 - 1/k^2$ of values lie within $k$ standard deviations of the mean ($k > 1$) for *any* distribution shape, whereas the Empirical Rule requires an approximately normal (bell-shaped) distribution.
+
+---
+
+> **3.** The sum of the deviations of the data points from the mean is always ______________.
+>
+> (a) 1 &emsp; (b) 0 &emsp; (c) cannot be determined &emsp; (d) positive
+
+* **Answer:** **`(b) 0`**
+* **Explanation:** By definition of the arithmetic mean, $\sum_{i=1}^n (x_i - \bar{x}) = \sum x_i - n\bar{x} = 0$.
+
+---
+
+> **4.** If $P(A \mid B) = P(B)$, then the events $A, B$ are _______________ events.
+>
+> (a) Independent &emsp; (b) Mutually exclusive &emsp; (c) None of the above
+
+* **Answer:** **`(c) None of the above`**
+* **Explanation:** Independence requires $P(A \mid B) = P(A)$ (not $P(B)$). Mutual exclusivity requires $P(A \cap B) = 0$, which would imply $P(A \mid B) = 0$.
+
+---
+
+> **5.** If $P(X \cup Y) = P(X) \cdot P(Y)$, then the events $X, Y$ are _______________ events.
+>
+> (a) Independent &emsp; (b) Mutually exclusive &emsp; (c) None of the above
+
+* **Answer:** **`(c) None of the above`**
+* **Explanation:** Independence is defined by the *intersection* $P(X \cap Y) = P(X)P(Y)$, not the union $P(X \cup Y)$. For any events, $P(X \cup Y) = P(X) + P(Y) - P(X \cap Y)$.
+
+---
+
+> **6.** If you want to revise the probability of an event using current data, _______________ is used.
+>
+> (a) Bayes' Rule &emsp; (b) Addition law &emsp; (c) Multiplication Law
+
+* **Answer:** **`(a) Bayes' Rule`**
+* **Explanation:** Bayes' Rule (Bayes' Theorem) updates a prior probability $P(A)$ into a posterior probability $P(A \mid \text{data})$ using new evidence.
+
+---
+
+> **7.** An experiment in which a die is rolled 10 times will likely produce values of a _______________ random variable.
+>
+> (a) discrete &emsp; (b) binomial &emsp; (c) Poisson
+
+* **Answer:** **`(a) discrete`**
+* **Explanation:** Rolling a die produces countable outcomes $\{1, 2, 3, 4, 5, 6\}$ (or counts/sums across 10 rolls), which are discrete random variables. A binomial random variable specifically counts *successes* in $n$ binary trials rather than general die outcomes.
+
+---
+
+> **8.** The area under the curve of a normal distribution represents ________.
+>
+> (a) Z-score &emsp; (b) probability &emsp; (c) frequency
+
+* **Answer:** **`(b) probability`**
+* **Explanation:** For any continuous probability density function (including the Normal), the area under the curve over an interval equals the probability that the random variable falls in that interval, with total area equal to $1$.
+
+---
+
+> **9.** The standard deviation of sample means is _______________ the standard deviation of the population.
+>
+> (a) equal to &emsp; (b) less than &emsp; (c) greater than &emsp; (d) cannot be determined
+
+* **Answer:** **`(b) less than`**
+* **Explanation:** The standard error of the mean is $\sigma_{\bar{x}} = \sigma / \sqrt{n}$. For any sample size $n > 1$, $\sigma / \sqrt{n} < \sigma$.
+
+---
+
+> **10.** In order to find values in the chi-square distribution table, you must convert the sample size to _______________.
+>
+> (a) Degrees of freedom &emsp; (b) mean &emsp; (c) standard deviation &emsp; (d) none of the above
+
+* **Answer:** **`(a) Degrees of freedom`**
+* **Explanation:** The $\chi^2$ distribution is indexed by its degrees of freedom (e.g., $df = n - 1$ for a single variance or $df = k - 1$ for Goodness-of-Fit).
+
+---
+
+> **11.** When you increase the probability of Type I error for a given problem, then the power of the test _______.
+>
+> (a) Increases &emsp; (b) decreases &emsp; (c) cannot be determined
+
+* **Answer:** **`(a) Increases`**
+* **Explanation:** Increasing $\alpha$ widens the rejection region, which reduces the Type II error probability $\beta$ and therefore increases statistical power ($1 - \beta$).
+
+---
+
+> **12.** When you test the equality of means of two populations, first you want to test the equality of the variances of the two populations. You will use a ______________ test for that.
+>
+> (a) Z &emsp; (b) t &emsp; (c) F &emsp; (d) chi-square
+
+* **Answer:** **`(c) F`**
+* **Explanation:** Comparing two population variances ($H_0: \sigma_1^2 = \sigma_2^2$) uses the $F$-test statistic $F = s_1^2 / s_2^2$.
+
+---
+
+> **13.** If you want to compare means of multiple populations, with unequal sample sizes, you will use a ___________.
+>
+> (a) t-test &emsp; (b) Z-test &emsp; (c) chi-square test &emsp; (d) Tukey
+
+* **Answer:** **`(d) Tukey`**
+* **Explanation:** After ANOVA detects a significant difference among three or more population means, the Tukey-Kramer procedure (generalization of Tukey's HSD) performs pairwise mean comparisons while controlling the family-wise error rate and accommodating unequal sample sizes.
+
+---
+
+> **14.** In simple linear regression analysis, $\beta_1$ represents the ________________.
+>
+> (a) intercept &emsp; (b) population slope &emsp; (c) correlation coefficient &emsp; (d) sample slope
+
+* **Answer:** **`(b) population slope`**
+* **Explanation:** In the population regression model $Y = \beta_0 + \beta_1 X + \varepsilon$, $\beta_0$ is the population intercept and $\beta_1$ is the population slope ($b_1$ is the sample slope).
+
+---
+
+> **15.** In multiple regression, an _______ statistic is used to test for the significance of the overall model.
+>
+> (a) R-square &emsp; (b) Chi-square &emsp; (c) Sums of squares of error &emsp; (d) F test
+
+* **Answer:** **`(d) F test`**
+* **Explanation:** The global ANOVA $F$-test evaluates $H_0: \beta_1 = \beta_2 = \dots = \beta_k = 0$ to determine whether the overall multiple regression model explains a statistically significant portion of variance in $Y$.
+
+---
+
+> **16.** Standard deviation of the sample mean is a function of
+>
+> (a) mean &emsp; (b) alpha &emsp; (c) beta &emsp; (d) sample size
+
+* **Answer:** **`(d) sample size`**
+* **Explanation:** $\sigma_{\bar{x}} = \sigma / \sqrt{n}$, which depends on the population standard deviation $\sigma$ and the sample size $n$.
+
+---
+
+> **17.** In a data set, there are 2 outliers — one on the "high" end and the other on the "low" end. Which statistic is affected the most?
+>
+> (a) standard deviation &emsp; (b) median &emsp; (c) 1st Quartile &emsp; (d) 3rd Quartile
+
+* **Answer:** **`(a) standard deviation`**
+* **Explanation:** The median, $Q_1$, and $Q_3$ are order statistics resistant to extreme values, whereas the standard deviation squares deviations from the mean and is strongly inflated by outliers on both ends.
+
+---
+
+> **18.** A 4-sided tetrahedron is rolled once. What is the probability of getting a 6?
+>
+> (a) 1 &emsp; (b) 0 &emsp; (c) 1/2 &emsp; (d) cannot be determined
+
+* **Answer:** **`(b) 0`**
+* **Explanation:** A standard 4-sided tetrahedron only has faces $\{1, 2, 3, 4\}$. Rolling a $6$ is an impossible event, so its probability is $0$.
+
+---
+
+> **19.** If the sample size is increased in a problem, then the margin of error would
+>
+> (a) decrease &emsp; (b) increase &emsp; (c) stays the same &emsp; (d) cannot be determined
+
+* **Answer:** **`(a) decrease`**
+* **Explanation:** Margin of error is proportional to the standard error ($\propto 1/\sqrt{n}$), so increasing $n$ decreases the margin of error and narrows the confidence interval.
+
+---
+
+> **20.** A fair coin is tossed once. What is the probability of getting a head OR tail?
+>
+> (a) 0 &emsp; (b) 1/2 &emsp; (c) 1 &emsp; (d) cannot be determined
+
+* **Answer:** **`(c) 1`**
+* **Explanation:** Heads and tails are mutually exclusive and exhaustive outcomes of a single coin toss, so $P(H \cup T) = P(H) + P(T) = 0.5 + 0.5 = 1$.

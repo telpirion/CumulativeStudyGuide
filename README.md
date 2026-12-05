@@ -40,6 +40,10 @@ statistical foundations and their application in R. Each module includes:
 - 📓 [**Week 8 Practice & Exercises (Jupyter Notebook)**](https://colab.research.google.com/github/telpirion/CumulativeStudyGuide/blob/main/Week8.ipynb) — ANOVA and Regression application exercises and R code examples
 - 📘 [**Week 9 Study Guide (HTML)**](guides/Week9.html) — Regression Inference, Diagnostics, Correlation ($r^2$) & Multiple Regression
 - 📓 [**Week 9 Practice & Exercises (Jupyter Notebook)**](https://colab.research.google.com/github/telpirion/CumulativeStudyGuide/blob/main/Week9.ipynb) — 36 Chapter 12 & 7 Chapter 13 study questions plus `newspapers`, `tableware`, and R supplement applied exercises
+- 📘 [**Final Exam Study Guide & Practice Exam (HTML)**](guides/FinalExam.html) — Comprehensive Weeks 1–9 glossary, classical vs. Bayesian inference review, sensitivity analysis, and 20 annotated practice questions
+- 📓 [**Final Exam Practice Questions (Jupyter Notebook)**](https://colab.research.google.com/github/telpirion/CumulativeStudyGuide/blob/main/FinalExam.ipynb) — 20 practice final exam questions with full conceptual solutions & R verification
+- 📄 [**MSDS 401 Final Exam Study Guide (PDF)**](StudyGuide.pdf) — Official exam logistics, required statistical terms, and classical/Bayesian inference topics
+- 📄 [**Practice Final Exam (PDF)**](PracticeFinalExam.pdf) — Official 20-question multiple-choice practice test and answer key
 
 ---
 
@@ -76,9 +80,12 @@ CumulativeStudyGuide/
 │   ├── Week7_files/          # Supporting assets and dependencies for Week 7 HTML
 │   ├── Week8.html            # Rendered HTML study guide for Week 8
 │   ├── Week8_files/          # Supporting assets and plots for Week 8 HTML
-│   └── Week9.html            # Rendered HTML study guide for Week 9
+│   ├── Week9.html            # Rendered HTML study guide for Week 9
+│   └── FinalExam.html        # Rendered HTML Final Exam study guide & practice exam
 ├── LICENSE                   # Repository license (MIT)
+├── PracticeFinalExam.pdf     # Official 20-question practice final exam & answer key
 ├── README.md                 # Curriculum overview and repository documentation
+├── StudyGuide.pdf            # Official MSDS 401 Final Exam Study Guide
 ├── sources/                  # Curriculum slide decks, solution guides, and reference literature
 │   ├── Chapter12PracticeProblems.pdf
 │   ├── Chapter13PracticeProblems.pdf
@@ -102,7 +109,9 @@ CumulativeStudyGuide/
 ├── Week8.ipynb               # Jupyter Notebook with ANOVA/Regression exercises
 ├── Week8.Rmd                 # Source R Markdown document for Week 8 (Chapters 11 & 12)
 ├── Week9.ipynb               # R Jupyter Notebook with 43 study questions & 9 applied exercises
-└── Week9.Rmd                 # Source R Markdown document for Week 9 (Ch. 12.4–12.9, Wilcox 8.3 & Ch. 13)
+├── Week9.Rmd                 # Source R Markdown document for Week 9 (Ch. 12.4–12.9, Wilcox 8.3 & Ch. 13)
+├── FinalExam.ipynb           # R Jupyter Notebook with 20 Practice Final Exam questions & R verification
+└── FinalExam.Rmd             # Source R Markdown document for Final Exam Study Guide & Practice Exam
 ```
 
 ---
@@ -120,6 +129,7 @@ CumulativeStudyGuide/
 | **Week 7** | **Ch. 10:** Inferences About Two Populations | • Test selection framework<br>• Difference in two means ($\sigma$ known vs. unknown)<br>• Pooled vs. Welch's unequal-variance $t$-tests<br>• Matched-pairs / related populations<br>• Two-proportion $z$-tests & pooling<br>• Two-variance $F$-tests<br>• Ethical comparative analysis | • [Source (`Week7.Rmd`)](Week7.Rmd)<br>• [Rendered Guide (`guides/Week7.html`)](guides/Week7.html)<br>• [Practice Notebook (`Week7.ipynb`)](Week7.ipynb) | • Custom `two_sample_z_test()`<br>• `t.test(..., var.equal = TRUE)`<br>• `t.test(..., var.equal = FALSE)`<br>• `t.test(..., paired = TRUE)`<br>• `prop.test(..., correct = FALSE)`<br>• `var.test()` |
 | **Week 8** | **Ch. 11:** Analysis of Variance<br>**Ch. 12:** Simple Linear Regression | • One-Way ANOVA & partitioning $SS$<br>• Tukey's HSD post-hoc testing<br>• Randomized Block & Two-Way ANOVA<br>• Simple Linear Regression (OLS)<br>• Correlation vs. Regression<br>• Goodness of fit ($R^2$, $s_e$) | • [Source (`Week8.Rmd`)](Week8.Rmd)<br>• [Rendered Guide (`guides/Week8.html`)](guides/Week8.html)<br>• [Practice Notebook (`Week8.ipynb`)](Week8.ipynb) | • `aov()` & `summary(aov())`<br>• `TukeyHSD()`<br>• `lm()`<br>• `summary(lm())`<br>• Residual analysis (`plot(lm())`)<br>• `predict()` |
 | **Week 9** | **Ch. 12.4–12.9:** Regression Inference & Forecasting<br>**Wilcox Ch. 8.3:** Correlation & $r^2$<br>**Ch. 13:** Multiple Regression | • Residual diagnostics & LINE assumptions<br>• Slope $t$-test, CI & ANOVA $F$-test equivalence<br>• Confidence vs. Prediction intervals<br>• Trend-line forecasting<br>• Wilcox's 5 distorting features & heteroscedasticity trap<br>• Multiple regression, Adjusted $R^2$, dummy variables, $VIF$ & $\log_{10}$ transformations | • [Source (`Week9.Rmd`)](Week9.Rmd)<br>• [Rendered Guide (`guides/Week9.html`)](guides/Week9.html)<br>• [Practice Notebook (`Week9.ipynb`)](Week9.ipynb) | • `confint()`, `predict(..., interval = ...)`<br>• `cor.test()`, `anova()`, `pf()`, `pt()`<br>• `par(mfrow = c(2, 2)); plot(lm())`<br>• `bartlett.test()`, `MASS::rlm()`<br>• Manual $VIF_j = 1/(1 - R_j^2)$ calculations<br>• Applied analyses (`tableware`, `newspapers`, Airline Cost, Prime Interest Rate) |
+| **Final Exam** | **Comprehensive (Weeks 1–9):** Classical & Bayesian Inference | • Complete glossary of 50+ statistical terms<br>• Probability distributions ($Z$, $t$, $\chi^2$, $F$, Binomial, Poisson)<br>• Classical hypothesis tests & CIs across all parameters<br>• Sensitivity to $\alpha$, $n$, and parameter values<br>• Classical vs. Bayesian inference (prior, likelihood, posterior)<br>• 20 annotated Practice Final Exam questions | • [Source (`FinalExam.Rmd`)](FinalExam.Rmd)<br>• [Rendered Guide (`guides/FinalExam.html`)](guides/FinalExam.html)<br>• [Practice Notebook (`FinalExam.ipynb`)](FinalExam.ipynb)<br>• [Study Guide (`StudyGuide.pdf`)](StudyGuide.pdf)<br>• [Practice Exam (`PracticeFinalExam.pdf`)](PracticeFinalExam.pdf) | • `ggplot2` & `gridExtra` distribution comparisons ($Z$, $t$, $\chi^2$, $F$)<br>• Power curve sensitivity to $n$ & $\alpha$<br>• Conceptual verification of mean deviations & margin of error |
 
 *(Additional weekly modules will be added as the study guide expands.)*
 
@@ -173,6 +183,9 @@ rmarkdown::render("Week8.Rmd", output_dir = "guides")
 
 # Render Week 9 (uses custom knit hook targeting guides/)
 rmarkdown::render("Week9.Rmd", output_dir = "guides")
+
+# Render Final Exam (uses custom knit hook targeting guides/)
+rmarkdown::render("FinalExam.Rmd", output_dir = "guides")
 ```
 
 Or from the command line:
@@ -187,6 +200,7 @@ Rscript -e 'rmarkdown::render("Week6.Rmd", output_dir = "guides")'
 Rscript -e 'rmarkdown::render("Week7.Rmd", output_dir = "guides")'
 Rscript -e 'rmarkdown::render("Week8.Rmd", output_dir = "guides")'
 Rscript -e 'rmarkdown::render("Week9.Rmd", output_dir = "guides")'
+Rscript -e 'rmarkdown::render("FinalExam.Rmd", output_dir = "guides")'
 ```
 
 Using Positron or Quarto CLI:
@@ -201,6 +215,7 @@ quarto render Week6.Rmd
 quarto render Week7.Rmd
 quarto render Week8.Rmd
 quarto render Week9.Rmd
+quarto render FinalExam.Rmd
 ```
 
 ---
