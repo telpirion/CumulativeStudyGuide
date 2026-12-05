@@ -1,0 +1,806 @@
+[
+  {
+    "id": "w7-mc-001",
+    "week": 7,
+    "topic": "Independent Samples vs. Matched Pairs",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A training program measures the productivity score of the **same 25 employees** before training and again 30 days after training. Which hypothesis test is appropriate?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Independent two-sample pooled $t$-test",
+        "rationale": "Incorrect: Before/after measurements on the same individuals are dependent (correlated), violating the independence assumption."
+      },
+      {
+        "id": "b",
+        "text": "Welch's unequal-variance two-sample $t$-test",
+        "rationale": "Incorrect: Welch's $t$-test still requires two *independent* groups."
+      },
+      {
+        "id": "c",
+        "text": "Matched-pairs (paired) $t$-test on the differences $d_i = x_{i,\\text{after}} - x_{i,\\text{before}}$",
+        "rationale": "Correct: Pairing removes between-employee baseline variation and analyzes the single sample of differences $d_i$ with $df = n - 1 = 24$."
+      },
+      {
+        "id": "d",
+        "text": "Two-variance $F$-test",
+        "rationale": "Incorrect: The $F$-test compares variances ($\\sigma_1^2 / \\sigma_2^2$), not mean training gains."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Repeated measurements on the same subjects are naturally paired. A **matched-pairs $t$-test** (`t.test(after, before, paired = TRUE)`) accounts for within-subject correlation and reduces unexplained variance.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Matched-Pairs t-Test",
+        "url": "../guides/Week7.html#inferences-for-two-related-populations-matched-pairs-t-test"
+      },
+      {
+        "label": "Week 7 Practice Notebook (Week7.ipynb)",
+        "url": "../Week7.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w7-r-002",
+    "week": 7,
+    "topic": "Welch vs. Pooled t-Test Default in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What does R's `t.test(group1, group2)` perform **by default** when `var.equal` is not specified?",
+    "r_code": "t.test(group1, group2)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pooled-variance Student's $t$-test (`var.equal = TRUE`) with $df = n_1 + n_2 - 2$",
+        "rationale": "Incorrect: R intentionally defaults to `var.equal = FALSE` (Welch's test) because assuming equal variances can inflate Type I error."
+      },
+      {
+        "id": "b",
+        "text": "Welch-Satterthwaite unequal-variance $t$-test (`var.equal = FALSE`) with fractional approximate degrees of freedom",
+        "rationale": "Correct: R defaults to `var.equal = FALSE`, using Welch's test which remains reliable whether variances are equal or unequal."
+      },
+      {
+        "id": "c",
+        "text": "Matched-pairs $t$-test (`paired = TRUE`)",
+        "rationale": "Incorrect: R defaults to `paired = FALSE`."
+      },
+      {
+        "id": "d",
+        "text": "Two-sample $z$-test assuming known population variances",
+        "rationale": "Incorrect: `t.test()` estimates variances from the samples and never runs a $z$-test."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "In R, `t.test(x, y)` defaults to `var.equal = FALSE` and `paired = FALSE`, running **Welch's unequal-variance $t$-test**. To run the classical pooled-variance $t$-test, explicitly pass `var.equal = TRUE`.",
+    "r_solution": "g1 <- c(10, 12, 14, 16, 18)\ng2 <- c(20, 25, 30, 35, 45)\nt.test(g1, g2)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Welch's t-Test",
+        "url": "../guides/Week7.html#case-b-unequal-variances-sigma_12-ne-sigma_22-welchs-satterthwaite-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-003",
+    "week": 7,
+    "topic": "Two-Sample z-Test Statistic (Known Variances)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Two independent samples yield: Population 1 ($n_1 = 36, \\bar{x}_1 = 84, \\sigma_1 = 12$) and Population 2 ($n_2 = 36, \\bar{x}_2 = 79, \\sigma_2 = 9$). Compute the observed **$z$-statistic** for testing $H_0: \\mu_1 - \\mu_2 = 0$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.0,
+    "tolerance": 0.02,
+    "solution": "Standard error: $SE = \\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}} = \\sqrt{\\frac{144}{36} + \\frac{81}{36}} = \\sqrt{4 + 2.25} = \\sqrt{6.25} = 2.5$. Therefore, $$z = \\frac{84 - 79}{2.5} = 2.00$$",
+    "r_solution": "(84 - 79) / sqrt(12^2 / 36 + 9^2 / 36)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Means (Sigmas Known)",
+        "url": "../guides/Week7.html#inferences-about-the-difference-in-two-means-independent-samples-sigma_1-sigma_2-known"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-004",
+    "week": 7,
+    "topic": "Pooled Sample Variance Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Two independent samples have $n_1 = 11, s_1^2 = 20$ and $n_2 = 16, s_2^2 = 30$. Assuming equal population variances, compute the **pooled variance** $s_p^2 = \\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 26.0,
+    "tolerance": 0.05,
+    "solution": "$$s_p^2 = \\frac{10(20) + 15(30)}{11 + 16 - 2} = \\frac{200 + 450}{25} = \\frac{650}{25} = 26.0$$ Notice $s_p^2$ is weighted closer to $s_2^2$ because $n_2 > n_1$.",
+    "r_solution": "(10 * 20 + 15 * 30) / (11 + 16 - 2)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Pooled-Variance t-Test",
+        "url": "../guides/Week7.html#case-a-equal-variances-assumed-sigma_12-sigma_22-pooled-variance-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-005",
+    "week": 7,
+    "topic": "Degrees of Freedom: Pooled vs. Matched-Pairs t-Test",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Suppose you have $15$ observations in Group A and $15$ observations in Group B ($30$ measurements total). What are the degrees of freedom for a **pooled independent $t$-test** versus a **matched-pairs $t$-test**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Pooled: $df = 28$; Matched-pairs: $df = 14$",
+        "rationale": "Correct: Pooled independent $t$ uses $n_1 + n_2 - 2 = 15 + 15 - 2 = 28$; matched-pairs analyzes $n = 15$ difference scores with $df = n - 1 = 14$."
+      },
+      {
+        "id": "b",
+        "text": "Pooled: $df = 30$; Matched-pairs: $df = 15$",
+        "rationale": "Incorrect: Forgets to subtract estimated mean parameters ($-2$ for pooled, $-1$ for paired)."
+      },
+      {
+        "id": "c",
+        "text": "Pooled: $df = 14$; Matched-pairs: $df = 28$",
+        "rationale": "Incorrect: Reverses the two formulas."
+      },
+      {
+        "id": "d",
+        "text": "Both have $df = 29$",
+        "rationale": "Incorrect: $n - 1 = 29$ would treat all $30$ measurements as a single one-sample dataset."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Independent pooled $t$-test has $df = n_1 + n_2 - 2 = 28$. Matched-pairs reduces the $15$ pairs into $15$ differences $d_i$, giving $df = n - 1 = 14$.",
+    "r_solution": "c(pooled_df = 15 + 15 - 2, paired_df = 15 - 1)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Test Selection Summary",
+        "url": "../guides/Week7.html#quick-reference-summary-table"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-006",
+    "week": 7,
+    "topic": "Matched-Pairs t-Test Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A paired study of $n = 9$ retail stores records sales lift differences ($d_i = \\text{After} - \\text{Before}$) with mean $\\bar{d} = 6.0$ and standard deviation $s_d = 4.5$. Compute the **paired $t$-statistic** for testing $H_0: \\mu_d = 0$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 4.0,
+    "tolerance": 0.02,
+    "solution": "Standard error of the mean difference is $s_d / \\sqrt{n} = 4.5 / \\sqrt{9} = 1.5$. Thus $$t = \\frac{\\bar{d} - 0}{s_d / \\sqrt{n}} = \\frac{6.0}{1.5} = 4.00$$ with $df = 8$.",
+    "r_solution": "6.0 / (4.5 / sqrt(9))",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Matched-Pairs t-Test",
+        "url": "../guides/Week7.html#inferences-for-two-related-populations-matched-pairs-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-007",
+    "week": 7,
+    "topic": "Two-Proportion z-Test Pooling Rule",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When testing $H_0: p_1 - p_2 = 0$ versus constructing a **confidence interval** for $p_1 - p_2$, when do you use the **pooled proportion** $\\bar{p} = \\frac{x_1 + x_2}{n_1 + n_2}$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Use $\\bar{p}$ in the **hypothesis test** (when $H_0: p_1 = p_2$), and use unpooled $\\hat{p}_1, \\hat{p}_2$ in the **confidence interval**.",
+        "rationale": "Correct: Under $H_0: p_1 = p_2$, both samples share one common proportion estimated by $\\bar{p}$; a CI makes no equality assumption so it uses $\\sqrt{\\hat{p}_1\\hat{q}_1/n_1 + \\hat{p}_2\\hat{q}_2/n_2}$."
+      },
+      {
+        "id": "b",
+        "text": "Use $\\bar{p}$ in the confidence interval and unpooled $\\hat{p}_1, \\hat{p}_2$ in the hypothesis test.",
+        "rationale": "Incorrect: That reverses the statistical logic."
+      },
+      {
+        "id": "c",
+        "text": "Always use $\\bar{p}$ for both the hypothesis test and the confidence interval.",
+        "rationale": "Incorrect: Confidence intervals for $p_1 - p_2$ do not assume $p_1 = p_2$."
+      },
+      {
+        "id": "d",
+        "text": "Never use $\\bar{p}$ unless $n_1 = n_2$.",
+        "rationale": "Incorrect: $\\bar{p} = (x_1 + x_2)/(n_1 + n_2)$ is valid for both equal and unequal sample sizes."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "For $H_0: p_1 - p_2 = 0$, the null assumes a single common $p$, so the test statistic pools $\\bar{p} = (x_1 + x_2)/(n_1 + n_2)$. For a confidence interval (or a nonzero null difference), $p_1$ and $p_2$ are not assumed equal, so unpooled $\\hat{p}_1$ and $\\hat{p}_2$ are used.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Population Proportions",
+        "url": "../guides/Week7.html#statistical-inferences-about-two-population-proportions-p_1---p_2"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-008",
+    "week": 7,
+    "topic": "Two-Proportion Pooled z-Test Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In an A/B test, Variant A converts $x_1 = 60$ of $n_1 = 200$ visitors ($\\hat{p}_1 = 0.30$) and Variant B converts $x_2 = 40$ of $n_2 = 200$ visitors ($\\hat{p}_2 = 0.20$). Compute the pooled two-proportion **$z$-statistic** for $H_0: p_1 - p_2 = 0$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.31,
+    "tolerance": 0.02,
+    "solution": "Pooled proportion: $\\bar{p} = \\frac{60 + 40}{200 + 200} = 0.25$. Standard error: $SE = \\sqrt{0.25(0.75)\\left(\\frac{1}{200} + \\frac{1}{200}\\right)} = \\sqrt{0.001875} \\approx 0.04330$. Thus $z = \\frac{0.30 - 0.20}{0.04330} \\approx 2.31$.",
+    "r_solution": "p1 <- 60/200; p2 <- 40/200; p_bar <- 100/400\nround((p1 - p2) / sqrt(p_bar * (1 - p_bar) * (1/200 + 1/200)), 2)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Population Proportions",
+        "url": "../guides/Week7.html#statistical-inferences-about-two-population-proportions-p_1---p_2"
+      }
+    ]
+  },
+  {
+    "id": "w7-r-009",
+    "week": 7,
+    "topic": "Two-Proportion Test in R (prop.test)",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In R, what mathematical relationship links the `X-squared` statistic returned by `prop.test(c(60, 40), c(200, 200), correct = FALSE)` to the two-proportion $z$-statistic ($z = 2.3094$)?",
+    "r_code": "res <- prop.test(x = c(60, 40), n = c(200, 200), correct = FALSE)\nres$statistic",
+    "options": [
+      {
+        "id": "a",
+        "text": "`X-squared` equals $z^2$ ($2.3094^2 = 5.3333$) and yields the exact same two-tailed $p$-value.",
+        "rationale": "Correct: The square of a standard normal variable is $\\chi^2_1$, so `prop.test(..., correct = FALSE)` returns $X^2 = z^2 = 5.3333$ with identical two-tailed $p = 0.0209$."
+      },
+      {
+        "id": "b",
+        "text": "`X-squared` equals $\\sqrt{z}$.",
+        "rationale": "Incorrect: It is $z^2$, not $\\sqrt{z}$."
+      },
+      {
+        "id": "c",
+        "text": "`X-squared` equals $2z$.",
+        "rationale": "Incorrect: It is $z$ squared, not doubled."
+      },
+      {
+        "id": "d",
+        "text": "They are unrelated tests with different $p$-values.",
+        "rationale": "Incorrect: With `correct = FALSE`, the two-tailed $p$-values are mathematically identical."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because $Z^2 \\sim \\chi^2_1$, `prop.test(c(60, 40), c(200, 200), correct = FALSE)` yields $X^2 = (2.3094)^2 = 5.3333$ and the exact same two-tailed $p$-value ($0.02092$).",
+    "r_solution": "res <- prop.test(x = c(60, 40), n = c(200, 200), correct = FALSE)\nprint(sprintf(\"X2 = %.4f | sqrt(X2) = %.4f | p = %.4f\", res$statistic, sqrt(res$statistic), res$p.value))",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Population Proportions",
+        "url": "../guides/Week7.html#statistical-inferences-about-two-population-proportions-p_1---p_2"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-010",
+    "week": 7,
+    "topic": "Two-Variance F-Test Statistic",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Machine 1 ($n_1 = 16$) yields sample variance $s_1^2 = 45.0$, while Machine 2 ($n_2 = 13$) yields $s_2^2 = 18.0$. Compute the observed **$F$-test statistic** $F = s_1^2 / s_2^2$ for testing $H_0: \\sigma_1^2 = \\sigma_2^2$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.5,
+    "tolerance": 0.01,
+    "solution": "$$F = \\frac{s_1^2}{s_2^2} = \\frac{45.0}{18.0} = 2.50$$ with numerator $df_1 = 16 - 1 = 15$ and denominator $df_2 = 13 - 1 = 12$.",
+    "r_solution": "45.0 / 18.0",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two-Variance F-Test",
+        "url": "../guides/Week7.html#testing-hypotheses-about-two-population-variances-f-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-011",
+    "week": 7,
+    "topic": "F-Test Degrees of Freedom Order",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "For a two-variance $F$-test $F = s_1^2 / s_2^2$ where $n_1 = 16$ and $n_2 = 13$, what are the numerator and denominator degrees of freedom, and does their order matter?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$df_1 = 15, df_2 = 12$; order DOES matter because $F_{15, 12} \\ne F_{12, 15}$.",
+        "rationale": "Correct: Numerator $df_1 = n_1 - 1 = 15$ and denominator $df_2 = n_2 - 1 = 12$; the $F$-distribution is asymmetric in its two degrees of freedom."
+      },
+      {
+        "id": "b",
+        "text": "$df_1 = 16, df_2 = 13$; order does not matter.",
+        "rationale": "Incorrect: Both degrees of freedom subtract $1$ ($n_i - 1$), and order strictly matters."
+      },
+      {
+        "id": "c",
+        "text": "$df = n_1 + n_2 - 2 = 27$",
+        "rationale": "Incorrect: $n_1 + n_2 - 2$ is for a pooled two-sample $t$-test, not an $F$-test."
+      },
+      {
+        "id": "d",
+        "text": "$df_1 = 12, df_2 = 15$; always put the smaller sample size in the numerator.",
+        "rationale": "Incorrect: $df_1$ must always correspond to whichever sample's variance $s_1^2$ sits in the numerator."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The $F$-distribution takes an ordered pair $(df_1, df_2) = (n_1 - 1, n_2 - 1) = (15, 12)$ matching the numerator and denominator variances.",
+    "r_solution": "print(sprintf(\"qf(0.95, 15, 12) = %.3f | qf(0.95, 12, 15) = %.3f\", qf(0.95, 15, 12), qf(0.95, 12, 15)))",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two-Variance F-Test",
+        "url": "../guides/Week7.html#testing-hypotheses-about-two-population-variances-f-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-r-012",
+    "week": 7,
+    "topic": "Running Two-Variance F-Test in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which R function tests $H_0: \\sigma_1^2 / \\sigma_2^2 = 1$ (equality of two population variances) and returns the $F$-statistic, $p$-value, and confidence interval for the variance ratio?",
+    "r_code": "rural <- c(32, 35, 38, 41, 44)\nurban <- c(40, 48, 55, 62, 70)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`var.test(rural, urban)`",
+        "rationale": "Correct: `var.test()` performs the classical two-sample $F$-test for equality of variances."
+      },
+      {
+        "id": "b",
+        "text": "`t.test(rural, urban, var.equal = TRUE)`",
+        "rationale": "Incorrect: That assumes equal variances to compare *means*, rather than testing whether variances are equal."
+      },
+      {
+        "id": "c",
+        "text": "`chisq.test(rural, urban)`",
+        "rationale": "Incorrect: `chisq.test()` is for categorical frequency data."
+      },
+      {
+        "id": "d",
+        "text": "`sd.test(rural, urban)`",
+        "rationale": "Incorrect: There is no base R function called `sd.test()`."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Base R's `var.test(x, y)` runs the two-sample $F$-test for $H_0: \\sigma_1^2 / \\sigma_2^2 = 1$.",
+    "r_solution": "rural <- c(32, 35, 38, 41, 44)\nurban <- c(40, 48, 55, 62, 70)\nvar.test(rural, urban)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two-Variance F-Test",
+        "url": "../guides/Week7.html#testing-hypotheses-about-two-population-variances-f-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-013",
+    "week": 7,
+    "topic": "Interpreting Zero Inside a Two-Population CI",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A $95\\%$ confidence interval for $\\mu_1 - \\mu_2$ is $[-9.16,\\, +1.56]$. What does this interval imply about a two-tailed test of $H_0: \\mu_1 - \\mu_2 = 0$ at $\\alpha = 0.05$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Fail to reject $H_0$, because $0$ is contained inside the $95\\%$ confidence interval.",
+        "rationale": "Correct: Because $0 \\in [-9.16, 1.56]$, zero difference is a plausible value at the $95\\%$ confidence level ($p > 0.05$)."
+      },
+      {
+        "id": "b",
+        "text": "Reject $H_0$, because the lower bound is negative.",
+        "rationale": "Incorrect: Only when the *entire* interval lies strictly above $0$ or strictly below $0$ do we reject $H_0: \\mu_1 - \\mu_2 = 0$."
+      },
+      {
+        "id": "c",
+        "text": "Reject $H_0$, because the sample difference $\\bar{x}_1 - \\bar{x}_2 = -3.80$ is nonzero.",
+        "rationale": "Incorrect: Sample differences are almost always nonzero due to sampling variability; the CI width shows the difference is not statistically significant."
+      },
+      {
+        "id": "d",
+        "text": "Conclude that $\\mu_1$ is definitely smaller than $\\mu_2$.",
+        "rationale": "Incorrect: Positive differences up to $+1.56$ remain consistent with the data."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Whenever $0$ falls inside the $(1 - \\alpha)$ CI for $\\mu_1 - \\mu_2$, we **fail to reject $H_0: \\mu_1 = \\mu_2$** at significance level $\\alpha$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Means (Sigmas Known)",
+        "url": "../guides/Week7.html#inferences-about-the-difference-in-two-means-independent-samples-sigma_1-sigma_2-known"
+      },
+      {
+        "label": "Week 7 Practice Notebook (Week7.ipynb)",
+        "url": "../Week7.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w7-tf-014",
+    "week": 7,
+    "topic": "Normality Sensitivity of the F-Test",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: Like the one-sample $\\chi^2$ variance test, the classical two-variance $F$-test (`var.test()`) is highly sensitive to non-normality, which is why modern practice often defaults directly to Welch's $t$-test rather than pre-testing variances.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: Heavy tails severely distort the $F$-test's Type I error rate, and Welch's $t$-test loses almost no power even when variances truly are equal."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: The two-variance $F$-test is famously sensitive to departures from normality."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The classical $F$-test for variances relies heavily on normality. Because Welch's $t$-test performs reliably regardless of variance equality, defaulting to Welch's test (`var.equal = FALSE`) avoids the fragility of a preliminary $F$-test.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two-Variance F-Test",
+        "url": "../guides/Week7.html#testing-hypotheses-about-two-population-variances-f-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-015",
+    "week": 7,
+    "topic": "Two-Sample Pooled t-Test Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Two independent samples yield $n_1 = 10, \\bar{x}_1 = 54, s_1^2 = 16$ and $n_2 = 10, \\bar{x}_2 = 48, s_2^2 = 24$ (so $s_p^2 = 20$). Compute the pooled **$t$-statistic** for $H_0: \\mu_1 - \\mu_2 = 0$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 3.0,
+    "tolerance": 0.02,
+    "solution": "Standard error: $SE = \\sqrt{s_p^2\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)} = \\sqrt{20\\left(\\frac{1}{10} + \\frac{1}{10}\\right)} = \\sqrt{4} = 2.0$. Therefore, $$t = \\frac{54 - 48}{2.0} = 3.00$$ with $df = 18$.",
+    "r_solution": "sp2 <- (9 * 16 + 9 * 24) / 18\n(54 - 48) / sqrt(sp2 * (1/10 + 1/10))",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Pooled-Variance t-Test",
+        "url": "../guides/Week7.html#case-a-equal-variances-assumed-sigma_12-sigma_22-pooled-variance-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-r-016",
+    "week": 7,
+    "topic": "Matched-Pairs t-Test in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which two R expressions produce the **exact same** $t$-statistic, $df$, and $p$-value for paired vectors `after` and `before`?",
+    "r_code": "before <- c(72, 68, 75, 80, 74)\nafter <- c(78, 71, 79, 82, 80)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`t.test(after, before, paired = TRUE)` and `t.test(after - before, mu = 0)`",
+        "rationale": "Correct: A matched-pairs $t$-test is mathematically identical to a one-sample $t$-test on the difference vector `d = after - before` against `mu = 0`."
+      },
+      {
+        "id": "b",
+        "text": "`t.test(after, before, paired = TRUE)` and `t.test(after, before, var.equal = TRUE)`",
+        "rationale": "Incorrect: `var.equal = TRUE` runs an independent-samples pooled test with $df = 8$, ignoring the pairing."
+      },
+      {
+        "id": "c",
+        "text": "`t.test(after, before)` and `t.test(after - before)`",
+        "rationale": "Incorrect: Without `paired = TRUE`, `t.test(after, before)` runs an independent Welch's $t$-test."
+      },
+      {
+        "id": "d",
+        "text": "`var.test(after, before)` and `t.test(after - before)`",
+        "rationale": "Incorrect: `var.test()` compares variances via an $F$-test, not mean differences."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Pairing collapses two dependent vectors into a single vector of differences `d = after - before`, so `t.test(after, before, paired = TRUE)` and `t.test(after - before, mu = 0)` are algebraically identical.",
+    "r_solution": "before <- c(72, 68, 75, 80, 74)\nafter <- c(78, 71, 79, 82, 80)\nprint(sprintf(\"Paired t=%.4f | One-sample diff t=%.4f\", t.test(after, before, paired = TRUE)$statistic, t.test(after - before, mu = 0)$statistic))",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Matched-Pairs t-Test",
+        "url": "../guides/Week7.html#inferences-for-two-related-populations-matched-pairs-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-017",
+    "week": 7,
+    "topic": "Welch's t-Test Degrees of Freedom Bounds",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "For Welch's unequal-variance $t$-test with sample sizes $n_1 = 12$ and $n_2 = 20$, in what range does the Satterthwaite approximate degrees of freedom $df_W$ always fall?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Between $\\min(n_1 - 1, n_2 - 1) = 11$ and $n_1 + n_2 - 2 = 30$",
+        "rationale": "Correct: Satterthwaite's $df_W$ is always bounded below by $\\min(n_1 - 1, n_2 - 1)$ and bounded above by the pooled $df = n_1 + n_2 - 2$."
+      },
+      {
+        "id": "b",
+        "text": "Always strictly greater than $n_1 + n_2 = 32$",
+        "rationale": "Incorrect: Welch's $df_W$ never exceeds $n_1 + n_2 - 2$."
+      },
+      {
+        "id": "c",
+        "text": "Always equal to $n_1 - n_2$",
+        "rationale": "Incorrect: Degrees of freedom can never be negative."
+      },
+      {
+        "id": "d",
+        "text": "Always equal to $1$",
+        "rationale": "Incorrect: $df_W$ grows with both sample sizes."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Welch-Satterthwaite degrees of freedom satisfy $\\min(n_1 - 1, n_2 - 1) \\le df_W \\le n_1 + n_2 - 2$, approaching the upper bound when variances are similar and the lower bound when one group dominates the variance.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Welch's t-Test",
+        "url": "../guides/Week7.html#case-b-unequal-variances-sigma_12-ne-sigma_22-welchs-satterthwaite-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-018",
+    "week": 7,
+    "topic": "Two-Proportion 95% Confidence Interval Margin of Error",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In two independent surveys, $\\hat{p}_1 = 0.50$ ($n_1 = 100$) and $\\hat{p}_2 = 0.30$ ($n_2 = 100$). Compute the **unpooled standard error** $SE = \\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1} + \\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}$ for a CI for $p_1 - p_2$ (rounded to 4 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.0678,
+    "tolerance": 0.001,
+    "solution": "$$SE = \\sqrt{\\frac{0.50(0.50)}{100} + \\frac{0.30(0.70)}{100}} = \\sqrt{0.0025 + 0.0021} = \\sqrt{0.0046} \\approx 0.0678$$",
+    "r_solution": "round(sqrt(0.5 * 0.5 / 100 + 0.3 * 0.7 / 100), 4)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Population Proportions",
+        "url": "../guides/Week7.html#statistical-inferences-about-two-population-proportions-p_1---p_2"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-019",
+    "week": 7,
+    "topic": "F-Test Null Value for Variance Ratio",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a two-variance $F$-test (`var.test(x, y)`), what value inside the $95\\%$ confidence interval for $\\sigma_1^2 / \\sigma_2^2$ leads you to **fail to reject** $H_0: \\sigma_1^2 = \\sigma_2^2$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0$",
+        "rationale": "Incorrect: $0$ is the null value for a *difference* ($\\mu_1 - \\mu_2 = 0$), not a *ratio*! A ratio of positive variances can never be $0$."
+      },
+      {
+        "id": "b",
+        "text": "$1$",
+        "rationale": "Correct: $\\sigma_1^2 = \\sigma_2^2$ is equivalent to $\\sigma_1^2 / \\sigma_2^2 = 1$; if $1$ lies inside the $95\\%$ CI for the variance ratio, fail to reject $H_0$."
+      },
+      {
+        "id": "c",
+        "text": "$0.05$",
+        "rationale": "Incorrect: $0.05$ is the significance level $\\alpha$, not the null variance ratio."
+      },
+      {
+        "id": "d",
+        "text": "$s_1^2 - s_2^2$",
+        "rationale": "Incorrect: The $F$-test evaluates the ratio $s_1^2 / s_2^2$, not the difference."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Because `var.test()` estimates the **ratio** $\\sigma_1^2 / \\sigma_2^2$, equal variances correspond to a ratio of **$1$** (not $0$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two-Variance F-Test",
+        "url": "../guides/Week7.html#testing-hypotheses-about-two-population-variances-f-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-020",
+    "week": 7,
+    "topic": "Nonzero Hypothesized Difference (D0)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A pharmaceutical firm tests whether Drug A lowers cholesterol by **more than $10$ mg/dL** compared to Drug B ($H_0: \\mu_A - \\mu_B \\le 10$ vs. $H_a: \\mu_A - \\mu_B > 10$). What changes in the numerator of the two-sample $t$-statistic?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The numerator becomes $(\\bar{x}_A - \\bar{x}_B) - 10$ (passing `mu = 10` in R's `t.test()`).",
+        "rationale": "Correct: The general two-sample test numerator is $(\\bar{x}_1 - \\bar{x}_2) - D_0$, where $D_0 = 10$."
+      },
+      {
+        "id": "b",
+        "text": "You still subtract $0$ in the numerator and add $10$ to the critical value.",
+        "rationale": "Incorrect: Critical values live on the standardized $t$-scale, not raw mg/dL units."
+      },
+      {
+        "id": "c",
+        "text": "You must divide the denominator by $10$.",
+        "rationale": "Incorrect: $D_0$ shifts the numerator only and does not alter the standard error."
+      },
+      {
+        "id": "d",
+        "text": "A two-sample $t$-test can only test $D_0 = 0$.",
+        "rationale": "Incorrect: Any hypothesized difference $D_0$ can be tested via `t.test(x, y, mu = D0)`."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "For any hypothesized difference $D_0$, the test statistic is $t = \\frac{(\\bar{x}_1 - \\bar{x}_2) - D_0}{SE}$, implemented in R with `t.test(x, y, mu = 10, alternative = \"greater\")`.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Means (Sigmas Unknown)",
+        "url": "../guides/Week7.html#inferences-about-the-difference-in-two-means-independent-samples-sigma_1-sigma_2-unknown"
+      }
+    ]
+  },
+  {
+    "id": "w7-r-021",
+    "week": 7,
+    "topic": "Formula Interface for Two-Sample t-Test in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In `nsalary.csv`, `SALARY` is numeric and `RURAL` is a two-level indicator (`Rural` vs. `Non-Rural`). Which R call tests whether mean salaries differ between rural and non-rural offices using Welch's $t$-test?",
+    "r_code": "nsalary <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/nsalary.csv\")",
+    "options": [
+      {
+        "id": "a",
+        "text": "`t.test(SALARY ~ RURAL, data = nsalary)`",
+        "rationale": "Correct: Formula syntax `numeric ~ group` automatically splits `SALARY` by the two levels of `RURAL` and runs Welch's $t$-test (`var.equal = FALSE` by default)."
+      },
+      {
+        "id": "b",
+        "text": "`t.test(RURAL ~ SALARY, data = nsalary)`",
+        "rationale": "Incorrect: The numeric response must be on the left-hand side of `~`, and the grouping factor on the right."
+      },
+      {
+        "id": "c",
+        "text": "`t.test(SALARY ~ RURAL, data = nsalary, paired = TRUE)`",
+        "rationale": "Incorrect: Rural and non-rural employees are two *independent* groups, not paired observations."
+      },
+      {
+        "id": "d",
+        "text": "`prop.test(SALARY ~ RURAL, data = nsalary)`",
+        "rationale": "Incorrect: `SALARY` is continuous, not a binary proportion."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "R's formula notation `t.test(response ~ group, data = df)` runs Welch's two-sample $t$-test comparing the mean of `response` across the two levels of `group`.",
+    "r_solution": "nsalary <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/nsalary.csv\")\nt.test(SALARY ~ RURAL, data = nsalary)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Welch's t-Test",
+        "url": "../guides/Week7.html#case-b-unequal-variances-sigma_12-ne-sigma_22-welchs-satterthwaite-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-mc-022",
+    "week": 7,
+    "topic": "Variance of the Difference Between Two Independent Means",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why does the standard error of $\\bar{x}_1 - \\bar{x}_2$ for two independent samples **add** the variances $\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}$ rather than **subtract** them?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Because for independent random variables, $\\text{Var}(X - Y) = \\text{Var}(X) + (-1)^2\\text{Var}(Y) = \\text{Var}(X) + \\text{Var}(Y)$; uncertainty from both samples compounds.",
+        "rationale": "Correct: Subtracting two noisy estimates combines their independent uncertainties—the variance of a difference equals the *sum* of variances."
+      },
+      {
+        "id": "b",
+        "text": "Because subtracting variances would always produce a positive number that is too large.",
+        "rationale": "Incorrect: Subtracting variances could even yield a *negative* number under the square root!"
+      },
+      {
+        "id": "c",
+        "text": "Because $\\bar{x}_1$ and $\\bar{x}_2$ are always positively correlated.",
+        "rationale": "Incorrect: Independent samples have zero covariance between $\\bar{x}_1$ and $\\bar{x}_2$."
+      },
+      {
+        "id": "d",
+        "text": "Because we only add variances when $n_1 = n_2$.",
+        "rationale": "Incorrect: Variances of independent sums or differences ALWAYS add regardless of sample sizes."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "For independent variables, $\\text{Var}(\\bar{x}_1 - \\bar{x}_2) = \\text{Var}(\\bar{x}_1) + (-1)^2\\text{Var}(\\bar{x}_2) = \\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}$. Randomness never cancels when taking the difference of two independent samples.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Means (Sigmas Known)",
+        "url": "../guides/Week7.html#inferences-about-the-difference-in-two-means-independent-samples-sigma_1-sigma_2-known"
+      }
+    ]
+  },
+  {
+    "id": "w7-tf-023",
+    "week": 7,
+    "topic": "Benefits of Blocking / Pairing in Experimental Design",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: When strong subject-to-subject variation exists (e.g., baseline employee skill), a matched-pairs design typically achieves much higher statistical power than an independent two-sample design of the same size.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: Differencing within each subject cancels baseline subject-to-subject noise, shrinking the standard error dramatically and increasing power despite fewer degrees of freedom."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: Removing baseline variation via pairing is one of the most effective ways to boost statistical power."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because $\\text{Var}(X_1 - X_2) = \\sigma_1^2 + \\sigma_2^2 - 2\\,\\text{Cov}(X_1, X_2)$, positive within-pair correlation shrinks variance substantially, yielding tighter CIs and higher power.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Matched-Pairs t-Test",
+        "url": "../guides/Week7.html#inferences-for-two-related-populations-matched-pairs-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w7-num-024",
+    "week": 7,
+    "topic": "Two-Sample z-Interval Upper Bound",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Two independent samples give $\\bar{x}_1 = 120, \\sigma_1 = 15, n_1 = 25$ and $\\bar{x}_2 = 112, \\sigma_2 = 20, n_2 = 25$. Compute the **upper bound** of the $95\\%$ confidence interval for $\\mu_1 - \\mu_2$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 17.8,
+    "tolerance": 0.05,
+    "solution": "Point estimate: $120 - 112 = 8.0$. Standard error: $\\sqrt{\\frac{225}{25} + \\frac{400}{25}} = \\sqrt{9 + 16} = 5.0$. Upper bound $= 8.0 + 1.96(5.0) = 8.0 + 9.80 = 17.80$.",
+    "r_solution": "round((120 - 112) + qnorm(0.975) * sqrt(15^2 / 25 + 20^2 / 25), 2)",
+    "references": [
+      {
+        "label": "Week 7 Study Guide — Two Means (Sigmas Known)",
+        "url": "../guides/Week7.html#inferences-about-the-difference-in-two-means-independent-samples-sigma_1-sigma_2-known"
+      }
+    ]
+  }
+]

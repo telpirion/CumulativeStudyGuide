@@ -1,0 +1,877 @@
+[
+  {
+    "id": "w2-num-001",
+    "week": 2,
+    "topic": "Median Position",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a sorted dataset of $n = 110$ observations, at what ordered position is the **median** located?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 55.5,
+    "tolerance": 0.01,
+    "units": "th position",
+    "solution": "For an ordered array of size $n = 110$, the median position is $\\frac{n + 1}{2} = \\frac{111}{2} = 55.5$, meaning the average of the 55th and 56th ordered values.",
+    "r_solution": "n <- 110\n(n + 1) / 2",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Central Tendency",
+        "url": "../guides/Week2.html#measures-of-central-tendency-ungrouped-data"
+      },
+      {
+        "label": "Week 2 Practice Notebook (Week2.ipynb)",
+        "url": "../Week2.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-002",
+    "week": 2,
+    "topic": "Mean, Median, and Mode",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Consider the sample data: `5, 4, 6, 6, 4, 5, 3, 2, 6, 4, 6, 3, 5`. Compute the **sample mean** $\\bar{x}$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 4.54,
+    "tolerance": 0.01,
+    "solution": "Summing all $n = 13$ observations gives $\\sum x_i = 59$. Therefore, $$\\bar{x} = \\frac{59}{13} \\approx 4.5385 \\approx 4.54$$",
+    "r_solution": "x <- c(5, 4, 6, 6, 4, 5, 3, 2, 6, 4, 6, 3, 5)\nround(mean(x), 2)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Central Tendency",
+        "url": "../guides/Week2.html#measures-of-central-tendency-ungrouped-data"
+      },
+      {
+        "label": "Week 2 Practice Notebook (Week2.ipynb)",
+        "url": "../Week2.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-003",
+    "week": 2,
+    "topic": "Sample Variance vs. Population Variance",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why does the **sample variance** $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$ divide by $n - 1$ instead of $n$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Because dividing by $n$ overestimates the population variance $\\sigma^2$.",
+        "rationale": "Incorrect: Dividing by $n$ produces a smaller number and systematically underestimates $\\sigma^2$."
+      },
+      {
+        "id": "b",
+        "text": "Because using $\\bar{x}$ instead of $\\mu$ consumes 1 degree of freedom, and dividing by $n - 1$ (Bessel's correction) makes $s^2$ an unbiased estimator of $\\sigma^2$.",
+        "rationale": "Correct: Since $\\sum (x_i - \\bar{x}) = 0$, only $n - 1$ deviations vary freely; dividing by $n - 1$ corrects the downward bias so $E[s^2] = \\sigma^2$."
+      },
+      {
+        "id": "c",
+        "text": "Because the largest observation is always removed before computing variance.",
+        "rationale": "Incorrect: All $n$ observations remain in the numerator sum of squared deviations."
+      },
+      {
+        "id": "d",
+        "text": "Because sample variance is always smaller than population variance when $n > 1$.",
+        "rationale": "Incorrect: Dividing by a smaller denominator ($n - 1 < n$) makes $s^2$ larger, not smaller."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Deviations around the sample mean $\\bar{x}$ are slightly smaller on average than deviations around the true population mean $\\mu$. Dividing by $n - 1$ degrees of freedom yields an unbiased estimator of $\\sigma^2$.",
+    "r_solution": "x <- c(10, 12, 15, 18, 20)\ns2 <- sum((x - mean(x))^2) / (length(x) - 1)\nprint(sprintf(\"Manual s^2 = %.4f | R var(x) = %.4f\", s2, var(x)))",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-004",
+    "week": 2,
+    "topic": "Grouped Data Mean",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Compute the **approximate mean** for the grouped frequency distribution below (rounded to 2 decimal places):\n\n| Class Interval | Frequency ($f$) |\n| :--- | :---: |\n| 10 – under 30 | 5 |\n| 30 – under 50 | 12 |\n| 50 – under 70 | 18 |\n| 70 – under 90 | 10 |\n| 90 – under 110 | 5 |",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 59.2,
+    "tolerance": 0.05,
+    "solution": "Use class midpoints $M = \\{20, 40, 60, 80, 100\\}$ with total frequency $N = 5 + 12 + 18 + 10 + 5 = 50$: $$\\sum fM = 5(20) + 12(40) + 18(60) + 10(80) + 5(100) = 100 + 480 + 1080 + 800 + 500 = 2960$$ $$\\bar{x} = \\frac{2960}{50} = 59.20$$",
+    "r_solution": "mids <- c(20, 40, 60, 80, 100)\nfreq <- c(5, 12, 18, 10, 5)\nsum(mids * freq) / sum(freq)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Grouped Data",
+        "url": "../guides/Week2.html#measures-of-central-tendency-and-variability-grouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-005",
+    "week": 2,
+    "topic": "Chebyshev's Theorem",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A distribution of warehouse order processing times has an <strong>unknown shape</strong>, mean $\\mu = 42$ minutes, and standard deviation $\\sigma = 6$ minutes. According to **Chebyshev's Theorem**, at least what percentage of processing times lie between $24$ and $60$ minutes?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$75.0\\%$",
+        "rationale": "Incorrect: $75\\%$ corresponds to $k = 2$ standard deviations ($30$ to $54$ minutes), not $k = 3$."
+      },
+      {
+        "id": "b",
+        "text": "$88.9\\%$",
+        "rationale": "Correct: $24$ and $60$ are $k = (60 - 42)/6 = 3$ standard deviations from the mean, so at least $1 - 1/3^2 = 8/9 \\approx 88.89\\%$ lie in this interval."
+      },
+      {
+        "id": "c",
+        "text": "$95.0\\%$",
+        "rationale": "Incorrect: $95\\%$ is the Empirical Rule figure for $k = 2$ on a bell-shaped distribution, which cannot be assumed here."
+      },
+      {
+        "id": "d",
+        "text": "$99.7\\%$",
+        "rationale": "Incorrect: $99.7\\%$ requires the Empirical Rule (bell-shaped/normal distribution), whereas the shape here is unknown."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Find the number of standard deviations from the mean: $k = \\frac{60 - 42}{6} = 3$. By Chebyshev's Theorem (valid for *any* distribution shape when $k > 1$), the proportion within $\\pm k\\sigma$ is at least $1 - \\frac{1}{k^2} = 1 - \\frac{1}{9} = \\frac{8}{9} \\approx 88.89\\%$.",
+    "r_solution": "k <- (60 - 42) / 6\n(1 - 1 / k^2) * 100",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-006",
+    "week": 2,
+    "topic": "Empirical Rule",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Battery lifespans are approximately **bell-shaped (normal)** with $\\mu = 500$ hours and $\\sigma = 40$ hours. Using the **Empirical Rule**, approximately what percentage of batteries last between $420$ and $580$ hours?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$68\\%$",
+        "rationale": "Incorrect: $68\\%$ falls within $\\pm 1\\sigma$ ($460$ to $540$ hours)."
+      },
+      {
+        "id": "b",
+        "text": "$75\\%$",
+        "rationale": "Incorrect: $75\\%$ is Chebyshev's conservative lower bound for $k = 2$, not the Empirical Rule approximation."
+      },
+      {
+        "id": "c",
+        "text": "$95\\%$",
+        "rationale": "Correct: $420$ to $580$ spans $\\mu \\pm 2\\sigma$, which captures approximately $95\\%$ of observations in a bell-shaped distribution."
+      },
+      {
+        "id": "d",
+        "text": "$99.7\\%$",
+        "rationale": "Incorrect: $99.7\\%$ corresponds to $\\mu \\pm 3\\sigma$ ($380$ to $620$ hours)."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Compute $k = \\frac{580 - 500}{40} = 2$. Under the Empirical Rule for bell-shaped data, approximately $68\\%$ fall within $\\pm 1\\sigma$, **$95\\%$** within $\\pm 2\\sigma$, and $99.7\\%$ within $\\pm 3\\sigma$.",
+    "r_solution": "diff(pnorm(c(420, 580), mean = 500, sd = 40)) * 100",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-007",
+    "week": 2,
+    "topic": "Coefficient of Variation (CV)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Stock A has a mean price of $\\$200$ ($s = \\$20$), while Stock B has a mean price of $\\$25$ ($s = \\$5$). Which stock exhibits greater **relative variability**, and what is its Coefficient of Variation ($CV$)?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Stock A, with $CV = 10\\%$",
+        "rationale": "Incorrect: Stock A has a larger absolute standard deviation ($20 > 5$), but a smaller relative $CV = 20/200 = 10\\%$."
+      },
+      {
+        "id": "b",
+        "text": "Stock B, with $CV = 20\\%$",
+        "rationale": "Correct: $CV_B = (5 / 25) \\times 100\\% = 20\\%$, which is double Stock A's $CV_A = (20 / 200) \\times 100\\% = 10\\%$."
+      },
+      {
+        "id": "c",
+        "text": "Stock A, with $CV = 20\\%$",
+        "rationale": "Incorrect: Stock A's $CV$ is $10\\%$, not $20\\%$."
+      },
+      {
+        "id": "d",
+        "text": "Both stocks have identical relative variability.",
+        "rationale": "Incorrect: Their $CV$ values are $10\\%$ and $20\\%$, respectively."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The Coefficient of Variation expresses dispersion relative to the mean: $CV = \\frac{s}{\\bar{x}} \\times 100\\%$. Here $CV_A = \\frac{20}{200} = 10\\%$ and $CV_B = \\frac{5}{25} = 20\\%$, so Stock B has greater relative variability.",
+    "r_solution": "cv_a <- (20 / 200) * 100\ncv_b <- (5 / 25) * 100\nprint(sprintf(\"CV_A = %.1f%% | CV_B = %.1f%%\", cv_a, cv_b))",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-008",
+    "week": 2,
+    "topic": "z-Score Standardization",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A sales representative generates $\\$74{,}000$ in monthly revenue in a region where $\\mu = \\$62{,}000$ and $\\sigma = \\$8{,}000$. Compute the rep's **$z$-score**.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 1.5,
+    "tolerance": 0.01,
+    "solution": "The standardized $z$-score is: $$z = \\frac{x - \\mu}{\\sigma} = \\frac{74000 - 62000}{8000} = \\frac{12000}{8000} = 1.50$$",
+    "r_solution": "(74000 - 62000) / 8000",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-009",
+    "week": 2,
+    "topic": "Tukey Outlier Fences",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A dataset has first quartile $Q_1 = 32$ and third quartile $Q_3 = 52$. Using **Tukey's $1.5 \\times IQR$ rule**, what are the lower and upper inner outlier fences?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower = $12$, Upper = $72$",
+        "rationale": "Incorrect: That subtracts and adds $1.0 \\times IQR = 20$ instead of $1.5 \\times IQR = 30$."
+      },
+      {
+        "id": "b",
+        "text": "Lower = $2$, Upper = $82$",
+        "rationale": "Correct: $IQR = 52 - 32 = 20$, so $1.5 \\times IQR = 30$. Lower fence $= 32 - 30 = 2$; Upper fence $= 52 + 30 = 82$."
+      },
+      {
+        "id": "c",
+        "text": "Lower = $-28$, Upper = $112$",
+        "rationale": "Incorrect: That uses $3.0 \\times IQR = 60$ (outer/extreme fences) instead of the $1.5 \\times IQR$ inner fences."
+      },
+      {
+        "id": "d",
+        "text": "Lower = $22$, Upper = $62$",
+        "rationale": "Incorrect: That uses $0.5 \\times IQR = 10$ instead of $1.5 \\times IQR = 30$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Compute $IQR = Q_3 - Q_1 = 52 - 32 = 20$. The Tukey inner fences are $Q_1 - 1.5(IQR) = 32 - 30 = 2$ and $Q_3 + 1.5(IQR) = 52 + 30 = 82$.",
+    "r_solution": "q1 <- 32\nq3 <- 52\niqr_val <- q3 - q1\nc(lower = q1 - 1.5 * iqr_val, upper = q3 + 1.5 * iqr_val)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Shape & Outlier Detection",
+        "url": "../guides/Week2.html#measures-of-shape-outlier-detection"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-010",
+    "week": 2,
+    "topic": "Skewness Direction & Mean-Median Relationship",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a unimodal **positively (right-) skewed** distribution of executive salaries, which ordering typically holds among the mean, median, and mode?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$\\text{Mean} < \\text{Median} < \\text{Mode}$",
+        "rationale": "Incorrect: That ordering corresponds to a negatively (left-) skewed distribution."
+      },
+      {
+        "id": "b",
+        "text": "$\\text{Mode} < \\text{Median} < \\text{Mean}$",
+        "rationale": "Correct: Extreme high values in the right tail pull the arithmetic mean above the median, while the peak (mode) lies to the left."
+      },
+      {
+        "id": "c",
+        "text": "$\\text{Mean} = \\text{Median} = \\text{Mode}$",
+        "rationale": "Incorrect: Equality of all three holds for symmetric unimodal distributions."
+      },
+      {
+        "id": "d",
+        "text": "$\\text{Median} < \\text{Mode} < \\text{Mean}$",
+        "rationale": "Incorrect: The median typically lies between the mode and the mean in a unimodal skewed distribution."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "High extreme values in a right-skewed distribution exert strong leverage on the arithmetic mean, pulling it rightward so that $\\text{Mode} < \\text{Median} < \\text{Mean}$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Shape & Outlier Detection",
+        "url": "../guides/Week2.html#measures-of-shape-outlier-detection"
+      },
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-011",
+    "week": 2,
+    "topic": "Karl Pearson's Coefficient of Skewness",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A sample of retail transaction amounts has mean $\\bar{x} = 86$, median $= 80$, and standard deviation $s = 12$. Calculate **Karl Pearson's second coefficient of skewness**, $Sk_p = \\frac{3(\\bar{x} - \\text{Median})}{s}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 1.5,
+    "tolerance": 0.01,
+    "solution": "Substitute directly into Karl Pearson's skewness formula: $$Sk_p = \\frac{3(86 - 80)}{12} = \\frac{18}{12} = 1.50$$ The positive value indicates right skewness.",
+    "r_solution": "3 * (86 - 80) / 12",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Shape & Outlier Detection",
+        "url": "../guides/Week2.html#measures-of-shape-outlier-detection"
+      },
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-012",
+    "week": 2,
+    "topic": "Bowley's Coefficient of Skewness",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A skewed income dataset has $Q_1 = 40$, Median ($Q_2$) $= 50$, and $Q_3 = 80$. Compute **Bowley's quartile coefficient of skewness**, $Sk_B = \\frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.5,
+    "tolerance": 0.01,
+    "solution": "Using Bowley's quartile formula: $$Sk_B = \\frac{80 + 40 - 2(50)}{80 - 40} = \\frac{20}{40} = 0.50$$",
+    "r_solution": "q1 <- 40; q2 <- 50; q3 <- 80\n(q3 + q1 - 2 * q2) / (q3 - q1)",
+    "references": [
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      },
+      {
+        "label": "Week 2 Study Guide — Measures of Shape & Outlier Detection",
+        "url": "../guides/Week2.html#measures-of-shape-outlier-detection"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-013",
+    "week": 2,
+    "topic": "Kurtosis Classification",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A financial return distribution has moment kurtosis $a_4 = 5.4$ (excess kurtosis $g_2 = +2.4$). How is this distribution classified?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Mesokurtic (normal-like tail weight)",
+        "rationale": "Incorrect: A mesokurtic (normal) distribution has $a_4 = 3$ and excess kurtosis $g_2 = 0$."
+      },
+      {
+        "id": "b",
+        "text": "Platykurtic (lighter tails, flatter peak)",
+        "rationale": "Incorrect: Platykurtic distributions have $a_4 < 3$ ($g_2 < 0$)."
+      },
+      {
+        "id": "c",
+        "text": "Leptokurtic (heavier tails and sharper peak than normal)",
+        "rationale": "Correct: $a_4 > 3$ ($g_2 > 0$) signifies a leptokurtic distribution with heavy tails and higher extreme-event risk."
+      },
+      {
+        "id": "d",
+        "text": "Negatively skewed",
+        "rationale": "Incorrect: Kurtosis measures tail weight/peakedness, not asymmetry (skewness)."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Compared against the normal benchmark ($a_4 = 3$, $g_2 = 0$), a distribution with $a_4 > 3$ ($g_2 > 0$) is **leptokurtic**, indicating heavier tails and a sharper central peak.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      },
+      {
+        "label": "Week 2 Study Guide — Measures of Shape & Outlier Detection",
+        "url": "../guides/Week2.html#measures-of-shape-outlier-detection"
+      }
+    ]
+  },
+  {
+    "id": "w2-r-014",
+    "week": 2,
+    "topic": "Wilcox 20% Trimmed Mean in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What does `mean(x, trim = 0.2)` compute on the 10-element vector below?",
+    "r_code": "x <- c(10, 12, 14, 15, 16, 17, 18, 19, 20, 150)\nmean(x, trim = 0.2)",
+    "options": [
+      {
+        "id": "a",
+        "text": "$16.5$",
+        "rationale": "Correct: Trimming $20\\%$ from each tail of $n = 10$ removes the lowest 2 values (`10, 12`) and highest 2 values (`20, 150`), averaging the middle 6 values `(14+15+16+17+18+19)/6 = 16.5`."
+      },
+      {
+        "id": "b",
+        "text": "$29.1$",
+        "rationale": "Incorrect: $29.1$ is the untrimmed sample mean, heavily distorted by the outlier `150`."
+      },
+      {
+        "id": "c",
+        "text": "$16.8$",
+        "rationale": "Incorrect: $16.8$ trims only $10\\%$ (1 value from each end) instead of $20\\%$."
+      },
+      {
+        "id": "d",
+        "text": "$15.5$",
+        "rationale": "Incorrect: $15.5$ removes $20\\%$ only from the upper tail rather than symmetrically from both tails."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "In R, `trim = 0.2` removes $\\lfloor 0.2 \\times 10 \\rfloor = 2$ observations from *each* end of the sorted vector, leaving `{14, 15, 16, 17, 18, 19}` whose mean is $99 / 6 = 16.5$.",
+    "r_solution": "x <- c(10, 12, 14, 15, 16, 17, 18, 19, 20, 150)\nmean(x, trim = 0.2)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Central Tendency",
+        "url": "../guides/Week2.html#measures-of-central-tendency-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-015",
+    "week": 2,
+    "topic": "Wilcox Masking & Winsorized Variance",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "How does **Winsorizing** a sample at $20\\%$ differ from **trimming** a sample at $20\\%$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Trimming drops the extreme $20\\%$ from each tail; Winsorizing replaces those extreme values with the nearest remaining non-trimmed boundary values.",
+        "rationale": "Correct: Trimming reduces effective sample size to $n - 2g$, whereas Winsorizing preserves all $n$ observations by clamping the $g$ smallest and $g$ largest values to $x_{(g+1)}$ and $x_{(n-g)}$."
+      },
+      {
+        "id": "b",
+        "text": "Trimming only affects the right tail; Winsorizing only affects the left tail.",
+        "rationale": "Incorrect: Both trimming and Winsorizing operate symmetrically on both tails."
+      },
+      {
+        "id": "c",
+        "text": "Winsorizing deletes outliers completely; trimming replaces them with the sample mean.",
+        "rationale": "Incorrect: This reverses the definitions—trimming deletes extreme values, while Winsorizing pulls them inward to the tail cutoffs."
+      },
+      {
+        "id": "d",
+        "text": "Winsorizing can only be applied to nominal data.",
+        "rationale": "Incorrect: Both techniques apply to quantitative data."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "With $g = \\lfloor \\gamma n \\rfloor$, trimming discards the $g$ smallest and $g$ largest observations, while **Winsorizing** replaces them with $x_{(g+1)}$ and $x_{(n-g)}$ respectively—used to compute Wilcox's robust Winsorized variance $s_w^2$.",
+    "r_solution": "x <- sort(c(10, 12, 14, 15, 16, 17, 18, 19, 20, 150))\ng <- floor(0.2 * length(x))\nxw <- x\nxw[1:g] <- x[g + 1]\nxw[(length(x) - g + 1):length(x)] <- x[length(x) - g]\nprint(sprintf(\"Sample var = %.2f | Winsorized var = %.2f\", var(x), var(xw)))",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-016",
+    "week": 2,
+    "topic": "Outlier Masking Effect",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why can classical $z$-score outlier detection ($|z| > 2$ or $|z| > 3$) fail due to **masking** when multiple extreme outliers are present?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Outliers inflate both $\\bar{x}$ and $s$, which shrinks the computed $z$-scores of the outliers themselves so they appear normal.",
+        "rationale": "Correct: Because $\\bar{x}$ and $s$ have a $0\\%$ breakdown point, extreme values pull the mean toward themselves and blow up $s$, hiding outliers from $|z|$ rules."
+      },
+      {
+        "id": "b",
+        "text": "Outliers force the sample standard deviation $s$ to become zero.",
+        "rationale": "Incorrect: Outliers drastically *increase* $s$ rather than driving it to zero."
+      },
+      {
+        "id": "c",
+        "text": "Classical $z$-scores can only be computed when $n > 100$.",
+        "rationale": "Incorrect: $z$-scores can be computed for any $n \\ge 2$, regardless of sample size."
+      },
+      {
+        "id": "d",
+        "text": "Outliers make the IQR larger than the range.",
+        "rationale": "Incorrect: The interquartile range can never exceed the full range."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Masking occurs because $\\bar{x}$ and $s$ are non-robust: extreme observations pull $\\bar{x}$ and dramatically inflate $s$, reducing $|x_i - \\bar{x}| / s$ so the outliers go undetected. Robust boxplot fences ($1.5 \\times IQR$) or MAD-based rules resist masking.",
+    "r_solution": "x <- c(10, 11, 12, 12, 13, 14, 15, 100, 110)\nround((x - mean(x)) / sd(x), 2)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Shape & Outlier Detection",
+        "url": "../guides/Week2.html#measures-of-shape-outlier-detection"
+      }
+    ]
+  },
+  {
+    "id": "w2-r-017",
+    "week": 2,
+    "topic": "Quantile Algorithms in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Why does the Week 2 Study Guide specify `quantile(x, type = 6)` when reconciling R output with textbook quartile formulas?",
+    "r_code": "x <- c(12, 15, 18, 22, 27, 35, 41)\nquantile(x, probs = c(0.25, 0.50, 0.75), type = 6)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`type = 6` uses the $(n + 1)p$ position formula, matching standard introductory statistics textbook quartiles.",
+        "rationale": "Correct: R's default `type = 7` uses $1 + (n - 1)p$, whereas `type = 6` computes percentile positions via $p(n + 1)$."
+      },
+      {
+        "id": "b",
+        "text": "`type = 6` automatically drops all missing (`NA`) values without needing `na.rm = TRUE`.",
+        "rationale": "Incorrect: Missing values still require `na.rm = TRUE` for all `type` settings."
+      },
+      {
+        "id": "c",
+        "text": "`type = 6` returns a 20% trimmed mean instead of quartiles.",
+        "rationale": "Incorrect: `quantile()` always computes quantiles/percentiles, not trimmed means."
+      },
+      {
+        "id": "d",
+        "text": "`type = 6` is the only quantile type that works on unsorted vectors.",
+        "rationale": "Incorrect: `quantile()` sorts the input internally for all nine algorithm types."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "R supports nine quantile algorithms (`type = 1` through `9`). Setting `type = 6` uses $i = p(n + 1)$, which matches the standard textbook quartile/percentile locator formula.",
+    "r_solution": "x <- c(12, 15, 18, 22, 27, 35, 41)\nquantile(x, probs = c(0.25, 0.50, 0.75), type = 6)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-r-018",
+    "week": 2,
+    "topic": "Horizontal Boxplots in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which R call correctly renders a **horizontal** boxplot of `MPG` from the `mileage.csv` course dataset?",
+    "r_code": "mileage <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/mileage.csv\")",
+    "options": [
+      {
+        "id": "a",
+        "text": "`boxplot(mileage$MPG, horizontal = TRUE, main = \"Vehicle MPG\")`",
+        "rationale": "Correct: Setting `horizontal = TRUE` orients the boxplot horizontally along the x-axis."
+      },
+      {
+        "id": "b",
+        "text": "`boxplot(mileage$MPG, vertical = FALSE)`",
+        "rationale": "Incorrect: `boxplot()` does not accept a `vertical` parameter; the correct argument is `horizontal = TRUE`."
+      },
+      {
+        "id": "c",
+        "text": "`boxplot(mileage$MPG, las = 1)`",
+        "rationale": "Incorrect: `las = 1` rotates axis tick labels, not the orientation of the boxplot itself."
+      },
+      {
+        "id": "d",
+        "text": "`hist(mileage$MPG, horizontal = TRUE)`",
+        "rationale": "Incorrect: `hist()` draws a histogram and does not create a boxplot."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Base R's `boxplot()` defaults to vertical orientation (`horizontal = FALSE`). Passing `horizontal = TRUE` plots the box-and-whisker diagram horizontally.",
+    "r_solution": "mileage <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/mileage.csv\")\nboxplot(mileage$MPG, horizontal = TRUE, main = \"Vehicle MPG\")",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Applied Analysis of Course Datasets",
+        "url": "../guides/Week2.html#applied-analysis-of-course-datasets"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-019",
+    "week": 2,
+    "topic": "Pearson's Correlation Coefficient",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Suppose two quantitative variables $X$ and $Y$ lie perfectly on the parabola $Y = X^2$ for $X \\in \\{-3, -2, -1, 0, 1, 2, 3\\}$. What is **Pearson's correlation $r$** between $X$ and $Y$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$r = +1.0$",
+        "rationale": "Incorrect: $r = +1$ requires a perfect positive *linear* relationship, not a symmetric U-shaped curve."
+      },
+      {
+        "id": "b",
+        "text": "$r = -1.0$",
+        "rationale": "Incorrect: $Y$ decreases on the left half and increases on the right half symmetrically, cancelling out linear covariance."
+      },
+      {
+        "id": "c",
+        "text": "$r = 0.0$",
+        "rationale": "Correct: Pearson's $r$ measures strictly *linear* association. Because $Y = X^2$ is symmetric around $0$, $\\sum (x_i - \\bar{x})(y_i - \\bar{y}) = 0$, giving $r = 0$ despite an exact deterministic relationship."
+      },
+      {
+        "id": "d",
+        "text": "$r = 0.5$",
+        "rationale": "Incorrect: The negative and positive slopes cancel completely."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Pearson's $r$ detects only **linear** correlation. For symmetric points on $Y = X^2$, $\\bar{x} = 0$ and $\\sum x_i y_i = \\sum x_i^3 = 0$, yielding $r = 0$ even though $Y$ is a deterministic function of $X$.",
+    "r_solution": "x <- -3:3\ny <- x^2\ncor(x, y)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Pearson's Correlation",
+        "url": "../guides/Week2.html#measures-of-association-pearsons-correlation-coefficient"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-020",
+    "week": 2,
+    "topic": "Spearman's Rank Correlation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Two analysts independently rank $n = 5$ mutual funds with no ties, resulting in rank differences $d = (0, 1, -1, 1, -1)$. Compute **Spearman's rank correlation coefficient** $\\rho = 1 - \\frac{6\\sum d_i^2}{n(n^2 - 1)}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.8,
+    "tolerance": 0.01,
+    "solution": "First compute $\\sum d_i^2 = 0^2 + 1^2 + (-1)^2 + 1^2 + (-1)^2 = 4$. With $n = 5$: $$\\rho = 1 - \\frac{6(4)}{5(25 - 1)} = 1 - \\frac{24}{120} = 1 - 0.20 = 0.80$$",
+    "r_solution": "d <- c(0, 1, -1, 1, -1)\nn <- length(d)\n1 - (6 * sum(d^2)) / (n * (n^2 - 1))",
+    "references": [
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-021",
+    "week": 2,
+    "topic": "Method of Concurrent Deviations",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a 9-period paired series ($n = 8$ period-to-period direction pairs), $c = 6$ pairs move in the same direction (concurrent deviations). Using the **Method of Concurrent Deviations**, $r_c = \\pm\\sqrt{\\left|\\frac{2c - n}{n}\\right|}$, compute $r_c$ (rounded to 3 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.707,
+    "tolerance": 0.005,
+    "solution": "Compute $\\frac{2c - n}{n} = \\frac{2(6) - 8}{8} = \\frac{4}{8} = +0.5$. Since the numerator is positive, take the positive square root: $$r_c = +\\sqrt{0.5} \\approx 0.707$$",
+    "r_solution": "c_val <- 6\nn <- 8\nval <- (2 * c_val - n) / n\nround(sign(val) * sqrt(abs(val)), 3)",
+    "references": [
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-022",
+    "week": 2,
+    "topic": "Mean Absolute Deviation (MAD)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "For the five observations `4, 6, 8, 10, 12`, calculate the **Mean Absolute Deviation (MAD)** around the mean: $\\text{MAD} = \\frac{\\sum |x_i - \\bar{x}|}{n}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.4,
+    "tolerance": 0.01,
+    "solution": "The mean is $\\bar{x} = 8$. The absolute deviations are $|4-8|=4, |6-8|=2, |8-8|=0, |10-8|=2, |12-8|=4$, which sum to $12$. Dividing by $n = 5$ gives $\\text{MAD} = 12 / 5 = 2.4$.",
+    "r_solution": "x <- c(4, 6, 8, 10, 12)\nmean(abs(x - mean(x)))",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-tf-023",
+    "week": 2,
+    "topic": "Sum of Deviations from the Mean",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: For any numerical dataset $x_1, x_2, \\dots, x_n$, the sum of the signed deviations from the arithmetic mean, $\\sum_{i=1}^n (x_i - \\bar{x})$, is always equal to zero.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: $\\sum (x_i - \\bar{x}) = \\sum x_i - n\\bar{x} = n\\bar{x} - n\\bar{x} = 0$ holds identically for every dataset."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: This algebraic identity holds even when data are skewed or contain extreme outliers."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because $\\bar{x} = \\frac{1}{n}\\sum x_i$, expanding the sum gives $\\sum_{i=1}^n (x_i - \\bar{x}) = \\sum x_i - n\\bar{x} = 0$. This is why variance squares deviations rather than summing them directly.",
+    "r_solution": "x <- c(3, 9, 14, 22, 87)\nsum(x - mean(x))",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Central Tendency",
+        "url": "../guides/Week2.html#measures-of-central-tendency-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-mc-024",
+    "week": 2,
+    "topic": "Sensitivity to Outliers",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A dataset contains one extremely large positive outlier and one extremely small negative outlier (roughly symmetric in magnitude). Which measure of **spread** is most resistant to these outliers?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Range",
+        "rationale": "Incorrect: The range depends exclusively on the minimum and maximum, making it maximally sensitive to outliers."
+      },
+      {
+        "id": "b",
+        "text": "Sample variance ($s^2$)",
+        "rationale": "Incorrect: Squaring huge deviations inflates $s^2$ dramatically."
+      },
+      {
+        "id": "c",
+        "text": "Sample standard deviation ($s$)",
+        "rationale": "Incorrect: Both the low and high outliers add large positive squared deviations, inflating $s$."
+      },
+      {
+        "id": "d",
+        "text": "Interquartile Range ($IQR = Q_3 - Q_1$)",
+        "rationale": "Correct: The $IQR$ measures the spread of the middle $50\\%$ of ordered data and completely ignores extreme tails."
+      }
+    ],
+    "correct_option_id": "d",
+    "tolerance": null,
+    "solution": "The range, variance, and standard deviation all grow sharply when extreme values appear at either tail. The **$IQR$** depends only on the 25th and 75th percentiles, resisting up to $25\\%$ outliers in each tail.",
+    "r_solution": "x <- c(10, 12, 13, 14, 15, 16, 17, 18, 20)\nx_out <- c(-500, 12, 13, 14, 15, 16, 17, 18, 530)\nprint(sprintf(\"Clean SD=%.2f IQR=%.2f | Outlier SD=%.2f IQR=%.2f\", sd(x), IQR(x), sd(x_out), IQR(x_out)))",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "w2-r-025",
+    "week": 2,
+    "topic": "Spearman Correlation in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which R call computes **Spearman's rank correlation** between vectors `x` and `y`?",
+    "r_code": "x <- c(10, 20, 30, 40, 250)\ny <- c(2, 5, 9, 14, 80)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`cor(x, y, method = \"spearman\")`",
+        "rationale": "Correct: Specifying `method = \"spearman\"` ranks both vectors and computes Pearson's correlation on the ranks (yielding $1.0$ here because the relationship is strictly monotonic)."
+      },
+      {
+        "id": "b",
+        "text": "`cor(x, y)`",
+        "rationale": "Incorrect: The default method in `cor()` is `\"pearson\"`, which measures linear correlation rather than rank correlation."
+      },
+      {
+        "id": "c",
+        "text": "`rank(x, y)`",
+        "rationale": "Incorrect: `rank()` only ranks a single vector; it does not compute correlation."
+      },
+      {
+        "id": "d",
+        "text": "`cov(x, y, method = \"spearman\")`",
+        "rationale": "Incorrect: `cov()` computes covariance, not a bounded $[-1, 1]$ correlation coefficient."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`cor(x, y, method = \"spearman\")` computes Spearman's rank correlation $\\rho$. Because `y` increases monotonically with `x`, Spearman's $\\rho = 1.0$ even though the relationship is nonlinear.",
+    "r_solution": "x <- c(10, 20, 30, 40, 250)\ny <- c(2, 5, 9, 14, 80)\ncor(x, y, method = \"spearman\")",
+    "references": [
+      {
+        "label": "Unit IV — Skewness, Kurtosis & Correlation (PDF)",
+        "url": "https://gacbe.ac.in/pdf/ematerial/18BST13C-U4.pdf"
+      },
+      {
+        "label": "Week 2 Study Guide — Pearson's Correlation",
+        "url": "../guides/Week2.html#measures-of-association-pearsons-correlation-coefficient"
+      }
+    ]
+  },
+  {
+    "id": "w2-num-026",
+    "week": 2,
+    "topic": "Sample Standard Deviation Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Calculate the **sample standard deviation** $s$ of the observations `10, 12, 14, 16, 18` (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 3.16,
+    "tolerance": 0.02,
+    "solution": "The mean is $\\bar{x} = 14$. Squared deviations are $(-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2 = 16 + 4 + 0 + 4 + 16 = 40$. Dividing by $n - 1 = 4$ gives $s^2 = 10$, so $s = \\sqrt{10} \\approx 3.16$.",
+    "r_solution": "round(sd(c(10, 12, 14, 16, 18)), 2)",
+    "references": [
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  }
+]

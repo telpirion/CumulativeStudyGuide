@@ -23,6 +23,7 @@ statistical foundations and their application in R. Each module includes:
 
 ### Quick Links to Rendered Study Guides
 
+- 📝 [**Canvas-Style Interactive Practice Exam (Web App)**](https://telpirion.github.io/CumulativeStudyGuide/practice-exam/) — Client-side Canvas quiz simulator with 248 questions (Weeks 1–9 & Practice Final), Exam/Practice modes, KaTeX math, R verification code, and `localStorage` persistence
 - 📘 [**Week 1 Study Guide (HTML)**](guides/Week1.html) — Introduction to Statistics & Charts and Graphs
 - 📘 [**Week 2 Study Guide (HTML)**](guides/Week2.html) — Descriptive Statistics & Modern Robust Analytics
 - 📓 [**Week 2 Practice & Exercises (Jupyter Notebook)**](https://colab.research.google.com/github/telpirion/CumulativeStudyGuide/blob/main/Week2.ipynb) — 41 Chapter 3 review questions with full mathematical solutions and 6 applied R exercises
@@ -83,6 +84,14 @@ CumulativeStudyGuide/
 │   ├── Week9.html            # Rendered HTML study guide for Week 9
 │   └── FinalExam.html        # Rendered HTML Final Exam study guide & practice exam
 ├── LICENSE                   # Repository license (MIT)
+├── practice-exam/            # Client-side Canvas-style Practice Exam web app (GitHub Pages)
+│   ├── index.html            # Main Canvas Quiz SPA shell (KaTeX + Highlight.js)
+│   ├── styles.css            # Canvas LMS responsive styling
+│   ├── app.js                # Dynamic AJAX loader, timer, flagging, grading & localStorage state
+│   └── data/                 # Modular static JSON question banks (248 questions total)
+│       ├── manifest.json     # Module index & per-type question counts
+│       ├── questions_week1.json ... questions_week9.json
+│       └── questions_final.json
 ├── PracticeFinalExam.pdf     # Official 20-question practice final exam & answer key
 ├── README.md                 # Curriculum overview and repository documentation
 ├── StudyGuide.pdf            # Official MSDS 401 Final Exam Study Guide

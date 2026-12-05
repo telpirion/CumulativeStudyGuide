@@ -1,0 +1,939 @@
+[
+  {
+    "id": "w9-mc-001",
+    "week": 9,
+    "topic": "Residual Diagnostics — Heteroscedasticity Pattern",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a Residuals vs. Fitted Values plot (`plot(lm_fit, which = 1)`), the residuals form a clear **megaphone / funnel shape** widening from left to right. Which LINE assumption is violated?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Equal variance (homoscedasticity) — the data exhibit heteroscedasticity.",
+        "rationale": "Correct: A funnel or megaphone spread means residual variance $\\text{Var}(\\varepsilon_i)$ grows with $\\hat{y}_i$ (heteroscedasticity), distorting classical OLS standard errors and $p$-values."
+      },
+      {
+        "id": "b",
+        "text": "Independence of predictor $X$ from itself.",
+        "rationale": "Incorrect: Funnel shape across fitted values diagnoses non-constant variance, not autocorrelation."
+      },
+      {
+        "id": "c",
+        "text": "Multicollinearity between two predictors.",
+        "rationale": "Incorrect: Multicollinearity is diagnosed via VIF and predictor correlations, not a residuals-vs-fitted funnel."
+      },
+      {
+        "id": "d",
+        "text": "Degrees of freedom equals zero.",
+        "rationale": "Incorrect: Residual plots require $df > 0$ and diagnose error structure."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A funnel or megaphone pattern in Residuals vs. Fitted indicates **heteroscedasticity** (non-constant error variance). Remedies include log-transforming $Y$ or using heteroscedasticity-consistent standard errors / robust regression.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Residual Analysis",
+        "url": "../guides/Week9.html#residual-analysis-standard-error-of-the-estimate-section-12.4"
+      },
+      {
+        "label": "Week 9 Practice Notebook (Week9.ipynb)",
+        "url": "../Week9.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-002",
+    "week": 9,
+    "topic": "Slope t-Test Statistic",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A simple linear regression ($n = 22$) yields estimated slope $b_1 = 2.40$ with standard error $s_{b_1} = 0.60$. Compute the **$t$-statistic** for testing $H_0: \\beta_1 = 0$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 4.0,
+    "tolerance": 0.01,
+    "solution": "The slope test statistic is $$t = \\frac{b_1 - 0}{s_{b_1}} = \\frac{2.40}{0.60} = 4.00$$ with $df = n - 2 = 20$.",
+    "r_solution": "2.40 / 0.60",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Testing the Population Slope",
+        "url": "../guides/Week9.html#testing-the-population-slope-h_0-beta_1-beta_10-confidence-interval"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-003",
+    "week": 9,
+    "topic": "Equivalence of Slope t-Test and ANOVA F-Test in Simple Regression",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In **simple linear regression** (one predictor $X$), the slope $t$-statistic for $H_0: \\beta_1 = 0$ is $t = 5.00$ ($df = 18$). What is the overall regression ANOVA **$F$-statistic**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$F = 5.00$",
+        "rationale": "Incorrect: $F$ equals $t$ *squared*, not $t$ itself."
+      },
+      {
+        "id": "b",
+        "text": "$F = 25.00$",
+        "rationale": "Correct: For a single predictor, $F_{1, n-2} = t_{n-2}^2 = 5.00^2 = 25.00$, with the exact same $p$-value."
+      },
+      {
+        "id": "c",
+        "text": "$F = 2.24$",
+        "rationale": "Incorrect: $\\sqrt{5} \\approx 2.24$ takes the square root instead of squaring."
+      },
+      {
+        "id": "d",
+        "text": "$F = 10.00$",
+        "rationale": "Incorrect: $F$ is $t^2$, not $2t$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "In simple linear regression, the global $F$-test and the two-tailed slope $t$-test test the exact same hypothesis ($H_0: \\beta_1 = 0$), and $F = t^2 = 5^2 = 25$.",
+    "r_solution": "5.00^2",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — R-Squared & F-Test Equivalence",
+        "url": "../guides/Week9.html#interpreting-regression-output-r2-f-test-equivalence-trend-line-forecasting-sections-12.7-12.9"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-004",
+    "week": 9,
+    "topic": "Confidence Interval vs. Prediction Interval",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "At a given value $x_0$, how does a $95\\%$ **Prediction Interval** for a *single new observation* $y_{\\text{new}}$ compare to a $95\\%$ **Confidence Interval** for the *mean response* $E[Y \\mid x_0]$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Both have the same center $\\hat{y}_0$, and the Prediction Interval is **always wider** because it adds individual irreducible error variance ($+1$ inside the square root).",
+        "rationale": "Correct: CI uses $s_e\\sqrt{\\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{SS_{xx}}}$, while PI uses $s_e\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{SS_{xx}}}$."
+      },
+      {
+        "id": "b",
+        "text": "The Confidence Interval is always wider because estimating an average is harder than predicting one point.",
+        "rationale": "Incorrect: Predicting an *individual* noisy outcome is far more uncertain than estimating the population average."
+      },
+      {
+        "id": "c",
+        "text": "They have identical widths whenever $x_0 = \\bar{x}$.",
+        "rationale": "Incorrect: Even at $x_0 = \\bar{x}$, PI still includes $+1$ inside the radical: $\\sqrt{1 + 1/n} > \\sqrt{1/n}$."
+      },
+      {
+        "id": "d",
+        "text": "They have different centers.",
+        "rationale": "Incorrect: Both intervals are centered at the exact same point estimate $\\hat{y}_0 = b_0 + b_1 x_0$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A **Confidence Interval** estimates the mean response $E[Y \\mid x_0]$, while a **Prediction Interval** bounds a single future observation $y_{\\text{new}} = E[Y \\mid x_0] + \\varepsilon_{\\text{new}}$. The extra $\\sigma_\\varepsilon^2$ ($+1$ under the square root) ensures the PI is strictly wider than the CI.",
+    "r_solution": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\nmod <- lm(Sunday ~ Daily, data = newspapers)\nprint(predict(mod, newdata = data.frame(Daily = 500), interval = \"confidence\"))\nprint(predict(mod, newdata = data.frame(Daily = 500), interval = \"prediction\"))",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Estimation & Prediction Intervals",
+        "url": "../guides/Week9.html#estimation-prediction-intervals-section-12.6"
+      }
+    ]
+  },
+  {
+    "id": "w9-r-005",
+    "week": 9,
+    "topic": "Prediction vs. Confidence Interval in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "A publisher wants a $95\\%$ interval for the **Sunday circulation of ONE individual new newspaper** whose Daily circulation is `500` thousand. Which R call is correct?",
+    "r_code": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\nmod <- lm(Sunday ~ Daily, data = newspapers)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`predict(mod, newdata = data.frame(Daily = 500), interval = \"confidence\")`",
+        "rationale": "Incorrect: `interval = \"confidence\"` estimates the *average* Sunday circulation of all newspapers with Daily = 500, not one individual paper."
+      },
+      {
+        "id": "b",
+        "text": "`predict(mod, newdata = data.frame(Daily = 500), interval = \"prediction\")`",
+        "rationale": "Correct: Predicting a single new observation requires `interval = \"prediction\"`."
+      },
+      {
+        "id": "c",
+        "text": "`confint(mod, level = 0.95)`",
+        "rationale": "Incorrect: `confint(mod)` computes CIs for the regression coefficients $\\beta_0$ and $\\beta_1$, not for $Y$ at `Daily = 500`."
+      },
+      {
+        "id": "d",
+        "text": "`predict(mod, newdata = data.frame(Sunday = 500), interval = \"prediction\")`",
+        "rationale": "Incorrect: The predictor column name is `Daily`, not `Sunday`."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "For an individual future observation at `Daily = 500`, pass `interval = \"prediction\"` to `predict()`.",
+    "r_solution": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\nmod <- lm(Sunday ~ Daily, data = newspapers)\npredict(mod, newdata = data.frame(Daily = 500), interval = \"prediction\")",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Estimation & Prediction Intervals",
+        "url": "../guides/Week9.html#estimation-prediction-intervals-section-12.6"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-006",
+    "week": 9,
+    "topic": "Where Regression Confidence & Prediction Bands Are Narrowest",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "As the predictor value $x_0$ moves farther away from the sample mean $\\bar{x}$, what happens to the width of both the Confidence Interval and Prediction Interval for $Y$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Both intervals grow **wider** because the leverage term $(x_0 - \\bar{x})^2 / SS_{xx}$ increases.",
+        "rationale": "Correct: Uncertainty about the estimated slope $b_1$ magnifies linearly with distance $|x_0 - \\bar{x}|$, making the bands narrowest at $x_0 = \\bar{x}$ and flared outward at extremes."
+      },
+      {
+        "id": "b",
+        "text": "Both intervals become narrower.",
+        "rationale": "Incorrect: Precision is highest at the centroid $\\bar{x}$ and degrades as you move toward or beyond the edges of the data."
+      },
+      {
+        "id": "c",
+        "text": "Only the Prediction Interval widens; the Confidence Interval has constant width.",
+        "rationale": "Incorrect: Both formulas contain $(x_0 - \\bar{x})^2 / SS_{xx}$, so both flare outward."
+      },
+      {
+        "id": "d",
+        "text": "Both intervals maintain strictly constant width across all $x_0$.",
+        "rationale": "Incorrect: Slope uncertainty creates curved hyperbolic bands that are tightest at $x_0 = \\bar{x}$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because both CI and PI contain the distance term $\\frac{(x_0 - \\bar{x})^2}{SS_{xx}}$, intervals are narrowest at $x_0 = \\bar{x}$ and widen symmetrically as $x_0$ moves away from $\\bar{x}$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Estimation & Prediction Intervals",
+        "url": "../guides/Week9.html#estimation-prediction-intervals-section-12.6"
+      }
+    ]
+  },
+  {
+    "id": "w9-ma-007",
+    "week": 9,
+    "topic": "Wilcox's Five Data Features That Distort Pearson's r",
+    "type": "multiple_answers",
+    "points": 2,
+    "prompt": "According to Rand Wilcox (Section 8.3), which of the following data features can severely distort the magnitude (or even reverse the sign) of Pearson's correlation $r$ and $r^2$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Outliers / high-leverage points",
+        "rationale": "Correct: A single extreme point can inflate $r$ from $0$ to $0.90$ or crush a strong relationship to $0$."
+      },
+      {
+        "id": "b",
+        "text": "Curvature (nonlinear relationships)",
+        "rationale": "Correct: Strong nonlinear patterns can produce $r \\approx 0$."
+      },
+      {
+        "id": "c",
+        "text": "Restriction of range (truncating $X$ to a narrow sub-interval)",
+        "rationale": "Correct: Restricting the spread of $X$ artificially shrinks $r$ even when the true slope is unchanged."
+      },
+      {
+        "id": "d",
+        "text": "Combining distinct heterogeneous subgroups (Simpson's Paradox / subgroup aggregation)",
+        "rationale": "Correct: Pooling subgroups with different means can create spurious correlation or flip the sign of $r$."
+      },
+      {
+        "id": "e",
+        "text": "Heteroscedasticity (non-constant variance across $X$)",
+        "rationale": "Correct: Wilcox's 5th distorting feature—heteroscedasticity affects both $r$ magnitude and invalidates classical $t$-tests for $H_0: \\rho = 0$."
+      }
+    ],
+    "correct_option_ids": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "tolerance": null,
+    "solution": "Wilcox (Section 8.3) enumerates all five distorting features for Pearson's $r$: (1) **outliers**, (2) **curvature**, (3) **restriction of range**, (4) **heterogeneous subgroups**, and (5) **heteroscedasticity** (magnitude of slope/residuals).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Five Features That Distort r",
+        "url": "../guides/Week9.html#five-data-features-that-distort-the-magnitude-of-r"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-008",
+    "week": 9,
+    "topic": "Wilcox's Heteroscedasticity Trap for Testing H0: rho = 0",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "What is Wilcox's **heteroscedasticity trap** regarding the classic Student's $t$-test for correlation, $t = r\\sqrt{\\frac{n - 2}{1 - r^2}}$ (implemented by `cor.test(x, y)`)?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Even when $\\rho = 0$ (no linear trend), heteroscedasticity causes the classic $t$-test to reject $H_0: \\rho = 0$ far more often than $\\alpha = 0.05$—so rejecting proves *dependence*, not necessarily a nonzero correlation $\\rho$.",
+        "rationale": "Correct: The classic $t$-test assumes independence *and* homoscedasticity; under heteroscedasticity with $\\rho = 0$, actual Type I error rates can far exceed $\\alpha$."
+      },
+      {
+        "id": "b",
+        "text": "Heteroscedasticity forces `cor.test()` to return `NA`.",
+        "rationale": "Incorrect: `cor.test()` still prints a $p$-value silently without warning about heteroscedasticity."
+      },
+      {
+        "id": "c",
+        "text": "Heteroscedasticity makes $r^2$ negative.",
+        "rationale": "Incorrect: $r^2 \\in [0, 1]$ can never be negative."
+      },
+      {
+        "id": "d",
+        "text": "Heteroscedasticity disappears automatically once $n \\ge 30$.",
+        "rationale": "Incorrect: Increasing sample size does NOT cure the heteroscedasticity inflation of Type I error for `cor.test()`."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Wilcox emphasizes that `cor.test()` tests independence under homoscedasticity. If $\\rho = 0$ but $\\text{Var}(Y \\mid X)$ depends on $X$, the true Type I error rate for $H_0: \\rho = 0$ can greatly exceed $0.05$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Heteroscedasticity Trap (Wilcox 8.3)",
+        "url": "../guides/Week9.html#wilcoxs-critical-warning-curvature-the-heteroscedasticity-trap"
+      }
+    ]
+  },
+  {
+    "id": "w9-r-009",
+    "week": 9,
+    "topic": "M-Estimation Robust Regression in R (MASS::rlm)",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Why would an analyst fit `MASS::rlm(y ~ x, data = df)` instead of standard OLS `lm(y ~ x, data = df)`?",
+    "r_code": "library(MASS)\nfit_robust <- rlm(Sunday ~ Daily, data = newspapers)\nsummary(fit_robust)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`rlm()` uses iterated re-weighted least squares (M-estimation, e.g., Huber weights) to downweight large residuals/outliers so extreme observations do not hijack the slope.",
+        "rationale": "Correct: M-estimation limits the influence of vertical outliers that would distort OLS squared residuals."
+      },
+      {
+        "id": "b",
+        "text": "`rlm()` forces the intercept to equal zero.",
+        "rationale": "Incorrect: `rlm()` estimates an intercept by default just like `lm()`."
+      },
+      {
+        "id": "c",
+        "text": "`rlm()` is used exclusively for binary logistic regression.",
+        "rationale": "Incorrect: Logistic regression uses `glm(..., family = binomial)`, not `MASS::rlm()`."
+      },
+      {
+        "id": "d",
+        "text": "`rlm()` maximizes $R^2$ by deleting half the dataset.",
+        "rationale": "Incorrect: `rlm()` retains all observations while smoothly downweighting outliers via Huber/Tukey weight functions."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`MASS::rlm()` fits robust linear regression via **M-estimation**, replacing squared error loss with Huber or Tukey bisquare loss to resist outliers.",
+    "r_solution": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\ncoef(MASS::rlm(Sunday ~ Daily, data = newspapers))",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Key Formula Summary",
+        "url": "../guides/Week9.html#week-9-key-formula-summary-sheet"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-010",
+    "week": 9,
+    "topic": "Multiple Regression Global F-Test",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a multiple regression with $k = 3$ predictors and $n = 11$ observations, $SSR = 659$ ($df_{\\text{reg}} = 3$) and $SSE = 7{,}474$ ($df_{\\text{err}} = 7$). Compute the **overall $F$-statistic** $F = MSR / MSE$ (rounded to 3 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.206,
+    "tolerance": 0.005,
+    "solution": "Compute mean squares: $MSR = \\frac{659}{3} \\approx 219.667$ and $MSE = \\frac{7474}{7} \\approx 1067.714$. Therefore, $$F = \\frac{219.667}{1067.714} \\approx 0.206$$ (far too small to reject $H_0: \\beta_1 = \\beta_2 = \\beta_3 = 0$).",
+    "r_solution": "msr <- 659 / 3\nmse <- 7474 / 7\nround(msr / mse, 3)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Global F-Test",
+        "url": "../guides/Week9.html#overall-significance-the-global-f-test"
+      },
+      {
+        "label": "Week 9 Practice Notebook (Week9.ipynb)",
+        "url": "../Week9.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-011",
+    "week": 9,
+    "topic": "Multiple Regression Global F-Test Hypotheses",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a multiple regression model $Y = \\beta_0 + \\beta_1 X_1 + \\beta_2 X_2 + \\beta_3 X_3 + \\varepsilon$, what does a significant **global $F$-test** ($p < 0.001$) prove?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Every single predictor ($X_1, X_2$, and $X_3$) is individually significant.",
+        "rationale": "Incorrect: Classic trap! A significant global $F$-test only proves that *at least one* $\\beta_j \\ne 0$; individual predictors must still be checked via partial $t$-tests."
+      },
+      {
+        "id": "b",
+        "text": "At least one slope coefficient ($\\beta_1, \\beta_2$, or $\\beta_3$) is significantly different from zero.",
+        "rationale": "Correct: $H_0: \\beta_1 = \\beta_2 = \\beta_3 = 0$ vs. $H_a$: at least one $\\beta_j \\ne 0$."
+      },
+      {
+        "id": "c",
+        "text": "The intercept $\\beta_0$ is significantly different from zero.",
+        "rationale": "Incorrect: The global $F$-test excludes the intercept $\\beta_0$ and tests only the predictor slopes."
+      },
+      {
+        "id": "d",
+        "text": "There is no multicollinearity among $X_1, X_2, X_3$.",
+        "rationale": "Incorrect: A model can have a huge global $F$-statistic AND severe multicollinearity simultaneously!"
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The global $F$-test evaluates $H_0: \\beta_1 = \\beta_2 = \\dots = \\beta_k = 0$ vs. $H_a$: **at least one** $\\beta_j \\ne 0$. Check partial $t$-tests next to evaluate individual predictors.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Global F-Test",
+        "url": "../guides/Week9.html#overall-significance-the-global-f-test"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-012",
+    "week": 9,
+    "topic": "Interpreting Partial Slope Coefficients",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A macroeconomic multiple regression estimates $\\widehat{\\text{Interest}} = 13.58 - 1.66(\\text{Unemployment}) + 0.56(\\text{Savings})$. How do you interpret the partial slope $b_1 = -1.66$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Holding `Savings` constant, a $1$-unit increase in `Unemployment` is associated with an average decrease of $1.66$ units in predicted `Interest`.",
+        "rationale": "Correct: Multiple regression slopes are *ceteris paribus* (partial) effects, holding all other included predictors constant."
+      },
+      {
+        "id": "b",
+        "text": "Ignoring `Savings`, a $1$-unit increase in `Unemployment` always decreases `Interest` by $1.66$.",
+        "rationale": "Incorrect: Dropping `Savings` changes the estimated slope on `Unemployment` whenever the predictors are correlated."
+      },
+      {
+        "id": "c",
+        "text": "`Unemployment` explains $166\\%$ of the variation in `Interest`.",
+        "rationale": "Incorrect: Slopes are measured in $Y$-units per $X$-unit, not percentages of variance."
+      },
+      {
+        "id": "d",
+        "text": "When `Unemployment` increases by $1$, `Savings` drops by $1.66$.",
+        "rationale": "Incorrect: $b_1$ describes the change in the response `Interest`, not another predictor."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Each partial regression coefficient $b_j$ represents the expected change in $Y$ for a 1-unit increase in $X_j$ **while holding all other predictors in the model constant**.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Multiple Regression Model",
+        "url": "../guides/Week9.html#the-multiple-regression-model-section-13.1"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-013",
+    "week": 9,
+    "topic": "Multiple R-Squared vs. Adjusted R-Squared",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why should you compare candidate multiple regression models with different numbers of predictors $k$ using **Adjusted $R^2$** ($R^2_{\\text{adj}}$) rather than raw **Multiple $R^2$**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Raw $R^2$ can NEVER decrease when you add another predictor—even pure random noise—whereas Adjusted $R^2$ penalizes complexity via $(n - 1)/(n - k - 1)$ and decreases if a new predictor does not improve fit enough.",
+        "rationale": "Correct: $R^2_{\\text{adj}} = 1 - (1 - R^2)\\frac{n - 1}{n - k - 1}$ penalizes unnecessary predictors that consume degrees of freedom without meaningfully lowering $MSE$."
+      },
+      {
+        "id": "b",
+        "text": "Adjusted $R^2$ is always larger than Multiple $R^2$.",
+        "rationale": "Incorrect: For $k \\ge 1$, Adjusted $R^2$ is strictly less than or equal to raw $R^2$."
+      },
+      {
+        "id": "c",
+        "text": "Raw $R^2$ can be negative, whereas Adjusted $R^2$ is always positive.",
+        "rationale": "Incorrect: The reverse is true! Raw $R^2 \\in [0, 1]$ in OLS with intercept, whereas Adjusted $R^2$ can even turn *negative* for terrible models."
+      },
+      {
+        "id": "d",
+        "text": "Adjusted $R^2$ eliminates multicollinearity.",
+        "rationale": "Incorrect: Adjusted $R^2$ evaluates parsimony/fit, not predictor collinearity."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Adding any variable (even noise) weakly increases raw $R^2$. **Adjusted $R^2$** penalizes the loss of degrees of freedom ($n - k - 1$), rising only when a new predictor reduces $MSE$.",
+    "r_solution": "r2 <- 0.80; n <- 20; k <- 4\n1 - (1 - r2) * (n - 1) / (n - k - 1)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Multiple R2 & Adjusted R2",
+        "url": "../guides/Week9.html#multiple-r2-adjusted-r2-and-standard-error-s_e"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-014",
+    "week": 9,
+    "topic": "Adjusted R-Squared Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A multiple regression fitted on $n = 25$ observations with $k = 4$ predictors achieves raw $R^2 = 0.80$. Compute **Adjusted $R^2$** $= 1 - (1 - R^2)\\frac{n - 1}{n - k - 1}$ (rounded to 3 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.76,
+    "tolerance": 0.005,
+    "solution": "$$R^2_{\\text{adj}} = 1 - (1 - 0.80)\\frac{25 - 1}{25 - 4 - 1} = 1 - (0.20)\\frac{24}{20} = 1 - 0.24 = 0.760$$",
+    "r_solution": "1 - (1 - 0.80) * (25 - 1) / (25 - 4 - 1)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Multiple R2 & Adjusted R2",
+        "url": "../guides/Week9.html#multiple-r2-adjusted-r2-and-standard-error-s_e"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-015",
+    "week": 9,
+    "topic": "Dummy Variables & the Dummy Variable Trap",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A categorical predictor `TYPE` in `tableware.csv` has $m = 5$ distinct categories (`Bowl`, `Casserole`, `Dish`, `Plate`, `Tray`). How many **dummy (indicator) variables** should be included in a regression model that also contains an intercept?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$5$ dummy variables (one for each category)",
+        "rationale": "Incorrect: Including all $m = 5$ dummies alongside an intercept causes perfect multicollinearity (the 'dummy variable trap'), because the 5 dummies sum identically to $1$."
+      },
+      {
+        "id": "b",
+        "text": "$4$ dummy variables ($m - 1$), leaving one category as the baseline reference level",
+        "rationale": "Correct: An $m$-level categorical predictor requires $m - 1 = 4$ indicator variables; the omitted baseline is absorbed into the intercept $\\beta_0$."
+      },
+      {
+        "id": "c",
+        "text": "$1$ numeric column coded $1, 2, 3, 4, 5$",
+        "rationale": "Incorrect: Coding nominal tableware types as $1, 2, 3, 4, 5$ falsely forces equal linear spacing between unrelated categories!"
+      },
+      {
+        "id": "d",
+        "text": "$6$ dummy variables ($m + 1$)",
+        "rationale": "Incorrect: You need $m - 1$, never $m + 1$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "To avoid exact linear dependence with the intercept column (the dummy variable trap), represent an $m$-category qualitative variable with **$m - 1 = 4$** binary $(0/1)$ indicators. R handles this automatically when `TYPE` is a `factor`.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Qualitative Dummy Variables",
+        "url": "../guides/Week9.html#qualitative-dummy-indicator-variables"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-016",
+    "week": 9,
+    "topic": "Variance Inflation Factor (VIF) Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "When regressing predictor $X_1$ on all other predictors in a multiple regression, the auxiliary regression yields $R_1^2 = 0.90$. Compute the **Variance Inflation Factor** $VIF_1 = \\frac{1}{1 - R_1^2}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 10.0,
+    "tolerance": 0.05,
+    "solution": "$$VIF_1 = \\frac{1}{1 - R_1^2} = \\frac{1}{1 - 0.90} = \\frac{1}{0.10} = 10.0$$ A $VIF \\ge 10$ signals severe multicollinearity (the variance of $b_1$ is inflated 10-fold, and its standard error by $\\sqrt{10} \\approx 3.16\\times$).",
+    "r_solution": "1 / (1 - 0.90)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Multicollinearity & VIF",
+        "url": "../guides/Week9.html#multicollinearity-variance-inflation-factor-vif"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-017",
+    "week": 9,
+    "topic": "Symptoms of Severe Multicollinearity",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Which classic diagnostic signature strongly indicates **multicollinearity** in a multiple regression output?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "A highly significant global $F$-test and high $R^2$, yet individual predictor partial $t$-tests are mostly non-significant with inflated standard errors and unstable coefficient signs.",
+        "rationale": "Correct: Correlated predictors jointly explain $Y$ well (high $R^2$ and $F$), but OLS cannot cleanly separate their individual contributions, inflating $SE(b_j)$ and shrinking $|t_j|$."
+      },
+      {
+        "id": "b",
+        "text": "A very low $R^2$ paired with $VIF = 1.0$ for every predictor.",
+        "rationale": "Incorrect: $VIF = 1.0$ means predictors are completely orthogonal (zero multicollinearity)."
+      },
+      {
+        "id": "c",
+        "text": "Residual degrees of freedom exceeding $n$.",
+        "rationale": "Incorrect: Residual $df = n - k - 1$ is always strictly less than $n$."
+      },
+      {
+        "id": "d",
+        "text": "All predicted values $\\hat{y}_i$ equal to zero.",
+        "rationale": "Incorrect: Multicollinearity inflates coefficient standard errors, not overall predictions $\\hat{y}_i$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Severe multicollinearity inflates $SE(b_j)$ by $\\sqrt{VIF_j}$, often producing a paradox where the overall $F$-test is strongly significant ($p < 0.001$) while individual partial $t$-tests look non-significant.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Multicollinearity & VIF",
+        "url": "../guides/Week9.html#multicollinearity-variance-inflation-factor-vif"
+      }
+    ]
+  },
+  {
+    "id": "w9-r-018",
+    "week": 9,
+    "topic": "Manual VIF Computation in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In a three-predictor regression `lm(Y ~ X1 + X2 + X3, data = df)`, what does the R snippet below compute?",
+    "r_code": "aux <- lm(X1 ~ X2 + X3, data = df)\n1 / (1 - summary(aux)$r.squared)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Variance Inflation Factor ($VIF_1$) measuring how strongly $X_1$ is explained linearly by $X_2$ and $X_3$",
+        "rationale": "Correct: Regressing $X_1$ on the remaining predictors yields $R_1^2$, and `1 / (1 - R1^2)` is the exact definition of $VIF_1$."
+      },
+      {
+        "id": "b",
+        "text": "Adjusted $R^2$ of the main model predicting `Y`",
+        "rationale": "Incorrect: Notice `Y` does not even appear in `aux`—VIF depends solely on correlations among the predictors."
+      },
+      {
+        "id": "c",
+        "text": "The slope confidence interval for $X_1$",
+        "rationale": "Incorrect: Slope CIs come from `confint(main_model)`."
+      },
+      {
+        "id": "d",
+        "text": "The Durbin-Watson autocorrelation statistic",
+        "rationale": "Incorrect: `1 / (1 - R^2)` is VIF, not autocorrelation."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "To compute $VIF_j$ manually in base R without external packages, regress predictor $X_j$ on all other predictors and evaluate `1 / (1 - summary(aux)$r.squared)`.",
+    "r_solution": "set.seed(1)\nx2 <- rnorm(50); x3 <- rnorm(50); x1 <- 0.8 * x2 + 0.3 * x3 + rnorm(50, sd = 0.4)\ndf <- data.frame(X1 = x1, X2 = x2, X3 = x3)\naux <- lm(X1 ~ X2 + X3, data = df)\n1 / (1 - summary(aux)$r.squared)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Multicollinearity & VIF",
+        "url": "../guides/Week9.html#multicollinearity-variance-inflation-factor-vif"
+      }
+    ]
+  },
+  {
+    "id": "w9-r-019",
+    "week": 9,
+    "topic": "Nested Model Comparison with anova() in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In the `tableware.csv` iterative modeling workflow, what does `anova(mod_reduced, mod_full)` test?",
+    "r_code": "tableware <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/tableware.csv\")\nmod_reduced <- lm(PRICE ~ TIME, data = tableware)\nmod_full <- lm(PRICE ~ TIME + DIAM + TYPE, data = tableware)\nanova(mod_reduced, mod_full)",
+    "options": [
+      {
+        "id": "a",
+        "text": "A partial $F$-test evaluating whether adding `DIAM` and `TYPE` jointly reduces $SSE$ significantly beyond `TIME` alone",
+        "rationale": "Correct: Passing two nested `lm()` models to `anova()` runs a partial $F$-test of $H_0$: all newly added slope coefficients equal zero."
+      },
+      {
+        "id": "b",
+        "text": "A test of whether `PRICE` is normally distributed",
+        "rationale": "Incorrect: Normality is checked via Q-Q plots or Shapiro-Wilk, not nested `anova()`."
+      },
+      {
+        "id": "c",
+        "text": "Whether `TIME` and `DIAM` have equal means",
+        "rationale": "Incorrect: Nested `anova()` compares reduction in residual sum of squares ($SSE$) between two regression models."
+      },
+      {
+        "id": "d",
+        "text": "A Bartlett test for homoscedasticity",
+        "rationale": "Incorrect: Homoscedasticity across groups is tested with `bartlett.test()`, not `anova(m1, m2)`."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`anova(mod_reduced, mod_full)` computes the partial $F$-statistic comparing the drop in $SSE$ per added degree of freedom against $MSE_{\\text{full}}$ to decide whether the extra predictors significantly improve model fit.",
+    "r_solution": "tableware <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/tableware.csv\")\nmod_reduced <- lm(PRICE ~ TIME, data = tableware)\nmod_full <- lm(PRICE ~ TIME + DIAM + TYPE, data = tableware)\nanova(mod_reduced, mod_full)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Iterative Modeling (Tableware)",
+        "url": "../guides/Week9.html#r-application-tableware-pricing-dummy-indicators-covariate-addition-log-transformation"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-020",
+    "week": 9,
+    "topic": "Log10 Transformation in Regression",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When fitting `lm(log10(PRICE) ~ TIME + TYPE, data = tableware)` to fix right-skewed residuals and heteroscedasticity, how must you convert a predicted value $\\widehat{\\log_{10}(\\text{PRICE})} = 1.50$ back to original dollar units?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Compute $10^{1.50} \\approx \\$31.62$",
+        "rationale": "Correct: The inverse of base-10 logarithm (`log10`) is $10^x$, yielding $10^{1.50} \\approx 31.62$."
+      },
+      {
+        "id": "b",
+        "text": "Compute $e^{1.50} \\approx \\$4.48$",
+        "rationale": "Incorrect: $e^x$ (`exp()`) inverts the *natural* logarithm (`log()`), NOT base-10 `log10()`!"
+      },
+      {
+        "id": "c",
+        "text": "Multiply $1.50 \\times 10 = \\$15.00$",
+        "rationale": "Incorrect: Exponentiation $10^{1.50}$ is required, not multiplication by $10$."
+      },
+      {
+        "id": "d",
+        "text": "Take $\\sqrt{1.50} \\approx \\$1.22$",
+        "rationale": "Incorrect: Square root does not invert a logarithm."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "To back-transform a `log10(Y)` prediction, raise $10$ to the predicted power: $10^{1.50} \\approx 31.62$. (Confusing `exp()` with `10^` is a common mistake!)",
+    "r_solution": "round(10^1.50, 2)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Iterative Modeling (Tableware)",
+        "url": "../guides/Week9.html#r-application-tableware-pricing-dummy-indicators-covariate-addition-log-transformation"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-021",
+    "week": 9,
+    "topic": "Multiple Regression Residual Degrees of Freedom",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A multiple regression model includes an intercept and $k = 5$ predictors fitted on $n = 36$ observations. What are the **residual (error) degrees of freedom** $df_{\\text{error}} = n - k - 1$?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 30,
+    "tolerance": 0.01,
+    "solution": "Estimating $k = 5$ slopes plus $1$ intercept consumes $k + 1 = 6$ degrees of freedom, leaving $df_{\\text{error}} = 36 - 5 - 1 = 30$.",
+    "r_solution": "36 - 5 - 1",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Evaluating Multiple Regression",
+        "url": "../guides/Week9.html#evaluating-the-multiple-regression-model-sections-13.213.3"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-022",
+    "week": 9,
+    "topic": "Trend-Line Forecasting Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "An 8-month sales trend line (coded $t = 1$ for January through $t = 8$ for August) is $\\widehat{\\text{Sales}} = 32{,}628.21 - 86.21\\,t$. Forecast sales for **September** ($t = 9$) (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 31852.32,
+    "tolerance": 0.1,
+    "units": "dollars",
+    "solution": "Substitute $t = 9$ into the trend equation: $$\\widehat{\\text{Sales}}_{9} = 32628.21 - 86.21(9) = 32628.21 - 775.89 = 31852.32$$",
+    "r_solution": "32628.21 - 86.21 * 9",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Trend-Line Forecasting",
+        "url": "../guides/Week9.html#trend-line-forecasting-section-12.9-demonstration-problem-12.7"
+      },
+      {
+        "label": "Week 9 Practice Notebook (Week9.ipynb)",
+        "url": "../Week9.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w9-r-023",
+    "week": 9,
+    "topic": "Confidence Interval for Regression Slopes in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which base R function immediately returns $95\\%$ confidence intervals for the intercept $\\beta_0$ and every slope coefficient $\\beta_j$ of a fitted `lm()` model `mod`?",
+    "r_code": "mod <- lm(Sunday ~ Daily, data = newspapers)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`confint(mod, level = 0.95)`",
+        "rationale": "Correct: `confint()` computes exact $b_j \\pm t_{\\alpha/2, n-k-1} s_{b_j}$ confidence intervals for all model parameters."
+      },
+      {
+        "id": "b",
+        "text": "`predict(mod, interval = \"confidence\")`",
+        "rationale": "Incorrect: `predict()` computes CIs for the *fitted mean responses* $E[Y \\mid x_i]$, not for the parameters $\\beta_0, \\beta_1$."
+      },
+      {
+        "id": "c",
+        "text": "`coef(mod)`",
+        "rationale": "Incorrect: `coef(mod)` returns only point estimates $b_0, b_1$, without confidence bounds."
+      },
+      {
+        "id": "d",
+        "text": "`residuals(mod)`",
+        "rationale": "Incorrect: `residuals(mod)` returns $y_i - \\hat{y}_i$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`confint(mod, level = 0.95)` computes two-sided Student's $t$ confidence intervals for every regression parameter in `mod`.",
+    "r_solution": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\nconfint(lm(Sunday ~ Daily, data = newspapers), level = 0.95)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Testing the Population Slope",
+        "url": "../guides/Week9.html#testing-the-population-slope-h_0-beta_1-beta_10-confidence-interval"
+      }
+    ]
+  },
+  {
+    "id": "w9-mc-024",
+    "week": 9,
+    "topic": "Bartlett's Test for Homogeneity of Variance",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In `bartlett.test(PRICE ~ TYPE, data = tableware)`, what does a very small $p$-value ($p = 0.004 < 0.05$) indicate?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Strong evidence to reject equal variances across tableware types (heteroscedasticity is present).",
+        "rationale": "Correct: Bartlett's test evaluates $H_0: \\sigma_1^2 = \\sigma_2^2 = \\dots = \\sigma_k^2$; $p < 0.05$ rejects homoscedasticity."
+      },
+      {
+        "id": "b",
+        "text": "The group variances are proven strictly equal.",
+        "rationale": "Incorrect: $p < 0.05$ *rejects* the null hypothesis of equal variances."
+      },
+      {
+        "id": "c",
+        "text": "The mean price is identical across all tableware types.",
+        "rationale": "Incorrect: Bartlett's test checks equality of *variances*, not means."
+      },
+      {
+        "id": "d",
+        "text": "There is severe multicollinearity among predictors.",
+        "rationale": "Incorrect: Bartlett's test assesses variance homogeneity across factor levels."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`bartlett.test()` tests $H_0$: all group variances are equal. A small $p$-value ($< 0.05$) signals significant heteroscedasticity (warning: Bartlett's test itself is sensitive to non-normality).",
+    "r_solution": "tableware <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/tableware.csv\")\nbartlett.test(PRICE ~ TYPE, data = tableware)",
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Iterative Modeling (Tableware)",
+        "url": "../guides/Week9.html#r-application-tableware-pricing-dummy-indicators-covariate-addition-log-transformation"
+      }
+    ]
+  },
+  {
+    "id": "w9-tf-025",
+    "week": 9,
+    "topic": "Correlation Does Not Guarantee Independence",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: If two random variables $X$ and $Y$ are statistically **independent**, then their population correlation $\\rho = 0$; however, $\\rho = 0$ does **not** guarantee that $X$ and $Y$ are independent.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: Independence implies $\\rho = 0$, but nonlinear dependence (such as $Y = X^2$ on symmetric $X$) can produce $\\rho = 0$ despite exact functional dependence."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: $\\rho = 0$ implies independence only under joint bivariate normality, NOT in general."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Independence $\\implies \\rho = 0$, but the converse fails whenever a nonlinear relationship (or heteroscedastic variance structure) links $X$ and $Y$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 9 Study Guide — Population Correlation & Independence",
+        "url": "../guides/Week9.html#population-correlation-rho-independence-and-testing-h_0-rho-0"
+      }
+    ]
+  },
+  {
+    "id": "w9-num-026",
+    "week": 9,
+    "topic": "Exact OLS Regression Calculation from Small Table",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Compute the OLS **slope** $b_1$ for the following dataset (rounded to 3 decimal places):\n\n| $x$ | 2 | 9 | 11 | 19 | 21 | 25 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| $y$ | 26 | 17 | 18 | 15 | 15 | 8 |",
+    "r_code": null,
+    "options": null,
+    "correct_answer": -0.626,
+    "tolerance": 0.005,
+    "solution": "With $n = 6$, $\\bar{x} = 14.5$, $\\bar{y} = 16.5$, $SS_{xx} = 371.5$, and $SS_{xy} = -232.5$: $$b_1 = \\frac{-232.5}{371.5} \\approx -0.626$$ (and $b_0 = 16.5 - (-0.62584)(14.5) \\approx 25.575$).",
+    "r_solution": "x <- c(2, 9, 11, 19, 21, 25)\ny <- c(26, 17, 18, 15, 15, 8)\nround(coef(lm(y ~ x))[2], 3)",
+    "references": [
+      {
+        "label": "Week 9 Practice Notebook (Week9.ipynb)",
+        "url": "../Week9.ipynb"
+      },
+      {
+        "label": "Week 8 Study Guide — OLS Formulas",
+        "url": "../guides/Week8.html#ols-formulas"
+      }
+    ]
+  }
+]

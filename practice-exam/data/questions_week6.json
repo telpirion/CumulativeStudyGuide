@@ -1,0 +1,898 @@
+[
+  {
+    "id": "w6-mc-001",
+    "week": 6,
+    "topic": "Null vs. Alternative Hypothesis Formulation",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A logistics manager claims that a new routing algorithm reduces average delivery time **below** the historical standard of $30$ minutes. How should the null ($H_0$) and alternative ($H_a$) hypotheses be stated?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$H_0: \\mu < 30$ vs. $H_a: \\mu \\ge 30$",
+        "rationale": "Incorrect: The equality sign ($=$, $\\le$, or $\\ge$) MUST always belong in $H_0$, never strictly in $H_a$."
+      },
+      {
+        "id": "b",
+        "text": "$H_0: \\mu \\ge 30$ (or $\\mu = 30$) vs. $H_a: \\mu < 30$",
+        "rationale": "Correct: The research claim being tested ('reduces below 30') goes into $H_a$ (left-tailed test), while the status quo with equality sits in $H_0$."
+      },
+      {
+        "id": "c",
+        "text": "$H_0: \\bar{x} = 30$ vs. $H_a: \\bar{x} < 30$",
+        "rationale": "Incorrect: Hypotheses are always stated about population *parameters* ($\\mu$), never sample statistics ($\\bar{x}$)."
+      },
+      {
+        "id": "d",
+        "text": "$H_0: \\mu = 30$ vs. $H_a: \\mu \\ne 30$",
+        "rationale": "Incorrect: The claim specifies a directional decrease ('below 30'), calling for a left-tailed test rather than a two-tailed test."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Hypotheses always refer to population parameters ($\\mu$), $H_0$ always contains equality ($\\mu \\ge 30$ or $\\mu = 30$), and the directional research claim ('below 30') becomes $H_a: \\mu < 30$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Eight-Step Hypothesis Testing",
+        "url": "../guides/Week6.html#the-eight-step-hypothesis-testing-procedure"
+      },
+      {
+        "label": "Week 6 Practice Notebook (Week6.ipynb)",
+        "url": "../Week6.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-002",
+    "week": 6,
+    "topic": "Type I Error (Alpha) vs. Type II Error (Beta)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In hypothesis testing, what is a **Type I error** (with probability $\\alpha$)?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Failing to reject a false null hypothesis",
+        "rationale": "Incorrect: Failing to reject a false $H_0$ is a **Type II error** (probability $\\beta$)."
+      },
+      {
+        "id": "b",
+        "text": "Rejecting a true null hypothesis (a false positive / false alarm)",
+        "rationale": "Correct: A Type I error occurs when $H_0$ is actually true, yet sample evidence leads us to reject it."
+      },
+      {
+        "id": "c",
+        "text": "Correctly rejecting a false null hypothesis",
+        "rationale": "Incorrect: Correctly rejecting a false $H_0$ is the **Power** of the test ($1 - \\beta$)."
+      },
+      {
+        "id": "d",
+        "text": "Choosing a sample size smaller than $30$",
+        "rationale": "Incorrect: Small sample size affects precision/power but does not define a Type I error."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "A **Type I error** ($\\alpha$) is rejecting $H_0$ when $H_0$ is true. A **Type II error** ($\\beta$) is failing to reject $H_0$ when $H_0$ is false. **Power** $= 1 - \\beta$ is correctly rejecting a false $H_0$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Decision Errors & Significance",
+        "url": "../guides/Week6.html#decision-errors-significance-decision-methods"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-003",
+    "week": 6,
+    "topic": "Interpreting a p-Value",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A hypothesis test returns a $p$-value of $0.018$. Which interpretation of this $p$-value is **correct**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "There is a $1.8\\%$ probability that the null hypothesis $H_0$ is true.",
+        "rationale": "Incorrect: Classic misinterpretation! A $p$-value is $P(\\text{data this extreme} \\mid H_0\\text{ is true})$, NOT $P(H_0 \\mid \\text{data})$."
+      },
+      {
+        "id": "b",
+        "text": "Assuming $H_0$ is true, the probability of observing a test statistic at least as extreme as the sample result is $0.018$.",
+        "rationale": "Correct: The $p$-value measures how surprising the observed data would be if $H_0$ were true; since $0.018 < 0.05$, we reject $H_0$ at $\\alpha = 0.05$."
+      },
+      {
+        "id": "c",
+        "text": "There is a $98.2\\%$ chance the alternative hypothesis is proven beyond doubt.",
+        "rationale": "Incorrect: $1 - p$ is not the posterior probability of $H_a$."
+      },
+      {
+        "id": "d",
+        "text": "We should fail to reject $H_0$ at $\\alpha = 0.05$ because $0.018 < 0.05$.",
+        "rationale": "Incorrect: When $p\\text{-value} < \\alpha$, we **reject** $H_0$ ('if $p$ is low, the null must go')."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The **$p$-value** is the probability, computed *under the assumption that $H_0$ is true*, of obtaining a test statistic at least as extreme as the one observed.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Decision Errors & Significance",
+        "url": "../guides/Week6.html#decision-errors-significance-decision-methods"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-004",
+    "week": 6,
+    "topic": "One-Sample z-Test Statistic",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Test $H_0: \\mu = 50$ vs. $H_a: \\mu \\ne 50$ when $\\sigma = 8$ is known, $n = 64$, and $\\bar{x} = 52.5$. Compute the observed **$z$-test statistic**.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.5,
+    "tolerance": 0.01,
+    "solution": "Standard error is $\\sigma / \\sqrt{n} = 8 / \\sqrt{64} = 1.0$. Therefore, $$z = \\frac{52.5 - 50}{1.0} = 2.50$$",
+    "r_solution": "(52.5 - 50) / (8 / sqrt(64))",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — One-Sample z-Test",
+        "url": "../guides/Week6.html#case-1-population-standard-deviation-sigma-known-z-test"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-005",
+    "week": 6,
+    "topic": "Two-Tailed vs. One-Tailed p-Value Mistake",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A **two-tailed** one-sample $z$-test ($H_a: \\mu \\ne 50$) yields $z = +2.10$. What is the correct two-tailed $p$-value?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.0179$",
+        "rationale": "Incorrect: $0.0179 = P(Z > 2.10)$ is only a *one-tailed* $p$-value; forgetting to double it for a two-tailed test is a classic mistake."
+      },
+      {
+        "id": "b",
+        "text": "$0.0357$",
+        "rationale": "Correct: For a two-tailed test, $p = 2 \\times P(Z > |2.10|) = 2 \\times 0.01786 \\approx 0.0357$."
+      },
+      {
+        "id": "c",
+        "text": "$0.9821$",
+        "rationale": "Incorrect: $0.9821 = P(Z \\le 2.10)$ is the lower cumulative area rather than the tail $p$-value."
+      },
+      {
+        "id": "d",
+        "text": "$0.0500$",
+        "rationale": "Incorrect: $0.05$ is a common significance threshold $\\alpha$, not the computed $p$-value for $z = 2.10$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Because $H_a$ is two-tailed ($\\ne$), both tails beyond $\\pm 2.10$ contribute: $p = 2 \\times P(Z > 2.10) = 2(0.017864) \\approx 0.0357$.",
+    "r_solution": "round(2 * pnorm(2.10, lower.tail = FALSE), 4)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — One-Sample z-Test",
+        "url": "../guides/Week6.html#case-1-population-standard-deviation-sigma-known-z-test"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-006",
+    "week": 6,
+    "topic": "One-Sample t-Test Statistic",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A sample of $n = 16$ beef hot dogs has mean calories $\\bar{x} = 156.85$ and sample standard deviation $s = 22.64$. Compute the observed **$t$-statistic** for testing $H_0: \\mu = 140$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.98,
+    "tolerance": 0.02,
+    "solution": "Compute $SE = \\frac{s}{\\sqrt{n}} = \\frac{22.64}{4} = 5.66$. Then $$t = \\frac{156.85 - 140}{5.66} = \\frac{16.85}{5.66} \\approx 2.98$$ with $df = 15$.",
+    "r_solution": "round((156.85 - 140) / (22.64 / sqrt(16)), 2)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — One-Sample t-Test",
+        "url": "../guides/Week6.html#case-2-population-standard-deviation-sigma-unknown-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w6-r-007",
+    "week": 6,
+    "topic": "One-Sample t-Test in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "We want to test $H_0: \\mu \\le 150$ vs. $H_a: \\mu > 150$ on `hot_dogs$Calories`. Which `t.test()` call is correct?",
+    "r_code": "hot_dogs <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/hot_dogs.csv\")",
+    "options": [
+      {
+        "id": "a",
+        "text": "`t.test(hot_dogs$Calories, mu = 150, alternative = \"greater\")`",
+        "rationale": "Correct: `mu = 150` specifies the hypothesized mean and `alternative = \"greater\"` matches $H_a: \\mu > 150$."
+      },
+      {
+        "id": "b",
+        "text": "`t.test(hot_dogs$Calories, mu = 150, alternative = \"less\")`",
+        "rationale": "Incorrect: `alternative = \"less\"` tests $H_a: \\mu < 150$, the opposite tail."
+      },
+      {
+        "id": "c",
+        "text": "`t.test(hot_dogs$Calories, mu = 150)`",
+        "rationale": "Incorrect: Without `alternative`, R defaults to a two-tailed test ($H_a: \\mu \\ne 150$)."
+      },
+      {
+        "id": "d",
+        "text": "`t.test(hot_dogs$Calories > 150)`",
+        "rationale": "Incorrect: Passing a logical `TRUE/FALSE` vector tests whether the *proportion* exceeding 150 differs from $0$, not whether the mean exceeds 150."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "In R, `t.test(x, mu = 150, alternative = \"greater\")` tests $H_0: \\mu \\le 150$ against $H_a: \\mu > 150$.",
+    "r_solution": "hot_dogs <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/hot_dogs.csv\")\nt.test(hot_dogs$Calories, mu = 150, alternative = \"greater\")",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — One-Sample t-Test",
+        "url": "../guides/Week6.html#case-2-population-standard-deviation-sigma-unknown-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-008",
+    "week": 6,
+    "topic": "One-Sample Proportion Test Standard Error Trap",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When computing the $z$-statistic for a **one-sample proportion hypothesis test** $H_0: p = p_0$, which proportion must be used inside the denominator standard error?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The sample proportion $\\hat{p}$: $\\sqrt{\\hat{p}(1 - \\hat{p}) / n}$",
+        "rationale": "Incorrect: Using $\\hat{p}$ belongs to a *confidence interval*, whereas a hypothesis test assumes $H_0: p = p_0$ is true when computing the null SE."
+      },
+      {
+        "id": "b",
+        "text": "The hypothesized proportion $p_0$: $\\sqrt{p_0(1 - p_0) / n}$",
+        "rationale": "Correct: Under $H_0$, the true proportion is $p_0$, so the null standard error is $\\sqrt{p_0(1 - p_0)/n}$."
+      },
+      {
+        "id": "c",
+        "text": "Always $0.50$, regardless of $p_0$",
+        "rationale": "Incorrect: $0.50$ is used only when $p_0 = 0.50$ or for worst-case sample-size planning."
+      },
+      {
+        "id": "d",
+        "text": "The sample variance $s^2 / n$",
+        "rationale": "Incorrect: Proportions use binomial variance $p_0(1 - p_0)$, not $s^2$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Hypothesis test statistics are derived under the assumption that $H_0$ is true; therefore, the one-sample proportion test uses $z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}$.",
+    "r_solution": "p_hat <- 0.56; p0 <- 0.50; n <- 200\n(p_hat - p0) / sqrt(p0 * (1 - p0) / n)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Testing a Population Proportion",
+        "url": "../guides/Week6.html#testing-hypotheses-about-a-population-proportion-p-section-9.4"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-009",
+    "week": 6,
+    "topic": "One-Sample Proportion z-Test",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A vendor claims at most $20\\%$ of shipments arrive late ($H_0: p \\le 0.20$ vs. $H_a: p > 0.20$). In a random sample of $n = 100$ shipments, $28$ arrived late ($\\hat{p} = 0.28$). Compute the observed **$z$-test statistic**.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2.0,
+    "tolerance": 0.02,
+    "solution": "Null standard error: $\\sqrt{\\frac{0.20(0.80)}{100}} = \\sqrt{0.0016} = 0.04$. Thus $$z = \\frac{0.28 - 0.20}{0.04} = 2.00$$",
+    "r_solution": "(0.28 - 0.20) / sqrt(0.20 * 0.80 / 100)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Testing a Population Proportion",
+        "url": "../guides/Week6.html#testing-hypotheses-about-a-population-proportion-p-section-9.4"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-010",
+    "week": 6,
+    "topic": "One-Sample Chi-Square Test for Variance",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A filling line specification requires $\\sigma^2 = 16$. A sample of $n = 21$ bottles produces $s^2 = 24$. Compute the observed **$\\chi^2$ test statistic** $\\chi^2 = \\frac{(n - 1)s^2}{\\sigma_0^2}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 30.0,
+    "tolerance": 0.05,
+    "solution": "With $df = n - 1 = 20$: $$\\chi^2 = \\frac{20 \\times 24}{16} = \\frac{480}{16} = 30.0$$",
+    "r_solution": "(21 - 1) * 24 / 16",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Testing Population Variance",
+        "url": "../guides/Week6.html#testing-hypotheses-about-a-population-variance-sigma2-section-9.5"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-011",
+    "week": 6,
+    "topic": "Relationship Between Alpha, Beta, and Statistical Power",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Holding sample size $n$ and the true alternative mean $\\mu_a$ fixed, what happens to **Type II error ($\\beta$)** and **Statistical Power ($1 - \\beta$)** when you **decrease $\\alpha$** from $0.05$ to $0.01$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$\\beta$ decreases and Power increases.",
+        "rationale": "Incorrect: Tightening $\\alpha$ makes it harder to reject $H_0$, which *increases* the risk of missing a real effect ($\\beta$)."
+      },
+      {
+        "id": "b",
+        "text": "$\\beta$ increases and Power decreases.",
+        "rationale": "Correct: Making the rejection threshold stricter ($\\alpha: 0.05 \\to 0.01$) lowers false positives at the cost of higher false negatives ($\\beta$) and lower power ($1 - \\beta$)."
+      },
+      {
+        "id": "c",
+        "text": "Both $\\beta$ and Power stay constant.",
+        "rationale": "Incorrect: $\\alpha$ and $\\beta$ trade off inversely whenever $n$ is held fixed."
+      },
+      {
+        "id": "d",
+        "text": "$\\beta$ becomes exactly $1 - \\alpha = 0.99$.",
+        "rationale": "Incorrect: $\\alpha$ and $\\beta$ do NOT sum to $1$; they are conditional probabilities under different true states ($H_0$ vs. $H_a$)."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "With $n$ fixed, shrinking $\\alpha$ moves the critical cutoff further into the tail, increasing $\\beta$ and decreasing Power ($1 - \\beta$). Increasing $n$ is the main way to reduce *both* $\\alpha$ and $\\beta$ simultaneously.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Type II Error, Power & OC Curves",
+        "url": "../guides/Week6.html#type-ii-error-beta-statistical-power-1---beta-and-ocpower-curves-section-9.6"
+      }
+    ]
+  },
+  {
+    "id": "w6-ma-012",
+    "week": 6,
+    "topic": "Factors That Increase Statistical Power",
+    "type": "multiple_answers",
+    "points": 2,
+    "prompt": "Select **all** changes that increase the **statistical power ($1 - \\beta$)** of a hypothesis test for $\\mu$.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Increasing the sample size $n$",
+        "rationale": "Correct: Larger $n$ shrinks standard error $\\sigma/\\sqrt{n}$, separating the $H_0$ and $H_a$ sampling distributions."
+      },
+      {
+        "id": "b",
+        "text": "Increasing the significance level $\\alpha$ (e.g., from $0.01$ to $0.05$)",
+        "rationale": "Correct: A larger rejection region makes rejecting a false $H_0$ easier, raising power."
+      },
+      {
+        "id": "c",
+        "text": "A larger true effect size $|\\mu_a - \\mu_0|$",
+        "rationale": "Correct: Bigger differences from the null value are much easier to detect."
+      },
+      {
+        "id": "d",
+        "text": "Increasing the population standard deviation $\\sigma$",
+        "rationale": "Incorrect: Larger noise ($\\sigma$) increases standard error and *reduces* power."
+      }
+    ],
+    "correct_option_ids": [
+      "a",
+      "b",
+      "c"
+    ],
+    "tolerance": null,
+    "solution": "Power increases when $n$ grows, $\\alpha$ increases, true effect size $|\\mu_a - \\mu_0|$ increases, or noise $\\sigma$ decreases.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Type II Error, Power & OC Curves",
+        "url": "../guides/Week6.html#type-ii-error-beta-statistical-power-1---beta-and-ocpower-curves-section-9.6"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-013",
+    "week": 6,
+    "topic": "OC Curve vs. Power Curve",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "What does an **Operating Characteristic (OC) curve** plot on its vertical axis, and how does it relate to a **Power curve**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "OC plots $\\beta$ (probability of failing to reject $H_0$); Power plots $1 - \\beta$ (probability of rejecting $H_0$).",
+        "rationale": "Correct: The OC curve displays $\\beta$ across possible alternative parameter values, while the Power curve displays its vertical complement $1 - \\beta$."
+      },
+      {
+        "id": "b",
+        "text": "OC plots $\\alpha$; Power plots $1 - \\alpha$.",
+        "rationale": "Incorrect: $\\alpha$ is fixed at the null value $\\mu_0$, whereas OC and Power vary across alternative values $\\mu_a$."
+      },
+      {
+        "id": "c",
+        "text": "OC plots sample size $n$; Power plots $p$-value.",
+        "rationale": "Incorrect: Both curves plot probabilities on the y-axis against candidate population parameter values on the x-axis."
+      },
+      {
+        "id": "d",
+        "text": "OC and Power curves are identical graphs.",
+        "rationale": "Incorrect: They are vertical reflections of each other ($\\text{Power} = 1 - \\text{OC}$)."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "An **OC curve** plots $\\beta$ (probability of accepting/failing to reject $H_0$) against true parameter values, whereas a **Power curve** plots $1 - \\beta$ (probability of rejecting $H_0$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Type II Error, Power & OC Curves",
+        "url": "../guides/Week6.html#type-ii-error-beta-statistical-power-1---beta-and-ocpower-curves-section-9.6"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-014",
+    "week": 6,
+    "topic": "Chi-Square Goodness-of-Fit Test Statistic",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A die is rolled $60$ times ($E_i = 10$ per face under fairness), producing observed counts `14, 8, 12, 6, 10, 10`. Compute the **$\\chi^2$ Goodness-of-Fit** statistic $\\sum \\frac{(O_i - E_i)^2}{E_i}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 4.0,
+    "tolerance": 0.01,
+    "solution": "Compute each term: $\\frac{(14-10)^2}{10} + \\frac{(8-10)^2}{10} + \\frac{(12-10)^2}{10} + \\frac{(6-10)^2}{10} + \\frac{0^2}{10} + \\frac{0^2}{10} = 1.6 + 0.4 + 0.4 + 1.6 + 0 + 0 = 4.0$ (with $df = 6 - 1 = 5$).",
+    "r_solution": "obs <- c(14, 8, 12, 6, 10, 10)\nchisq.test(obs)$statistic",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Goodness-of-Fit",
+        "url": "../guides/Week6.html#chi-square-goodness-of-fit-test-section-16.1"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-015",
+    "week": 6,
+    "topic": "Degrees of Freedom in Chi-Square Goodness-of-Fit",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A $\\chi^2$ Goodness-of-Fit test evaluates whether customer arrivals across $k = 7$ days of the week follow a uniform distribution (no parameters estimated from the sample). What are the **degrees of freedom**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$df = 7$",
+        "rationale": "Incorrect: Because the $k$ expected frequencies must sum to total $N$, 1 degree of freedom is lost."
+      },
+      {
+        "id": "b",
+        "text": "$df = 6$",
+        "rationale": "Correct: For Goodness-of-Fit, $df = k - 1 - m = 7 - 1 - 0 = 6$ (where $m$ is the number of parameters estimated from sample data)."
+      },
+      {
+        "id": "c",
+        "text": "$df = 5$",
+        "rationale": "Incorrect: Subtracting 2 would apply only if 1 distribution parameter (such as $\\lambda$) were estimated from the data."
+      },
+      {
+        "id": "d",
+        "text": "$df = N - 1$",
+        "rationale": "Incorrect: Chi-square Goodness-of-Fit degrees of freedom depend on the number of *categories* $k$, NOT total sample size $N$!"
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Goodness-of-Fit uses $df = k - 1 - m$, where $k$ is the number of categories and $m$ is the number of parameters estimated from the sample. With $k = 7$ and $m = 0$, $df = 6$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Goodness-of-Fit",
+        "url": "../guides/Week6.html#chi-square-goodness-of-fit-test-section-16.1"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-016",
+    "week": 6,
+    "topic": "Chi-Square Test of Independence — Expected Frequency",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a $2 \\times 3$ contingency table of $N = 200$ customers, Row 1 (`Subscriber`) has a row total of $80$ and Column 2 (`Mobile`) has a column total of $50$. Under the null hypothesis of **independence**, what is the expected frequency $E_{12}$?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 20.0,
+    "tolerance": 0.01,
+    "solution": "Under independence, $$E_{ij} = \\frac{(\\text{Row } i \\text{ Total})(\\text{Col } j \\text{ Total})}{N} = \\frac{80 \\times 50}{200} = 20$$",
+    "r_solution": "(80 * 50) / 200",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Test of Independence",
+        "url": "../guides/Week6.html#chi-square-test-of-independence-section-16.2"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-017",
+    "week": 6,
+    "topic": "Chi-Square Test of Independence — Degrees of Freedom",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A survey cross-tabulates **4 geographic regions** against **3 product tiers** in a $4 \\times 3$ contingency table. What are the **degrees of freedom** for the $\\chi^2$ Test of Independence?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 6,
+    "tolerance": 0.01,
+    "solution": "For an $r \\times c$ contingency table, $df = (r - 1)(c - 1) = (4 - 1)(3 - 1) = 3 \\times 2 = 6$.",
+    "r_solution": "(4 - 1) * (3 - 1)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Test of Independence",
+        "url": "../guides/Week6.html#chi-square-test-of-independence-section-16.2"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-018",
+    "week": 6,
+    "topic": "Expected Cell Count Rule for Chi-Square Tests",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When running a $\\chi^2$ Goodness-of-Fit or Test of Independence, what is the standard minimum **expected frequency** rule ($E_i$) required for the $\\chi^2$ approximation to remain valid?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Every expected cell frequency should be at least $5$ (or combine adjacent sparse categories).",
+        "rationale": "Correct: Expected counts below $5$ can dramatically inflate $(O - E)^2 / E$, causing R's `chisq.test()` to emit a warning."
+      },
+      {
+        "id": "b",
+        "text": "Every observed cell count must equal its expected count.",
+        "rationale": "Incorrect: If $O_i = E_i$ everywhere, $\\chi^2 = 0$ always."
+      },
+      {
+        "id": "c",
+        "text": "Total sample size $N$ must be less than $30$.",
+        "rationale": "Incorrect: Chi-square is a large-sample asymptotic test; larger $N$ improves validity."
+      },
+      {
+        "id": "d",
+        "text": "Every cell must contain at least $30$ observations.",
+        "rationale": "Incorrect: The standard threshold is $E_i \\ge 5$, not $30$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The standard rule requires expected frequencies $E_i \\ge 5$ in every cell (if sparse categories exist, collapse categories or use simulation/Fisher's Exact Test).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Goodness-of-Fit",
+        "url": "../guides/Week6.html#chi-square-goodness-of-fit-test-section-16.1"
+      }
+    ]
+  },
+  {
+    "id": "w6-r-019",
+    "week": 6,
+    "topic": "Chi-Square Test of Independence in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What does the `chisq.test()` call below test, and what do `$expected` and `$p.value` return?",
+    "r_code": "tbl <- matrix(c(42, 18, 28, 32), nrow = 2, byrow = TRUE)\nres <- chisq.test(tbl, correct = FALSE)\nprint(sprintf(\"Chi-sq = %.3f | p = %.4f\", res$statistic, res$p.value))",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tests $H_0$: row and column variables are independent; returns Pearson's $\\chi^2$ (without Yates' correction) and its upper-tail $p$-value ($df = 1$).",
+        "rationale": "Correct: Passing a 2D matrix to `chisq.test(..., correct = FALSE)` runs the standard Pearson $\\chi^2$ Test of Independence ($\\chi^2 = 6.857, p = 0.0088$)."
+      },
+      {
+        "id": "b",
+        "text": "Tests whether the four cell counts are all equal to $30$.",
+        "rationale": "Incorrect: Passing a 1D vector tests equal proportions (Goodness-of-Fit); passing a 2D matrix runs the Test of Independence."
+      },
+      {
+        "id": "c",
+        "text": "Tests whether the population variance equals $1$.",
+        "rationale": "Incorrect: `chisq.test()` does not perform a variance test."
+      },
+      {
+        "id": "d",
+        "text": "Computes a two-sample $t$-test between Row 1 and Row 2.",
+        "rationale": "Incorrect: Contingency counts are tested via $\\chi^2$, not $t$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "When given a 2D contingency matrix, `chisq.test()` tests $H_0$: rows and columns are independent, computing expected counts $E_{ij} = R_i C_j / N$ and $\\chi^2 = 6.857$ ($df = 1$, $p = 0.0088 < 0.05$, reject $H_0$).",
+    "r_solution": "tbl <- matrix(c(42, 18, 28, 32), nrow = 2, byrow = TRUE)\nres <- chisq.test(tbl, correct = FALSE)\nprint(sprintf(\"Chi-sq = %.3f | p = %.4f\", res$statistic, res$p.value))",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Test of Independence",
+        "url": "../guides/Week6.html#chi-square-test-of-independence-section-16.2"
+      }
+    ]
+  },
+  {
+    "id": "w6-tf-020",
+    "week": 6,
+    "topic": "Chi-Square Goodness-of-Fit Tail Direction",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: Both the $\\chi^2$ Goodness-of-Fit test and the $\\chi^2$ Test of Independence are strictly **right-tailed (upper-tailed)** tests.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: Perfect agreement between observed and expected counts gives $\\chi^2 = 0$; any discrepancy produces positive squared deviations $(O - E)^2 / E$, pushing $\\chi^2$ into the right tail."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: Unlike a two-tailed variance test, GoF and Independence tests reject $H_0$ only for large positive $\\chi^2$ values."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because $\\chi^2 = \\sum \\frac{(O - E)^2}{E} \\ge 0$ increases whenever observed counts diverge from expected counts in *either* direction, GoF and Independence tests are strictly upper-tailed.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Goodness-of-Fit",
+        "url": "../guides/Week6.html#chi-square-goodness-of-fit-test-section-16.1"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-021",
+    "week": 6,
+    "topic": "Duality Between Two-Sided Tests and Confidence Intervals",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A two-sided $95\\%$ confidence interval for $\\mu$ is $[102.4,\\, 114.8]$. Without computing the $t$-statistic, what is the decision for a **two-tailed hypothesis test** of $H_0: \\mu = 100$ at $\\alpha = 0.05$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Reject $H_0$, because the hypothesized value $100$ falls outside $[102.4, 114.8]$.",
+        "rationale": "Correct: A two-tailed test at level $\\alpha$ rejects $H_0: \\mu = \\mu_0$ if and only if $\\mu_0$ lies outside the $(1 - \\alpha)$ two-sided confidence interval."
+      },
+      {
+        "id": "b",
+        "text": "Fail to reject $H_0$, because $100$ is close to $102.4$.",
+        "rationale": "Incorrect: Being outside the $95\\%$ CI mathematically guarantees $p < 0.05$."
+      },
+      {
+        "id": "c",
+        "text": "Accept $H_0$ as proven true.",
+        "rationale": "Incorrect: First, $100$ is outside the CI (so we reject $H_0$); second, we never 'prove' $H_0$."
+      },
+      {
+        "id": "d",
+        "text": "Cannot determine without knowing $s$.",
+        "rationale": "Incorrect: The CI already incorporates $s$, $n$, and $t_{0.025, n-1}$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Two-sided confidence intervals and two-tailed hypothesis tests are exact mathematical duals: because $\\mu_0 = 100 \\notin [102.4, 114.8]$, we **reject $H_0$** at $\\alpha = 0.05$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — One-Sample t-Test",
+        "url": "../guides/Week6.html#case-2-population-standard-deviation-sigma-unknown-t-test"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-022",
+    "week": 6,
+    "topic": "Failing to Reject vs. Accepting H0",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A hypothesis test returns $p = 0.24$ at $\\alpha = 0.05$. Why do statisticians state **\"fail to reject $H_0$\"** rather than **\"prove $H_0$ is true\"**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Absence of sufficient evidence against $H_0$ does not prove $H_0$ is exact—the sample might simply have low power (high $\\beta$) to detect a real difference.",
+        "rationale": "Correct: Failing to reject means the data are consistent with $H_0$, not that $H_0$ has been proven true."
+      },
+      {
+        "id": "b",
+        "text": "Because $p = 0.24$ means there is a $24\\%$ chance $H_a$ is true.",
+        "rationale": "Incorrect: A $p$-value is not $P(H_0)$ or $P(H_a)$."
+      },
+      {
+        "id": "c",
+        "text": "Because $H_0$ can only be proven true when $p = 1.00$.",
+        "rationale": "Incorrect: Even when $\\bar{x} = \\mu_0$ ($p = 1.00$), random sampling error still prevents proving $\\mu = \\mu_0$ exactly."
+      },
+      {
+        "id": "d",
+        "text": "Because $\\alpha = 0.05$ is too large.",
+        "rationale": "Incorrect: This principle applies at any significance level $\\alpha$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Like a courtroom verdict of 'not guilty' rather than 'innocent,' failing to reject $H_0$ indicates insufficient sample evidence to overturn $H_0$, not proof that $H_0$ is true.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Decision Errors & Significance",
+        "url": "../guides/Week6.html#decision-errors-significance-decision-methods"
+      }
+    ]
+  },
+  {
+    "id": "w6-num-023",
+    "week": 6,
+    "topic": "Computing Statistical Power (1 - Beta)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "We test $H_0: \\mu \\le 100$ vs. $H_a: \\mu > 100$ at $\\alpha = 0.05$ ($z_{0.05} = 1.6449$) with known $\\sigma = 10$ and $n = 25$ ($SE = 2.0$), giving rejection threshold $\\bar{x}_c = 103.29$. If the true mean is actually $\\mu_a = 105.0$, what is the **statistical power ($1 - \\beta$)** of the test? (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.8037,
+    "tolerance": 0.005,
+    "solution": "Under $\\mu_a = 105.0$ ($SE = 2.0$), Power $= P(\\bar{x} > 103.2897 \\mid \\mu = 105) = P\\left(Z > \\frac{103.2897 - 105}{2}\\right) = P(Z > -0.8551) \\approx 0.8037$.",
+    "r_solution": "se <- 10 / sqrt(25)\nx_crit <- 100 + qnorm(0.95) * se\nround(pnorm(x_crit, mean = 105, sd = se, lower.tail = FALSE), 4)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Type II Error, Power & OC Curves",
+        "url": "../guides/Week6.html#type-ii-error-beta-statistical-power-1---beta-and-ocpower-curves-section-9.6"
+      }
+    ]
+  },
+  {
+    "id": "w6-r-024",
+    "week": 6,
+    "topic": "Goodness-of-Fit with Unequal Expected Proportions in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "A market share study tests whether observed purchases (`c(55, 30, 15)`) match historical shares of $50\\%, 35\\%, 15\\%$. Which R call performs this test correctly?",
+    "r_code": "obs <- c(55, 30, 15)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`chisq.test(obs)`",
+        "rationale": "Incorrect: Omitting `p` tests against *equal* probabilities (`1/3, 1/3, 1/3`), not `0.50, 0.35, 0.15`."
+      },
+      {
+        "id": "b",
+        "text": "`chisq.test(obs, p = c(0.50, 0.35, 0.15))`",
+        "rationale": "Correct: Supplying the `p` probability vector specifies the hypothesized proportions (summing to 1)."
+      },
+      {
+        "id": "c",
+        "text": "`prop.test(obs, c(0.50, 0.35, 0.15))`",
+        "rationale": "Incorrect: `prop.test()` expects sample sizes `n`, not a Goodness-of-Fit probability distribution across 3 categories."
+      },
+      {
+        "id": "d",
+        "text": "`chisq.test(obs, p = c(50, 35, 15))`",
+        "rationale": "Incorrect: Without `rescale.p = TRUE`, `p` must sum to `1` or R throws an error."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "`chisq.test(obs, p = c(0.50, 0.35, 0.15))` compares observed counts against expected counts $(50, 35, 15)$, giving $\\chi^2 = 1.2143$ ($df = 2$, $p = 0.5449$).",
+    "r_solution": "obs <- c(55, 30, 15)\nchisq.test(obs, p = c(0.50, 0.35, 0.15))",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Chi-Square Goodness-of-Fit",
+        "url": "../guides/Week6.html#chi-square-goodness-of-fit-test-section-16.1"
+      }
+    ]
+  },
+  {
+    "id": "w6-mc-025",
+    "week": 6,
+    "topic": "Statistical Significance vs. Practical Significance",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "With a massive sample of $n = 250{,}000$ website visits, a new checkout button increases average order value by $\\$0.03$ with $p = 0.0002$. How should a business analyst interpret this?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Statistically significant, and therefore guaranteed to be financially worthwhile.",
+        "rationale": "Incorrect: Very large $n$ can make trivial, practically meaningless differences statistically significant."
+      },
+      {
+        "id": "b",
+        "text": "Statistically significant ($p < 0.001$), but the analyst must separately evaluate whether a $\\$0.03$ lift has practical/economic significance relative to implementation cost.",
+        "rationale": "Correct: Statistical significance only shows the effect is unlikely due to chance; business decisions require judging effect magnitude and ROI."
+      },
+      {
+        "id": "c",
+        "text": "Not statistically significant because $\\$0.03$ is less than $0.05$.",
+        "rationale": "Incorrect: Compare the *$p$-value* ($0.0002$) to $\\alpha$, not the dollar effect size."
+      },
+      {
+        "id": "d",
+        "text": "The $p$-value is invalid whenever $n > 10{,}000$.",
+        "rationale": "Incorrect: The $p$-value calculation is completely valid; the issue is interpreting practical magnitude."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Huge sample sizes shrink standard errors toward zero, producing tiny $p$-values for tiny effects. Always evaluate **practical significance** (effect size, CI, cost-benefit) alongside $p$-values.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 6 Study Guide — Decision Errors & Significance",
+        "url": "../guides/Week6.html#decision-errors-significance-decision-methods"
+      }
+    ]
+  },
+  {
+    "id": "w6-r-026",
+    "week": 6,
+    "topic": "Computing Two-Tailed t-Test p-Value Manually in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "A two-tailed one-sample $t$-test with $df = 19$ yields $t = -2.35$. Which R expression computes its exact two-tailed $p$-value?",
+    "r_code": "t_stat <- -2.35\ndf_val <- 19",
+    "options": [
+      {
+        "id": "a",
+        "text": "`2 * pt(abs(t_stat), df = df_val, lower.tail = FALSE)`",
+        "rationale": "Correct: Taking `abs(t_stat)` with `lower.tail = FALSE` gets one tail area ($0.01488$), and multiplying by 2 yields the exact two-tailed $p = 0.0298$."
+      },
+      {
+        "id": "b",
+        "text": "`pt(t_stat, df = df_val)`",
+        "rationale": "Incorrect: That computes only the single lower tail ($0.0149$), half the two-tailed $p$-value."
+      },
+      {
+        "id": "c",
+        "text": "`2 * pt(t_stat, df = df_val, lower.tail = FALSE)`",
+        "rationale": "Incorrect: Because `t_stat` is negative (`-2.35`), `lower.tail = FALSE` returns $0.985$, and doubling it yields $1.97 > 1$!"
+      },
+      {
+        "id": "d",
+        "text": "`2 * dt(t_stat, df = df_val)`",
+        "rationale": "Incorrect: `dt()` returns density height, not tail probability."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Using `2 * pt(abs(t_stat), df = 19, lower.tail = FALSE)` (equivalently `2 * pt(-abs(t_stat), df = 19)`) safely handles both positive and negative $t$-statistics, returning $p \\approx 0.0298$.",
+    "r_solution": "round(2 * pt(abs(-2.35), df = 19, lower.tail = FALSE), 4)",
+    "references": [
+      {
+        "label": "Week 6 Study Guide — One-Sample t-Test",
+        "url": "../guides/Week6.html#case-2-population-standard-deviation-sigma-unknown-t-test"
+      }
+    ]
+  }
+]

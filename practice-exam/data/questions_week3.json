@@ -1,0 +1,860 @@
+[
+  {
+    "id": "w3-mc-001",
+    "week": 3,
+    "topic": "Approaches to Assigning Probability",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A venture capitalist estimates a $35\\%$ probability that a brand-new product category will reach profitability within two years based on industry intuition and experience. Which method of assigning probability is this?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Classical (a priori) probability",
+        "rationale": "Incorrect: Classical probability requires equally likely outcomes known in advance (e.g., fair dice or cards)."
+      },
+      {
+        "id": "b",
+        "text": "Relative frequency (empirical) probability",
+        "rationale": "Incorrect: Relative frequency relies on long-run historical repetition of identical trials."
+      },
+      {
+        "id": "c",
+        "text": "Subjective probability",
+        "rationale": "Correct: Subjective probability quantifies personal degree of belief or expert judgment for unique, non-repeatable business events."
+      },
+      {
+        "id": "d",
+        "text": "Marginal probability",
+        "rationale": "Incorrect: Marginal probability refers to row/column totals in a joint probability table, not an assignment philosophy."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "When no historical repeat-trial data or equally likely symmetry exists, probabilities assigned via expert judgment represent **subjective probability**.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Assigning Probabilities",
+        "url": "../guides/Week3.html#methods-of-assigning-probabilities-section-4.1"
+      },
+      {
+        "label": "Week 3 Practice Notebook (Week3.ipynb)",
+        "url": "../Week3.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-002",
+    "week": 3,
+    "topic": "Combinations Counting Rule",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A hiring committee must choose $3$ finalists from $10$ qualified candidates, where the order of selection does **not** matter. How many distinct committees are possible?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 120,
+    "tolerance": 0.01,
+    "solution": "Because order does not matter, use combinations: $$\\binom{10}{3} = \\frac{10!}{3!\\,7!} = \\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 120$$",
+    "r_solution": "choose(10, 3)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Counting Rules",
+        "url": "../guides/Week3.html#counting-rules-the-mn-rule-combinations"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-003",
+    "week": 3,
+    "topic": "General Addition Law",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "For two events $A$ and $B$, $P(A) = 0.50$, $P(B) = 0.40$, and $P(A \\cap B) = 0.15$. What is $P(A \\cup B)$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.90$",
+        "rationale": "Incorrect: Adding $0.50 + 0.40$ double-counts the intersection $P(A \\cap B) = 0.15$ (valid only if $A$ and $B$ are mutually exclusive)."
+      },
+      {
+        "id": "b",
+        "text": "$0.75$",
+        "rationale": "Correct: By the General Addition Law, $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.50 + 0.40 - 0.15 = 0.75$."
+      },
+      {
+        "id": "c",
+        "text": "$0.20$",
+        "rationale": "Incorrect: $0.50 \\times 0.40 = 0.20$ is the product rule for $P(A \\cap B)$ under independence, not $P(A \\cup B)$."
+      },
+      {
+        "id": "d",
+        "text": "$0.60$",
+        "rationale": "Incorrect: Subtracting $2 \\times 0.15$ removes the overlap twice instead of once."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "By the General Addition Law: $$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.50 + 0.40 - 0.15 = 0.75$$",
+    "r_solution": "0.50 + 0.40 - 0.15",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — The Addition Law",
+        "url": "../guides/Week3.html#the-addition-law"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-004",
+    "week": 3,
+    "topic": "Independence vs. Mutually Exclusive Events",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Suppose events $A$ and $B$ both have positive probabilities ($P(A) > 0$ and $P(B) > 0$) and are **mutually exclusive**. Which statement MUST be true?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$A$ and $B$ are also independent.",
+        "rationale": "Incorrect: Mutually exclusive events with nonzero probabilities are NEVER independent, because if $A$ occurs, $B$ cannot occur ($P(B \\mid A) = 0 \\ne P(B)$)."
+      },
+      {
+        "id": "b",
+        "text": "$A$ and $B$ are dependent because $P(A \\cap B) = 0 \\ne P(A)P(B)$.",
+        "rationale": "Correct: Since $P(A)P(B) > 0$ while $P(A \\cap B) = 0$, knowing $A$ occurred guarantees $B$ did not occur, proving dependence."
+      },
+      {
+        "id": "c",
+        "text": "$P(A \\cup B) = P(A) \\cdot P(B)$.",
+        "rationale": "Incorrect: For mutually exclusive events, $P(A \\cup B) = P(A) + P(B)$, not the product."
+      },
+      {
+        "id": "d",
+        "text": "$P(A \\mid B) = P(A)$.",
+        "rationale": "Incorrect: That is the definition of independence; for mutually exclusive events, $P(A \\mid B) = 0$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "If $A$ and $B$ are mutually exclusive, $P(A \\cap B) = 0$. Since $P(A) > 0$ and $P(B) > 0$, $P(A)P(B) > 0 \\ne 0$, so mutually exclusive events are strongly **dependent**.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Conditional Probability & Independence",
+        "url": "../guides/Week3.html#conditional-probability-independence"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-005",
+    "week": 3,
+    "topic": "Conditional Probability",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a contingency table of software users, $P(\\text{Paid Plan}) = 0.40$ and $P(\\text{Paid Plan} \\cap \\text{Active Weekly}) = 0.30$. Compute the conditional probability $P(\\text{Active Weekly} \\mid \\text{Paid Plan})$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.75,
+    "tolerance": 0.01,
+    "solution": "Apply the definition of conditional probability: $$P(B \\mid A) = \\frac{P(A \\cap B)}{P(A)} = \\frac{0.30}{0.40} = 0.75$$",
+    "r_solution": "0.30 / 0.40",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Conditional Probability & Independence",
+        "url": "../guides/Week3.html#conditional-probability-independence"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-006",
+    "week": 3,
+    "topic": "Bayes' Theorem (Diachronic Updating)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In Allen Downey's **diachronic interpretation** of Bayes' Theorem, $P(H \\mid D) = \\frac{P(H)\\,P(D \\mid H)}{P(D)}$, what does $P(D \\mid H)$ represent?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The prior probability of the hypothesis before seeing data",
+        "rationale": "Incorrect: The prior probability is $P(H)$."
+      },
+      {
+        "id": "b",
+        "text": "The posterior probability of the hypothesis after seeing data",
+        "rationale": "Incorrect: The posterior probability is $P(H \\mid D)$."
+      },
+      {
+        "id": "c",
+        "text": "The likelihood of observing the data $D$ assuming hypothesis $H$ is true",
+        "rationale": "Correct: $P(D \\mid H)$ is the likelihood—how probable the observed evidence $D$ is under hypothesis $H$."
+      },
+      {
+        "id": "d",
+        "text": "The normalizing constant (total probability of the data)",
+        "rationale": "Incorrect: The total probability of the data is the denominator $P(D)$."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "In Bayes' Theorem, $P(H)$ is the **prior**, $P(D \\mid H)$ is the **likelihood**, $P(D)$ is the **total probability of data (normalizing constant)**, and $P(H \\mid D)$ is the **posterior**.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Bayes' Theorem & Think Bayes",
+        "url": "../guides/Week3.html#bayes-theorem-the-diachronic-interpretation-section-4.6-think-bayes-ch.-12"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-007",
+    "week": 3,
+    "topic": "Bayes' Theorem Calculation (Tabular Method)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A factory sources $60\\%$ of chips from Supplier A (defect rate $2\\%$) and $40\\%$ from Supplier B (defect rate $5\\%$). A randomly selected chip tests **defective**. Using Bayes' Theorem, what is the posterior probability $P(\\text{Supplier B} \\mid \\text{Defective})$? (Round to 3 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.625,
+    "tolerance": 0.005,
+    "solution": "Compute joint probabilities: $P(A \\cap D) = 0.60(0.02) = 0.012$ and $P(B \\cap D) = 0.40(0.05) = 0.020$. Total probability of a defect is $P(D) = 0.012 + 0.020 = 0.032$. Therefore, $$P(B \\mid D) = \\frac{0.020}{0.032} = 0.625$$",
+    "r_solution": "prior <- c(A = 0.60, B = 0.40)\nlike <- c(A = 0.02, B = 0.05)\nunnorm <- prior * like\npost <- unnorm / sum(unnorm)\npost[\"B\"]",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Bayesian Table Method",
+        "url": "../guides/Week3.html#classic-bayesian-table-method-examples-think-bayes-ch.-12"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-008",
+    "week": 3,
+    "topic": "Base-Rate Fallacy in Medical/Fraud Testing",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A fraud detector has $95\\%$ sensitivity ($P(+ \\mid \\text{Fraud}) = 0.95$) and a $5\\%$ false-positive rate ($P(+ \\mid \\text{Legit}) = 0.05$), while true fraud occurs in only $1\\%$ of transactions. If a transaction is flagged `+`, what is $P(\\text{Fraud} \\mid +)$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.950$",
+        "rationale": "Incorrect: Confuses $P(\\text{Fraud} \\mid +)$ with sensitivity $P(+ \\mid \\text{Fraud})$ (the base-rate fallacy)."
+      },
+      {
+        "id": "b",
+        "text": "$0.161$",
+        "rationale": "Correct: $P(\\text{Fraud} \\cap +) = 0.01(0.95) = 0.0095$; $P(\\text{Legit} \\cap +) = 0.99(0.05) = 0.0495$; $P(\\text{Fraud} \\mid +) = 0.0095 / (0.0095 + 0.0495) \\approx 0.161$."
+      },
+      {
+        "id": "c",
+        "text": "$0.500$",
+        "rationale": "Incorrect: Ignores the strong imbalance between the $1\\%$ prior and the $99\\%$ legitimate base rate."
+      },
+      {
+        "id": "d",
+        "text": "$0.010$",
+        "rationale": "Incorrect: $0.010$ is the prior probability before observing the flag; seeing a positive flag increases the probability from $1\\%$ to $16.1\\%$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Joint probabilities: $P(F \\cap +) = 0.01 \\times 0.95 = 0.0095$ and $P(L \\cap +) = 0.99 \\times 0.05 = 0.0495$. Total $P(+) = 0.0590$, so $P(F \\mid +) = \\frac{0.0095}{0.0590} \\approx 0.1610$.",
+    "r_solution": "p_f <- 0.01; sens <- 0.95; fpr <- 0.05\n(p_f * sens) / (p_f * sens + (1 - p_f) * fpr)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Bayes' Theorem & Think Bayes",
+        "url": "../guides/Week3.html#bayes-theorem-the-diachronic-interpretation-section-4.6-think-bayes-ch.-12"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-009",
+    "week": 3,
+    "topic": "Expected Value of a Discrete Random Variable",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Compute the expected value $E[X] = \\mu$ of the discrete probability distribution below:\n\n| $x$ | $0$ | $1$ | $2$ | $3$ |\n| :--- | :---: | :---: | :---: | :---: |\n| $P(X = x)$ | $0.20$ | $0.35$ | $0.30$ | $0.15$ |",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 1.4,
+    "tolerance": 0.01,
+    "solution": "$$\\mu = E[X] = \\sum x\\,P(x) = 0(0.20) + 1(0.35) + 2(0.30) + 3(0.15) = 0 + 0.35 + 0.60 + 0.45 = 1.40$$",
+    "r_solution": "x <- 0:3\np <- c(0.20, 0.35, 0.30, 0.15)\nsum(x * p)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Discrete Expected Value & Variance",
+        "url": "../guides/Week3.html#expected-value-and-variance-of-a-discrete-distribution-section-5.15.2"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-010",
+    "week": 3,
+    "topic": "Variance of a Discrete Random Variable",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Using the same discrete distribution ($x = \\{0, 1, 2, 3\\}$ with $P(x) = \\{0.20, 0.35, 0.30, 0.15\\}$ and $\\mu = 1.40$), compute the **variance** $\\sigma^2 = \\sum (x - \\mu)^2 P(x)$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.94,
+    "tolerance": 0.01,
+    "solution": "Compute $E[X^2] = 0^2(0.20) + 1^2(0.35) + 2^2(0.30) + 3^2(0.15) = 0.35 + 1.20 + 1.35 = 2.90$. Then $$\\sigma^2 = E[X^2] - \\mu^2 = 2.90 - (1.40)^2 = 2.90 - 1.96 = 0.94$$",
+    "r_solution": "x <- 0:3\np <- c(0.20, 0.35, 0.30, 0.15)\nmu <- sum(x * p)\nsum((x - mu)^2 * p)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Discrete Expected Value & Variance",
+        "url": "../guides/Week3.html#expected-value-and-variance-of-a-discrete-distribution-section-5.15.2"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-011",
+    "week": 3,
+    "topic": "Binomial Distribution Conditions",
+    "type": "multiple_answers",
+    "points": 2,
+    "prompt": "Which of the following conditions are required for a random variable $X$ to follow a **Binomial distribution**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "A fixed number $n$ of identical trials",
+        "rationale": "Correct: The number of trials $n$ must be fixed in advance."
+      },
+      {
+        "id": "b",
+        "text": "Each trial results in exactly two mutually exclusive outcomes (success or failure)",
+        "rationale": "Correct: Each Bernoulli trial is binary."
+      },
+      {
+        "id": "c",
+        "text": "Constant probability of success $p$ across independent trials",
+        "rationale": "Correct: Trials must be independent with constant $p$ (sampling with replacement or from an effectively infinite population)."
+      },
+      {
+        "id": "d",
+        "text": "Sampling without replacement from a small finite population ($n > 0.05N$)",
+        "rationale": "Incorrect: Sampling without replacement from a small finite population violates constant $p$ and follows the Hypergeometric distribution instead."
+      }
+    ],
+    "correct_option_ids": [
+      "a",
+      "b",
+      "c"
+    ],
+    "tolerance": null,
+    "solution": "A Binomial experiment requires a fixed $n$, binary outcomes, independent trials, and constant $p$. Sampling without replacement from a small finite population requires the **Hypergeometric** distribution.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Binomial Distribution",
+        "url": "../guides/Week3.html#the-binomial-distribution-section-5.25.3"
+      }
+    ]
+  },
+  {
+    "id": "w3-r-012",
+    "week": 3,
+    "topic": "Binomial Tail Probabilities in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "If $X \\sim \\text{Binomial}(n = 12, p = 0.25)$, which R expression correctly computes $P(X \\ge 4)$?",
+    "r_code": "n <- 12\np <- 0.25",
+    "options": [
+      {
+        "id": "a",
+        "text": "`1 - pbinom(4, size = 12, prob = 0.25)`",
+        "rationale": "Incorrect: `1 - pbinom(4, ...)` computes $P(X > 4) = P(X \\ge 5)$, accidentally excluding $X = 4$."
+      },
+      {
+        "id": "b",
+        "text": "`1 - pbinom(3, size = 12, prob = 0.25)`",
+        "rationale": "Correct: For discrete distributions, $P(X \\ge 4) = 1 - P(X \\le 3) = \\text{1 - pbinom(3, 12, 0.25)}$ (or `pbinom(3, 12, 0.25, lower.tail = FALSE)`)."
+      },
+      {
+        "id": "c",
+        "text": "`dbinom(4, size = 12, prob = 0.25)`",
+        "rationale": "Incorrect: `dbinom(4, ...)` computes only the exact point probability $P(X = 4)$."
+      },
+      {
+        "id": "d",
+        "text": "`pbinom(4, size = 12, prob = 0.25)`",
+        "rationale": "Incorrect: `pbinom(4, ...)` computes the lower cumulative probability $P(X \\le 4)$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Because the Binomial distribution is discrete, $P(X \\ge 4) = 1 - P(X \\le 3)$. Using `1 - pbinom(4, ...)` is a classic off-by-one mistake that drops $X = 4$.",
+    "r_solution": "1 - pbinom(3, size = 12, prob = 0.25)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — R Distribution Conventions",
+        "url": "../guides/Week3.html#rs-distribution-function-conventions"
+      },
+      {
+        "label": "Week 3 Study Guide — Binomial Distribution",
+        "url": "../guides/Week3.html#the-binomial-distribution-section-5.25.3"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-013",
+    "week": 3,
+    "topic": "Binomial Mean & Standard Deviation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "An email campaign goes to $n = 200$ customers with an independent click probability of $p = 0.20$. Compute the **standard deviation** $\\sigma = \\sqrt{np(1-p)}$ of the number of clicks (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 5.66,
+    "tolerance": 0.02,
+    "solution": "Compute $\\sigma = \\sqrt{200 \\times 0.20 \\times 0.80} = \\sqrt{32} \\approx 5.6569 \\approx 5.66$.",
+    "r_solution": "round(sqrt(200 * 0.20 * 0.80), 2)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Binomial Formulas",
+        "url": "../guides/Week3.html#binomial-formulas"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-014",
+    "week": 3,
+    "topic": "Poisson Distribution Properties",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A help desk receives calls following a **Poisson distribution** with mean rate $\\lambda = 4$ calls per hour. What are the **variance** and **standard deviation** of the hourly call count?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Variance = $2$, Standard Deviation = $4$",
+        "rationale": "Incorrect: This reverses variance and standard deviation."
+      },
+      {
+        "id": "b",
+        "text": "Variance = $4$, Standard Deviation = $2$",
+        "rationale": "Correct: A defining property of the Poisson distribution is $\\mu = \\sigma^2 = \\lambda = 4$, so $\\sigma = \\sqrt{4} = 2$."
+      },
+      {
+        "id": "c",
+        "text": "Variance = $16$, Standard Deviation = $4$",
+        "rationale": "Incorrect: Confuses the Poisson distribution with an Exponential distribution (whose variance is $\\mu^2$)."
+      },
+      {
+        "id": "d",
+        "text": "Variance = $1$, Standard Deviation = $1$",
+        "rationale": "Incorrect: Variance scales linearly with $\\lambda$, not fixed at 1."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "For $X \\sim \\text{Poisson}(\\lambda)$, both the mean and the variance equal $\\lambda$: $\\mu = \\sigma^2 = 4$, so $\\sigma = \\sqrt{4} = 2$.",
+    "r_solution": "lambda <- 4\nc(variance = lambda, sd = sqrt(lambda))",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Poisson Formulas",
+        "url": "../guides/Week3.html#poisson-formulas"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-015",
+    "week": 3,
+    "topic": "Poisson Probability Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Bank customers arrive at an ATM following a Poisson process with mean $\\lambda = 2.5$ arrivals per 10-minute interval. What is the probability of observing **exactly $0$ arrivals** in a 10-minute interval? (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.0821,
+    "tolerance": 0.001,
+    "solution": "Apply the Poisson PMF: $$P(X = 0) = \\frac{2.5^0 e^{-2.5}}{0!} = e^{-2.5} \\approx 0.0821$$",
+    "r_solution": "round(dpois(0, lambda = 2.5), 4)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Poisson Distribution",
+        "url": "../guides/Week3.html#the-poisson-distribution-section-5.35.4"
+      }
+    ]
+  },
+  {
+    "id": "w3-r-016",
+    "week": 3,
+    "topic": "Scaling Poisson Lambda Across Intervals",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Server errors occur at a Poisson rate of $1.5$ errors per hour. What probability does the R code below compute?",
+    "r_code": "ppois(2, lambda = 1.5 * 4, lower.tail = FALSE)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The probability of **more than 2** errors ($X \\ge 3$) in a **4-hour** window",
+        "rationale": "Correct: Scaling $\\lambda = 1.5 \\times 4 = 6$ adjusts to a 4-hour period, and `ppois(2, ..., lower.tail = FALSE)` computes $P(X > 2) = P(X \\ge 3)$."
+      },
+      {
+        "id": "b",
+        "text": "The probability of **at least 2** errors ($X \\ge 2$) in a **4-hour** window",
+        "rationale": "Incorrect: `lower.tail = FALSE` computes strictly greater than $q$ ($P(X > 2)$), not $P(X \\ge 2)$."
+      },
+      {
+        "id": "c",
+        "text": "The probability of **at most 2** errors ($X \\le 2$) in a **4-hour** window",
+        "rationale": "Incorrect: `lower.tail = TRUE` gives $P(X \\le 2)$; `lower.tail = FALSE` returns the upper tail."
+      },
+      {
+        "id": "d",
+        "text": "The probability of **exactly 2** errors in a **1-hour** window",
+        "rationale": "Incorrect: `dpois(2, 1.5)` computes $P(X = 2)$ for 1 hour."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The rate scales proportionally with time ($\\lambda_{4\\text{hr}} = 1.5 \\times 4 = 6$). For any discrete `p*()` function in R, `lower.tail = FALSE` evaluates $P(X > q)$, so `ppois(2, 6, lower.tail = FALSE)` equals $P(X \\ge 3) \\approx 0.9380$.",
+    "r_solution": "ppois(2, lambda = 1.5 * 4, lower.tail = FALSE)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Poisson Distribution",
+        "url": "../guides/Week3.html#the-poisson-distribution-section-5.35.4"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-017",
+    "week": 3,
+    "topic": "Hypergeometric vs. Binomial Selection",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A carton contains $N = 12$ microprocessors, of which $A = 4$ are defective. An inspector selects $n = 3$ chips **without replacement**. Which distribution models the number of defective chips found?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Binomial distribution",
+        "rationale": "Incorrect: Because $n / N = 3 / 12 = 25\\% > 5\\%$ without replacement, probabilities change substantially from draw to draw."
+      },
+      {
+        "id": "b",
+        "text": "Hypergeometric distribution",
+        "rationale": "Correct: Drawing without replacement from a small finite population with two categories ($A$ successes, $N - A$ failures) follows the Hypergeometric distribution."
+      },
+      {
+        "id": "c",
+        "text": "Poisson distribution",
+        "rationale": "Incorrect: Poisson models rare counts over continuous time or space with no upper bound $n$."
+      },
+      {
+        "id": "d",
+        "text": "Continuous Uniform distribution",
+        "rationale": "Incorrect: The count of defectives is a discrete integer variable, not continuous."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Sampling without replacement from a finite population ($N = 12$, $A = 4$, $n = 3$) makes trials dependent and requires the **Hypergeometric distribution**.",
+    "r_solution": "dhyper(0:3, m = 4, n = 8, k = 3)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Hypergeometric Distribution",
+        "url": "../guides/Week3.html#the-hypergeometric-distribution-section-5.45.5"
+      }
+    ]
+  },
+  {
+    "id": "w3-r-018",
+    "week": 3,
+    "topic": "R Hypergeometric Parameter Pitfall",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "A lot has $N = 20$ laptops, of which $5$ are defective and $15$ are good. An auditor selects $4$ laptops without replacement. Which R call correctly computes the probability of finding **exactly 2 defective laptops**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "`dhyper(2, m = 5, n = 20, k = 4)`",
+        "rationale": "Incorrect: Classic R pitfall! In `dhyper(x, m, n, k)`, `n` is the number of *failures* ($N - A = 15$), NOT the total population $N = 20$."
+      },
+      {
+        "id": "b",
+        "text": "`dhyper(2, m = 5, n = 15, k = 4)`",
+        "rationale": "Correct: `m = 5` defective (success items), `n = 15` non-defective (failure items), `k = 4` drawn, and `x = 2` successes."
+      },
+      {
+        "id": "c",
+        "text": "`dhyper(2, m = 4, n = 16, k = 5)`",
+        "rationale": "Incorrect: Swaps the sample size (`k = 4`) with the population count of defectives (`m = 5`)."
+      },
+      {
+        "id": "d",
+        "text": "`phyper(2, m = 5, n = 15, k = 4)`",
+        "rationale": "Incorrect: `phyper(2, ...)` returns cumulative $P(X \\le 2)$ rather than exact $P(X = 2)$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "In R's `dhyper(x, m, n, k)`, `m` is the number of successes in the population ($5$), `n` is the number of **non-successes** ($20 - 5 = 15$), and `k` is the sample size ($4$). Thus $P(X = 2) = \\frac{\\binom{5}{2}\\binom{15}{2}}{\\binom{20}{4}} = \\frac{10 \\times 105}{4845} \\approx 0.2167$.",
+    "r_solution": "dhyper(2, m = 5, n = 15, k = 4)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Hypergeometric Formulas",
+        "url": "../guides/Week3.html#hypergeometric-formulas"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-019",
+    "week": 3,
+    "topic": "Exact Binomial Probability",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A multiple-choice question has $4$ options ($p = 0.25$ by random guessing). If a student guesses blindly on $n = 5$ independent questions, what is the probability of getting **exactly $2$ right**? (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.2637,
+    "tolerance": 0.001,
+    "solution": "$$P(X = 2) = \\binom{5}{2}(0.25)^2(0.75)^3 = 10(0.0625)(0.421875) \\approx 0.2637$$",
+    "r_solution": "round(dbinom(2, size = 5, prob = 0.25), 4)",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Binomial Formulas",
+        "url": "../guides/Week3.html#binomial-formulas"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-020",
+    "week": 3,
+    "topic": "Multiplication Law for Independent Events",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A cloud system uses two independent backup power units, each with a $0.04$ probability of failing during a storm. What is the probability that **at least one** power unit works?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.9200$",
+        "rationale": "Incorrect: $1 - (0.04 + 0.04)$ treats the two independent failures as mutually exclusive."
+      },
+      {
+        "id": "b",
+        "text": "$0.9984$",
+        "rationale": "Correct: $P(\\text{both fail}) = 0.04 \\times 0.04 = 0.0016$, so $P(\\text{at least one works}) = 1 - 0.0016 = 0.9984$."
+      },
+      {
+        "id": "c",
+        "text": "$0.9216$",
+        "rationale": "Incorrect: $0.96^2 = 0.9216$ is the probability that *both* units work, not *at least one*."
+      },
+      {
+        "id": "d",
+        "text": "$0.0016$",
+        "rationale": "Incorrect: $0.0016$ is the probability that *both fail*."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Using the complement rule and independence: $$P(\\text{at least one works}) = 1 - P(\\text{both fail}) = 1 - (0.04)^2 = 1 - 0.0016 = 0.9984$$",
+    "r_solution": "1 - 0.04^2",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — The Multiplication Law",
+        "url": "../guides/Week3.html#the-multiplication-law"
+      }
+    ]
+  },
+  {
+    "id": "w3-tf-021",
+    "week": 3,
+    "topic": "R Prefix Conventions (d/p/q/r)",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: In R's standard probability distribution naming convention, the prefix `d` (e.g., `dbinom`, `dpois`) computes cumulative probabilities $P(X \\le x)$.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Incorrect: Cumulative probabilities $P(X \\le x)$ use the `p` prefix (`pbinom`, `ppois`)."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Correct: `d` returns the probability mass/density function (PMF/PDF), `p` returns the CDF $P(X \\le x)$, `q` returns quantiles, and `r` generates random draws."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "R uses four consistent prefixes: `d` = density/PMF, `p` = cumulative probability (CDF), `q` = quantile (inverse CDF), and `r` = random generation.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 3 Study Guide — R Distribution Conventions",
+        "url": "../guides/Week3.html#rs-distribution-function-conventions"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-022",
+    "week": 3,
+    "topic": "mn Counting Rule",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A laptop configurator offers $3$ processors, $4$ RAM tiers, and $5$ storage options. Using the $mn$ counting rule, how many unique laptop configurations are available?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 60,
+    "tolerance": 0.01,
+    "solution": "Multiply the number of choices at each stage: $3 \\times 4 \\times 5 = 60$ configurations.",
+    "r_solution": "3 * 4 * 5",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Counting Rules",
+        "url": "../guides/Week3.html#counting-rules-the-mn-rule-combinations"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-023",
+    "week": 3,
+    "topic": "Poisson Approximation to Binomial",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Under what condition does the **Poisson distribution** (with $\\lambda = np$) serve as an accurate approximation to the **Binomial distribution**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "When $n$ is large and $p$ is very small (typically $n \\ge 20$ and $p \\le 0.05$, or $np \\le 7$)",
+        "rationale": "Correct: Rare events across many trials converge to a Poisson($\\lambda = np$) distribution."
+      },
+      {
+        "id": "b",
+        "text": "When $p = 0.50$ and $n$ is small ($n < 10$)",
+        "rationale": "Incorrect: When $p = 0.50$, the Binomial variance $np(1-p) = 0.5\\mu$ is half the Poisson variance $\\lambda = \\mu$, producing a poor approximation."
+      },
+      {
+        "id": "c",
+        "text": "When $p > 0.90$ and $n < 5$",
+        "rationale": "Incorrect: High success probabilities do not satisfy the rare-event Poisson limit."
+      },
+      {
+        "id": "d",
+        "text": "Whenever sampling is performed without replacement from $N < 20$",
+        "rationale": "Incorrect: That describes the Hypergeometric setting, not the Poisson limit."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "When $n$ is large and $p$ is small, $1 - p \\approx 1$, so the Binomial variance $np(1-p)$ approaches its mean $np = \\lambda$, matching the Poisson distribution.",
+    "r_solution": "print(sprintf(\"Binom = %.5f | Pois = %.5f\", dbinom(2, 100, 0.02), dpois(2, 2)))",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Poisson Distribution",
+        "url": "../guides/Week3.html#the-poisson-distribution-section-5.35.4"
+      }
+    ]
+  },
+  {
+    "id": "w3-mc-024",
+    "week": 3,
+    "topic": "Contingency Table Joint vs. Marginal Probability",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Based on the survey of $200$ customers below, what is the **marginal probability** $P(\\text{Mobile App})$?\n\n| Channel | Repeat Buyer | New Buyer | Total |\n| :--- | :---: | :---: | :---: |\n| Mobile App | 64 | 36 | 100 |\n| Desktop Web | 46 | 54 | 100 |\n| **Total** | **110** | **90** | **200** |",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.32$",
+        "rationale": "Incorrect: $64/200 = 0.32$ is the *joint* probability $P(\\text{Mobile App} \\cap \\text{Repeat Buyer})$."
+      },
+      {
+        "id": "b",
+        "text": "$0.64$",
+        "rationale": "Incorrect: $64/100 = 0.64$ is the *conditional* probability $P(\\text{Repeat Buyer} \\mid \\text{Mobile App})$."
+      },
+      {
+        "id": "c",
+        "text": "$0.50$",
+        "rationale": "Correct: Marginal probabilities are read from the row/column totals divided by grand total: $100 / 200 = 0.50$."
+      },
+      {
+        "id": "d",
+        "text": "$0.55$",
+        "rationale": "Incorrect: $110/200 = 0.55$ is the marginal probability $P(\\text{Repeat Buyer})$."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Marginal probability sums across the other variable's categories: $P(\\text{Mobile App}) = \\frac{64 + 36}{200} = \\frac{100}{200} = 0.50$.",
+    "r_solution": "100 / 200",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Conditional Probability & Independence",
+        "url": "../guides/Week3.html#conditional-probability-independence"
+      }
+    ]
+  },
+  {
+    "id": "w3-r-025",
+    "week": 3,
+    "topic": "Testing Independence in a 2x2 Table",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Using the table from the previous scenario (`Mobile App` has 64 Repeat / 36 New; `Desktop Web` has 46 Repeat / 54 New; total 200), what does checking `p_joint == p_mobile * p_repeat` reveal?",
+    "r_code": "p_joint <- 64 / 200\np_mobile <- 100 / 200\np_repeat <- 110 / 200\nprint(sprintf(\"Joint = %.3f | Product = %.3f\", p_joint, p_mobile * p_repeat))",
+    "options": [
+      {
+        "id": "a",
+        "text": "Channel and Buyer Status are independent because $0.320 = 0.275$.",
+        "rationale": "Incorrect: $0.320 \\ne 0.275$, so independence fails."
+      },
+      {
+        "id": "b",
+        "text": "Channel and Buyer Status are dependent because $P(M \\cap R) = 0.320 \\ne P(M)P(R) = 0.275$.",
+        "rationale": "Correct: Because the joint probability ($0.320$) exceeds the product of the marginals ($0.275$), Mobile App users are disproportionately likely to be Repeat Buyers."
+      },
+      {
+        "id": "c",
+        "text": "Channel and Buyer Status are mutually exclusive.",
+        "rationale": "Incorrect: $P(M \\cap R) = 0.320 > 0$, so they are definitely not mutually exclusive."
+      },
+      {
+        "id": "d",
+        "text": "The table probabilities do not sum to 1.",
+        "rationale": "Incorrect: $(64+36+46+54)/200 = 1.00$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Independence requires $P(M \\cap R) = P(M)\\,P(R)$. Here $0.320 \\ne 0.50 \\times 0.55 = 0.275$, proving the two events are dependent.",
+    "r_solution": "p_joint <- 64 / 200\np_mobile <- 100 / 200\np_repeat <- 110 / 200\nprint(sprintf(\"Joint = %.3f | Product = %.3f\", p_joint, p_mobile * p_repeat))",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Conditional Probability & Independence",
+        "url": "../guides/Week3.html#conditional-probability-independence"
+      }
+    ]
+  },
+  {
+    "id": "w3-num-026",
+    "week": 3,
+    "topic": "Sequential Bayesian Updating (Think Bayes)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Bowl 1 has $30$ vanilla and $10$ chocolate cookies ($P(V \\mid B_1) = 0.75$); Bowl 2 has $20$ vanilla and $20$ chocolate cookies ($P(V \\mid B_2) = 0.50$). Starting with equal priors ($0.50$ each), you draw **one vanilla cookie** from a randomly chosen bowl. What is the posterior probability $P(B_1 \\mid V)$?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.6,
+    "tolerance": 0.01,
+    "solution": "Unnormalized posteriors: $B_1: 0.50 \\times 0.75 = 0.375$; $B_2: 0.50 \\times 0.50 = 0.250$. Normalizing constant $P(V) = 0.375 + 0.250 = 0.625$. Thus $P(B_1 \\mid V) = \\frac{0.375}{0.625} = 0.60$.",
+    "r_solution": "prior <- c(B1 = 0.5, B2 = 0.5)\nlike <- c(B1 = 0.75, B2 = 0.50)\npost <- (prior * like) / sum(prior * like)\npost[\"B1\"]",
+    "references": [
+      {
+        "label": "Week 3 Study Guide — Bayesian Table Method",
+        "url": "../guides/Week3.html#classic-bayesian-table-method-examples-think-bayes-ch.-12"
+      }
+    ]
+  }
+]

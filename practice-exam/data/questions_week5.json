@@ -1,0 +1,906 @@
+[
+  {
+    "id": "w5-est-001",
+    "week": 5,
+    "topic": "Minimum Sample Size for a Proportion",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Find the minimum sample size required to estimate a population proportion with margin of error $E = 0.011$ at a $98\\%$ confidence level when $p$ and $q$ are unknown.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$7{,}323$",
+        "rationale": "Incorrect: Uses a $90\\%$ confidence critical value ($z_{0.05} \\approx 1.645$) instead of $98\\%$."
+      },
+      {
+        "id": "b",
+        "text": "$8{,}176$",
+        "rationale": "Incorrect: Uses a $95\\%$ confidence critical value ($z_{0.025} \\approx 1.96$) instead of $98\\%$."
+      },
+      {
+        "id": "c",
+        "text": "$11{,}182$",
+        "rationale": "Correct: $\\lceil (2.326348^2 \\times 0.25) / 0.011^2 \\rceil = \\lceil 11181.6 \\rceil = 11{,}182$."
+      },
+      {
+        "id": "d",
+        "text": "$11{,}519$",
+        "rationale": "Incorrect: Uses an inflated critical value instead of $z_{0.01} \\approx 2.3263$."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "When $p$ and $q$ are unknown, use the conservative worst-case values $p = 0.5$ and $q = 0.5$ ($pq = 0.25$). For $98\\%$ confidence, $\\alpha = 0.02$ and $z_{0.01} = \\Phi^{-1}(0.99) \\approx 2.326348$. Compute $n = \\frac{2.326348^2 \\times 0.25}{0.011^2} \\approx 11181.6$, and always round up via `ceiling()` to obtain **$11{,}182$**.",
+    "r_solution": "E <- 0.011\nz <- qnorm(0.99)\nceiling((z^2 * 0.5 * 0.5) / E^2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Determining Sample Size n",
+        "url": "../guides/Week5.html#determining-sample-size-n-section-8.5"
+      },
+      {
+        "label": "Week 5 Practice Notebook (Week5.ipynb)",
+        "url": "../Week5.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-002",
+    "week": 5,
+    "topic": "Interpreting a 95% Confidence Interval",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A sample yields a $95\\%$ confidence interval for the population mean delivery time of $[24.2, 27.8]$ minutes. Which interpretation is **statistically accurate** under frequentist inference?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "There is a $95\\%$ probability that $95\\%$ of individual deliveries take between $24.2$ and $27.8$ minutes.",
+        "rationale": "Incorrect: A confidence interval estimates the population *mean* $\\mu$, not individual observations."
+      },
+      {
+        "id": "b",
+        "text": "If we repeated this sampling and interval-construction procedure many times, approximately $95\\%$ of the resulting intervals would contain the true fixed mean $\\mu$.",
+        "rationale": "Correct: Under frequentist inference, $\\mu$ is fixed and the random interval procedure achieves $95\\%$ long-run coverage."
+      },
+      {
+        "id": "c",
+        "text": "The true mean $\\mu$ is a random variable that fluctuates inside $[24.2, 27.8]$ $95\\%$ of the time.",
+        "rationale": "Incorrect: In classical statistics, $\\mu$ is an unknown *fixed* constant; the random quantity is the interval endpoints computed from the sample."
+      },
+      {
+        "id": "d",
+        "text": "If we take another sample, $95\\%$ of its individual observations will fall inside $[24.2, 27.8]$.",
+        "rationale": "Incorrect: Describing where individual future observations fall requires a much wider *prediction* or tolerance interval."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The confidence level $1 - \\alpha = 0.95$ refers to the long-run reliability (coverage probability) of the estimation method across repeated samples, not a probability statement about individual observations or a moving $\\mu$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimation Overview",
+        "url": "../guides/Week5.html#overview-learning-objectives"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-003",
+    "week": 5,
+    "topic": "z-Interval for Population Mean (Sigma Known)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A random sample of $n = 64$ transactions has mean $\\bar{x} = 82.0$. Assuming $\\sigma = 16.0$ is known, compute the **margin of error** $E = z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}$ for a $95\\%$ confidence interval (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 3.92,
+    "tolerance": 0.02,
+    "solution": "For $95\\%$ confidence, $z_{0.025} = 1.96$. The standard error is $\\frac{16}{\\sqrt{64}} = 2.0$. Therefore, $E = 1.96 \\times 2.0 = 3.92$ (giving CI $[78.08, 85.92]$).",
+    "r_solution": "round(qnorm(0.975) * (16 / sqrt(64)), 2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Known)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-known-z-interval-section-8.1"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-004",
+    "week": 5,
+    "topic": "Choosing z vs. t for a Confidence Interval",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "An operations analyst draws $n = 18$ observations from an approximately normal process. The population standard deviation $\\sigma$ is **unknown**, and the sample standard deviation is $s = 4.2$. Which critical value should be used for a $95\\%$ two-sided CI for $\\mu$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$z_{0.025} = 1.960$",
+        "rationale": "Incorrect: Using $z$ ignores the extra uncertainty from estimating $\\sigma$ with $s$ in a small sample ($n = 18$), making the CI too narrow."
+      },
+      {
+        "id": "b",
+        "text": "$t_{0.025, 17} = 2.110$",
+        "rationale": "Correct: With $\\sigma$ unknown and $n = 18$, use Student's $t$ with $df = n - 1 = 17$ and two-tailed $\\alpha/2 = 0.025$: `qt(0.975, df = 17) = 2.1098`."
+      },
+      {
+        "id": "c",
+        "text": "$t_{0.025, 18} = 2.101$",
+        "rationale": "Incorrect: Uses $df = n = 18$ instead of $df = n - 1 = 17$."
+      },
+      {
+        "id": "d",
+        "text": "$t_{0.05, 17} = 1.740$",
+        "rationale": "Incorrect: Uses a one-tailed $\\alpha = 0.05$ critical value (`qt(0.95, 17)`) instead of a two-sided $95\\%$ CI ($\u0007lpha/2 = 0.025$)."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "When $\\sigma$ is unknown, use the $t$-distribution with $df = n - 1 = 17$. For a two-sided $95\\%$ CI, $\\alpha / 2 = 0.025$, yielding `qt(0.975, df = 17)` $\\approx 2.110$.",
+    "r_solution": "round(qt(0.975, df = 17), 3)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Unknown)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-unknown-t-interval-section-8.2"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-005",
+    "week": 5,
+    "topic": "t-Interval Upper Bound Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A sample of $n = 25$ rental durations has $\\bar{x} = 14.0$ hours and $s = 3.0$ hours. Compute the **upper bound** of the $95\\%$ two-sided $t$-confidence interval for $\\mu$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 15.24,
+    "tolerance": 0.02,
+    "units": "hours",
+    "solution": "With $df = 25 - 1 = 24$, $t_{0.025, 24} = \\text{qt}(0.975, 24) \\approx 2.0639$. Standard error is $s / \\sqrt{n} = 3.0 / 5 = 0.60$. Upper bound $= 14.0 + 2.0639(0.60) = 14.0 + 1.2383 \\approx 15.24$.",
+    "r_solution": "round(14.0 + qt(0.975, df = 24) * (3.0 / sqrt(25)), 2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Unknown)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-unknown-t-interval-section-8.2"
+      }
+    ]
+  },
+  {
+    "id": "w5-r-006",
+    "week": 5,
+    "topic": "One-Sided Confidence Interval in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "A quality engineer wants a $95\\%$ **lower confidence bound** for mean cable breaking strength (i.e., an interval of the form $[L, \\infty)$). Which `t.test()` call computes this in R?",
+    "r_code": "strength <- c(510, 525, 498, 530, 515, 505, 522, 518)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`t.test(strength, conf.level = 0.95)`",
+        "rationale": "Incorrect: The default `alternative = \"two.sided\"` produces a two-sided interval $[L, U]$ rather than $[L, \\infty)$."
+      },
+      {
+        "id": "b",
+        "text": "`t.test(strength, alternative = \"greater\", conf.level = 0.95)`",
+        "rationale": "Correct: `alternative = \"greater\"` places all $\\alpha = 0.05$ in the lower tail to produce a one-sided lower confidence bound $[L, \\infty)$."
+      },
+      {
+        "id": "c",
+        "text": "`t.test(strength, alternative = \"less\", conf.level = 0.95)`",
+        "rationale": "Incorrect: `alternative = \"less\"` returns a one-sided *upper* confidence bound $(-\\infty, U]$."
+      },
+      {
+        "id": "d",
+        "text": "`t.test(strength, conf.level = 0.90)`",
+        "rationale": "Incorrect: Although the lower bound of a two-sided $90\\%$ CI numerically matches the one-sided $95\\%$ lower bound, `t.test(..., conf.level = 0.90)` still reports a two-sided interval."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "In R's `t.test()`, setting `alternative = \"greater\"` produces a one-sided confidence interval $[\\bar{x} - t_{\\alpha, n-1} s/\\sqrt{n},\\, \\infty)$ at confidence level `conf.level`.",
+    "r_solution": "strength <- c(510, 525, 498, 530, 515, 505, 522, 518)\nt.test(strength, alternative = \"greater\", conf.level = 0.95)$conf.int",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Unknown)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-unknown-t-interval-section-8.2"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-007",
+    "week": 5,
+    "topic": "Proportion CI Methods (Wald vs. Wilson vs. Agresti-Coull)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why does R's `prop.test()` use the **Wilson Score** interval (and why is Agresti-Coull recommended) instead of the textbook **Wald** interval $\\hat{p} \\pm z\\sqrt{\\hat{p}\\hat{q}/n}$ when $p$ is near $0$ or $1$ or $n$ is modest?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The Wald interval can suffer poor actual coverage and even produce impossible endpoints outside $[0, 1]$, whereas Wilson Score stays strictly inside $[0, 1]$ with superior coverage.",
+        "rationale": "Correct: The Wald interval collapses when $\\hat{p} = 0$ or $1$ and under-covers near boundaries; Wilson Score and Agresti-Coull maintain reliable coverage."
+      },
+      {
+        "id": "b",
+        "text": "The Wald interval requires knowing $\\sigma$ in advance.",
+        "rationale": "Incorrect: A Bernoulli variable's variance is $p(1-p)$, not a separate parameter $\\sigma$."
+      },
+      {
+        "id": "c",
+        "text": "The Wilson Score interval always uses the $t$-distribution instead of the $z$-distribution.",
+        "rationale": "Incorrect: Both Wald and Wilson Score rely on normal ($z$) critical values."
+      },
+      {
+        "id": "d",
+        "text": "Agresti-Coull deletes all failures from the sample.",
+        "rationale": "Incorrect: Agresti-Coull adds roughly $z^2/2 \\approx 2$ successes and $2$ failures (shrinking $\\hat{p}$ slightly toward $0.5$) rather than deleting data."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The classical Wald interval has erratic, often lower-than-nominal coverage when $p$ is extreme or $n$ is small. The **Wilson Score** interval (implemented in `prop.test()`) and **Agresti-Coull** ('add 2 successes and 2 failures' at $95\\%$) provide far better coverage and never overshoot $[0, 1]$.",
+    "r_solution": "prop.test(x = 3, n = 50, correct = FALSE)$conf.int",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating a Population Proportion",
+        "url": "../guides/Week5.html#estimating-a-population-proportion-p-section-8.3"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-008",
+    "week": 5,
+    "topic": "Wald 95% Proportion CI Margin of Error",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a poll of $n = 400$ shoppers, $240$ favor extended weekend hours ($\\hat{p} = 0.60$). Compute the classical **Wald $95\\%$ margin of error** $E = z_{0.025}\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$ (rounded to 4 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.048,
+    "tolerance": 0.001,
+    "solution": "Standard error: $\\sqrt{\\frac{0.60(0.40)}{400}} = \\sqrt{0.0006} \\approx 0.024495$. Multiply by $z_{0.025} = 1.96$: $E = 1.96 \\times 0.024495 \\approx 0.0480$.",
+    "r_solution": "p_hat <- 240 / 400\nround(qnorm(0.975) * sqrt(p_hat * (1 - p_hat) / 400), 4)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating a Population Proportion",
+        "url": "../guides/Week5.html#estimating-a-population-proportion-p-section-8.3"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-009",
+    "week": 5,
+    "topic": "Chi-Square CI for Population Variance",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In the confidence interval for a population variance $\\sigma^2$: $$\\frac{(n - 1)s^2}{\\chi^2_{\\text{upper}}} \\le \\sigma^2 \\le \\frac{(n - 1)s^2}{\\chi^2_{\\text{lower}}}$$ why does the **upper** $\\chi^2$ critical value appear in the denominator of the **lower** CI bound?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Because dividing by a larger positive number yields a smaller quotient (the lower bound), and dividing by a smaller positive number yields a larger quotient (the upper bound).",
+        "rationale": "Correct: Rearranging $\\chi^2_{\\text{lower}} \\le \\frac{(n-1)s^2}{\\sigma^2} \\le \\chi^2_{\\text{upper}}$ requires taking reciprocals, which reverses the inequality direction."
+      },
+      {
+        "id": "b",
+        "text": "Because the $\\chi^2$ distribution is symmetric around $0$.",
+        "rationale": "Incorrect: The $\\chi^2$ distribution is strictly non-negative and right-skewed, NOT symmetric around $0$."
+      },
+      {
+        "id": "c",
+        "text": "Because $s^2$ is always negative.",
+        "rationale": "Incorrect: Variance is a sum of squares divided by $n - 1$ and can never be negative."
+      },
+      {
+        "id": "d",
+        "text": "Because degrees of freedom equal $n + 1$.",
+        "rationale": "Incorrect: Degrees of freedom equal $n - 1$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Starting from $\\chi^2_{\\alpha/2,\\,df} \\le \\frac{(n-1)s^2}{\\sigma^2} \\le \\chi^2_{1-\\alpha/2,\\,df}$ and inverting all sides reverses the inequalities, placing the larger right-tail quantile $\\chi^2_{\\text{upper}}$ under the lower bound.",
+    "r_solution": "n <- 20; s2 <- 15\n(n - 1) * s2 / qchisq(c(0.975, 0.025), df = n - 1)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Variance & SD",
+        "url": "../guides/Week5.html#estimating-a-population-variance-sigma2-standard-deviation-sigma-section-8.4"
+      }
+    ]
+  },
+  {
+    "id": "w5-r-010",
+    "week": 5,
+    "topic": "Chi-Square Variance CI in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "A sample of $n = 21$ precision parts yields $s^2 = 12.5$. What does the R expression below compute?",
+    "r_code": "n <- 21\ns2 <- 12.5\nsqrt((n - 1) * s2 / qchisq(c(0.975, 0.025), df = n - 1))",
+    "options": [
+      {
+        "id": "a",
+        "text": "The $95\\%$ confidence interval for the population **standard deviation** $\\sigma$",
+        "rationale": "Correct: Taking `sqrt()` of the $95\\%$ $\\chi^2$ CI for $\\sigma^2$ yields the exact $95\\%$ CI for $\\sigma$: $[2.71, 5.10]$."
+      },
+      {
+        "id": "b",
+        "text": "The $95\\%$ confidence interval for the population **variance** $\\sigma^2$",
+        "rationale": "Incorrect: The outer `sqrt()` converts variance bounds into standard deviation bounds."
+      },
+      {
+        "id": "c",
+        "text": "The $90\\%$ confidence interval for $\\sigma$",
+        "rationale": "Incorrect: Using `c(0.975, 0.025)` puts $2.5\\%$ in each tail ($95\\%$ confidence), not $5\\%$ in each tail."
+      },
+      {
+        "id": "d",
+        "text": "The $p$-value for testing $\\sigma^2 = 12.5$",
+        "rationale": "Incorrect: `qchisq()` computes quantiles for a CI, whereas `pchisq()` computes tail probabilities/$p$-values."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The inner expression `(n - 1) * s2 / qchisq(c(0.975, 0.025), df = 20)` gives the $95\\%$ CI for $\\sigma^2$ ($[7.32, 26.07]$); wrapping it in `sqrt()` produces the $95\\%$ CI for $\\sigma$ ($[2.71, 5.11]$).",
+    "r_solution": "n <- 21; s2 <- 12.5\nround(sqrt((n - 1) * s2 / qchisq(c(0.975, 0.025), df = n - 1)), 2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Variance & SD",
+        "url": "../guides/Week5.html#estimating-a-population-variance-sigma2-standard-deviation-sigma-section-8.4"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-011",
+    "week": 5,
+    "topic": "Minimum Sample Size for a Population Mean",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "An analyst wants to estimate the mean fleet age $\\mu$ within a margin of error $E = 0.5$ years at $95\\%$ confidence. A pilot study suggests $\\sigma = 2.4$ years. What is the **minimum required sample size** $n$? (Remember to always round up!)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 89,
+    "tolerance": 0.01,
+    "solution": "Use $n = \\left\\lceil \\left(\\frac{z_{0.025}\\,\\sigma}{E}\\right)^2 \\right\\rceil$: $$\\left(\\frac{1.959964 \\times 2.4}{0.5}\\right)^2 = (9.4078)^2 \\approx 88.51 \\implies n = 89$$",
+    "r_solution": "ceiling((qnorm(0.975) * 2.4 / 0.5)^2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Determining Sample Size n",
+        "url": "../guides/Week5.html#determining-sample-size-n-section-8.5"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-012",
+    "week": 5,
+    "topic": "Effect of Confidence Level & Sample Size on CI Width",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Holding all else constant, what happens to the width of a confidence interval for $\\mu$ if you **increase the confidence level** from $90\\%$ to $99\\%$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The interval becomes narrower because higher confidence means greater precision.",
+        "rationale": "Incorrect: Higher confidence requires casting a *wider* net to capture $\\mu$ more often (wider CI, less precision)."
+      },
+      {
+        "id": "b",
+        "text": "The interval becomes wider because the critical value $z_{\\alpha/2}$ (or $t_{\\alpha/2}$) increases.",
+        "rationale": "Correct: Moving from $90\\%$ ($z = 1.645$) to $99\\%$ ($z = 2.576$) increases the margin of error by over $56\\%$."
+      },
+      {
+        "id": "c",
+        "text": "The interval width stays unchanged because $\\bar{x}$ and $n$ did not change.",
+        "rationale": "Incorrect: Width $= 2 \\times \\text{critical value} \\times SE$, so changing the critical value directly changes width."
+      },
+      {
+        "id": "d",
+        "text": "The point estimate $\\bar{x}$ shifts upward.",
+        "rationale": "Incorrect: Changing confidence level leaves the center $\\bar{x}$ untouched."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "There is a direct trade-off between confidence and precision: raising confidence from $90\\%$ to $99\\%$ increases the critical value ($1.645 \\to 2.576$), making the CI **wider**.",
+    "r_solution": "qnorm(0.995) / qnorm(0.95)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Known)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-known-z-interval-section-8.1"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-013",
+    "week": 5,
+    "topic": "Why Student's t Fails Under Skewness (Wilcox 6.5)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "According to Rand Wilcox (Section 6.5), why can the classical Student's $t$ confidence interval fail to achieve its nominal $95\\%$ coverage when sampling from a **heavily skewed** population even at $n = 40$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Because in skewed distributions, $\\bar{x}$ and $s$ become strongly positively correlated, making the $T = (\\bar{x} - \\mu)/(s/\\sqrt{n})$ distribution asymmetric and distorting one-tail error rates.",
+        "rationale": "Correct: When a sample catches extreme right-tail values, both $\\bar{x}$ and $s$ jump together; when it misses them, both shrink, skewing the $T$ statistic strongly to the left."
+      },
+      {
+        "id": "b",
+        "text": "Because $t$-intervals cannot be computed unless $n > 100$.",
+        "rationale": "Incorrect: Student's $t$ is mathematically defined for any $n \\ge 2$."
+      },
+      {
+        "id": "c",
+        "text": "Because the sample median always equals zero in skewed data.",
+        "rationale": "Incorrect: Skewed positive data (e.g., incomes or wait times) have strictly positive medians."
+      },
+      {
+        "id": "d",
+        "text": "Because degrees of freedom become negative under skewness.",
+        "rationale": "Incorrect: Degrees of freedom $n - 1$ depend solely on sample size."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Under normality, $\\bar{x}$ and $s^2$ are independent. Under heavy skewness, $\\bar{x}$ and $s$ are correlated, creating an asymmetric $T$-distribution so actual coverage drops well below $95\\%$ (especially in one tail).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 5 Study Guide — When Student's t Fails (Wilcox 6.5)",
+        "url": "../guides/Week5.html#when-students-t-succeeds-vs.-fails-under-non-normality"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-014",
+    "week": 5,
+    "topic": "Wilcox 20% Trimmed Mean CI Degrees of Freedom",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When constructing a confidence interval for Wilcox's **$20\\%$ trimmed mean** $\\bar{x}_t$ from a sample of size $n = 30$, how many observations $g$ are trimmed from each tail, and what are the degrees of freedom $df = h - 1$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$g = 6$ per tail; effective sample size $h = 18$; $df = 17$",
+        "rationale": "Correct: $g = \\lfloor 0.20 \\times 30 \\rfloor = 6$ trimmed from each tail leaves $h = 30 - 2(6) = 18$, so $df = h - 1 = 17$."
+      },
+      {
+        "id": "b",
+        "text": "$g = 6$ total; $h = 24$; $df = 23$",
+        "rationale": "Incorrect: $20\\%$ trimming removes $20\\%$ from *each* tail ($40\\%$ total), not $20\\%$ total."
+      },
+      {
+        "id": "c",
+        "text": "$g = 6$ per tail; $df = 29$",
+        "rationale": "Incorrect: Using $n - 1 = 29$ overstates the degrees of freedom for the trimmed mean CI."
+      },
+      {
+        "id": "d",
+        "text": "$g = 3$ per tail; $h = 24$; $df = 23$",
+        "rationale": "Incorrect: $g = 3$ corresponds to $10\\%$ trimming, not $20\\%$ trimming."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "With $\\gamma = 0.20$ and $n = 30$: $g = \\lfloor 0.20(30) \\rfloor = 6$ observations are trimmed from *each* tail, leaving $h = n - 2g = 18$ observations and $df = h - 1 = 17$.",
+    "r_solution": "n <- 30; g <- floor(0.20 * n); h <- n - 2 * g; df <- h - 1\nprint(sprintf(\"g=%d | h=%d | df=%d\", g, h, df))",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — CI for 20% Trimmed Mean",
+        "url": "../guides/Week5.html#confidence-interval-for-the-20-trimmed-mean-barx_t"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-015",
+    "week": 5,
+    "topic": "Bootstrap Resampling Mechanics",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When generating $B = 2{,}000$ bootstrap resamples from an original sample `x` of size $n = 35$, how must each bootstrap sample be drawn?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Size $n = 35$, drawn **without replacement** from `x`",
+        "rationale": "Incorrect: Sampling $n$ items without replacement from a vector of size $n$ merely reshuffles the exact same numbers every time, yielding zero bootstrap variability!"
+      },
+      {
+        "id": "b",
+        "text": "Size $n = 35$, drawn **with replacement** from `x`",
+        "rationale": "Correct: Each bootstrap sample draws $n$ observations *with replacement* (`sample(x, size = length(x), replace = TRUE)`), mimicking repeated sampling from the empirical distribution."
+      },
+      {
+        "id": "c",
+        "text": "Size $n / 2$, drawn without replacement from `x`",
+        "rationale": "Incorrect: Standard bootstrap resamples match the original sample size $n$ with replacement."
+      },
+      {
+        "id": "d",
+        "text": "Drawn from $N(0, 1)$ regardless of `x`",
+        "rationale": "Incorrect: Nonparametric bootstrapping resamples directly from the observed data `x` without assuming normality."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "A nonparametric bootstrap resample draws $n$ observations **with replacement** from the original sample so that the empirical distribution serves as a proxy for the unknown population.",
+    "r_solution": "set.seed(1)\nx <- c(12, 15, 18, 22, 45)\nboot_means <- replicate(2000, mean(sample(x, size = length(x), replace = TRUE)))\nquantile(boot_means, probs = c(0.025, 0.975))",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Bootstrap Resampling Methods",
+        "url": "../guides/Week5.html#bootstrap-resampling-methods"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-016",
+    "week": 5,
+    "topic": "Percentile Bootstrap vs. Bootstrap-t",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "How does the **bootstrap-$t$** confidence interval improve upon the simple **percentile bootstrap** for estimating a skewed population mean or trimmed mean?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Bootstrap-$t$ resamples studentized pivotal statistics $T^* = (\\bar{x}^* - \\bar{x}) / SE^*$, capturing skewness in the $T$-distribution for asymmetric intervals with better coverage.",
+        "rationale": "Correct: By bootstrapping the studentized $T^*$ quantiles directly, bootstrap-$t$ adapts both tail critical values to asymmetry and achieves second-order accuracy."
+      },
+      {
+        "id": "b",
+        "text": "Bootstrap-$t$ eliminates the need to compute any standard error.",
+        "rationale": "Incorrect: Bootstrap-$t$ explicitly requires computing $SE^*$ on every bootstrap resample."
+      },
+      {
+        "id": "c",
+        "text": "Bootstrap-$t$ always yields a symmetric interval around $\\bar{x}$.",
+        "rationale": "Incorrect: Its major advantage is producing *asymmetric* intervals when the underlying $T^*$ distribution is skewed."
+      },
+      {
+        "id": "d",
+        "text": "Percentile bootstrap requires knowing $\\sigma$, whereas bootstrap-$t$ does not.",
+        "rationale": "Incorrect: Neither bootstrap method requires knowing $\\sigma$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The **bootstrap-$t$** method computes $T_b^* = \\frac{\\hat{\\theta}_b^* - \\hat{\\theta}}{SE_b^*}$ across resamples and uses its empirical quantiles $(t^*_{1-\\alpha/2}, t^*_{\\alpha/2})$ to form an adaptive, asymmetric interval that outperforms percentile bootstrap for means and trimmed means.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Bootstrap Resampling Methods",
+        "url": "../guides/Week5.html#bootstrap-resampling-methods"
+      }
+    ]
+  },
+  {
+    "id": "w5-tf-017",
+    "week": 5,
+    "topic": "Variance CI Normality Sensitivity",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: Just like the $t$-interval for the mean, the $\\chi^2$ confidence interval for population variance $\\sigma^2$ is strongly robust to non-normality as soon as $n \\ge 30$.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Incorrect: Unlike $\\bar{x}$, the $\\chi^2$ interval for $\\sigma^2$ is *not* protected by the Central Limit Theorem and breaks down severely under heavy tails or skewness even for large $n$."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Correct: The $\\chi^2$ CI for $\\sigma^2$ depends critically on exact normality (specifically kurtosis $a_4 = 3$); non-normality ruins its coverage regardless of sample size."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The $\\chi^2$ confidence interval for $\\sigma^2$ is notoriously **non-robust** to departures from normality—even at large $n$, excess kurtosis shifts the true variance of $s^2$ away from the $\\chi^2$ model.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Variance & SD",
+        "url": "../guides/Week5.html#estimating-a-population-variance-sigma2-standard-deviation-sigma-section-8.4"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-018",
+    "week": 5,
+    "topic": "Minimum Sample Size with Prior Proportion Estimate",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A prior survey estimates that $p \\approx 0.25$ of consumers use mobile wallets. What minimum sample size $n$ is required to estimate $p$ within $E = 0.03$ at a $95\\%$ confidence level?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 801,
+    "tolerance": 1,
+    "solution": "Using $p = 0.25, q = 0.75$, and $z_{0.025} = 1.959964$: $$n = \\left\\lceil \\frac{1.959964^2 (0.25)(0.75)}{0.03^2} \\right\\rceil = \\lceil 800.30 \\rceil = 801$$",
+    "r_solution": "ceiling((qnorm(0.975)^2 * 0.25 * 0.75) / 0.03^2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Determining Sample Size n",
+        "url": "../guides/Week5.html#determining-sample-size-n-section-8.5"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-019",
+    "week": 5,
+    "topic": "Point Estimate & Margin of Error from CI Endpoints",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A symmetric $95\\%$ confidence interval for $\\mu$ is reported as $[41.6,\\, 50.4]$. What are the sample mean $\\bar{x}$ and the margin of error $E$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$\\bar{x} = 46.0$, $E = 8.8$",
+        "rationale": "Incorrect: $8.8 = 50.4 - 41.6$ is the full *width* ($2E$), not the margin of error $E$."
+      },
+      {
+        "id": "b",
+        "text": "$\\bar{x} = 46.0$, $E = 4.4$",
+        "rationale": "Correct: $\\bar{x} = (41.6 + 50.4) / 2 = 46.0$ and $E = (50.4 - 41.6) / 2 = 4.4$."
+      },
+      {
+        "id": "c",
+        "text": "$\\bar{x} = 45.0$, $E = 4.4$",
+        "rationale": "Incorrect: The midpoint of $41.6$ and $50.4$ is $46.0$, not $45.0$."
+      },
+      {
+        "id": "d",
+        "text": "Cannot be determined without knowing $n$",
+        "rationale": "Incorrect: Any symmetric CI $[L, U]$ uniquely determines $\\bar{x} = (L+U)/2$ and $E = (U-L)/2$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "For any symmetric CI $[L, U]$, the center is $\\bar{x} = \\frac{41.6 + 50.4}{2} = 46.0$ and the half-width (margin of error) is $E = \\frac{50.4 - 41.6}{2} = 4.4$.",
+    "r_solution": "L <- 41.6; U <- 50.4\nc(mean = (L + U) / 2, E = (U - L) / 2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Known)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-known-z-interval-section-8.1"
+      }
+    ]
+  },
+  {
+    "id": "w5-r-020",
+    "week": 5,
+    "topic": "Extracting Confidence Interval from t.test() in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which R expression extracts *only* the $99\\%$ two-sided confidence interval for `Calories` from `hot_dogs.csv`?",
+    "r_code": "hot_dogs <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/hot_dogs.csv\")",
+    "options": [
+      {
+        "id": "a",
+        "text": "`t.test(hot_dogs$Calories, conf.level = 0.99)$conf.int`",
+        "rationale": "Correct: Passing `conf.level = 0.99` sets the confidence level and `$conf.int` extracts the lower and upper bounds."
+      },
+      {
+        "id": "b",
+        "text": "`t.test(hot_dogs$Calories, alpha = 0.01)$ci`",
+        "rationale": "Incorrect: `t.test()` uses `conf.level` (not `alpha`) and stores bounds in `$conf.int` (not `$ci`)."
+      },
+      {
+        "id": "c",
+        "text": "`prop.test(hot_dogs$Calories, conf.level = 0.99)$conf.int`",
+        "rationale": "Incorrect: `prop.test()` is for proportions (counts of successes), not continuous calorie means."
+      },
+      {
+        "id": "d",
+        "text": "`qt(0.99, df = nrow(hot_dogs) - 1)`",
+        "rationale": "Incorrect: `qt()` returns only a critical value, not a confidence interval."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`t.test(x, conf.level = 0.99)$conf.int` computes the $99\\%$ Student's $t$ confidence interval and accesses its two-element interval vector directly.",
+    "r_solution": "hot_dogs <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/hot_dogs.csv\")\nt.test(hot_dogs$Calories, conf.level = 0.99)$conf.int",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Unknown)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-unknown-t-interval-section-8.2"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-021",
+    "week": 5,
+    "topic": "Student's t Distribution Shape vs. Standard Normal",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "As degrees of freedom $df = n - 1$ **increase**, how does Student's $t$ distribution change relative to the Standard Normal ($Z$) distribution?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Its tails become heavier and critical values grow larger.",
+        "rationale": "Incorrect: Small $df$ has heavier tails; increasing $df$ pulls the tails inward."
+      },
+      {
+        "id": "b",
+        "text": "It becomes right-skewed like a $\\chi^2$ distribution.",
+        "rationale": "Incorrect: Student's $t$ is always symmetric around $0$ for every $df$."
+      },
+      {
+        "id": "c",
+        "text": "Its tails become lighter and it converges asymptotically to the Standard Normal $N(0, 1)$ distribution.",
+        "rationale": "Correct: As $n \\to \\infty$, $s \\to \\sigma$, so the extra estimation uncertainty vanishes and $t_{df} \\to N(0, 1)$."
+      },
+      {
+        "id": "d",
+        "text": "Its mean shifts from $0$ to $df$.",
+        "rationale": "Incorrect: The mean of a $t$-distribution (for $df > 1$) is always $0$."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Student's $t$ is symmetric about $0$ with heavier tails than $Z$ to account for estimating $\\sigma$ with $s$. As $df$ grows, the tails thin and $t_{df}$ approaches $N(0, 1)$.",
+    "r_solution": "print(sprintf(\"df=5: %.3f | df=30: %.3f | df=1000: %.3f | Z: %.3f\", qt(0.975, 5), qt(0.975, 30), qt(0.975, 1000), qnorm(0.975)))",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Unknown)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-unknown-t-interval-section-8.2"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-022",
+    "week": 5,
+    "topic": "Agresti-Coull Adjusted Proportion",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a small pilot of $n = 20$ users, $x = 18$ completed onboarding. Using the **Agresti-Coull $95\\%$ shortcut** ($\\tilde{p} = \\frac{x + 2}{n + 4}$), compute the adjusted proportion $\\tilde{p}$ (rounded to 3 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.833,
+    "tolerance": 0.005,
+    "solution": "Adding 2 pseudo-successes and 2 pseudo-failures ($+4$ total): $$\\tilde{p} = \\frac{18 + 2}{20 + 4} = \\frac{20}{24} \\approx 0.833$$",
+    "r_solution": "round((18 + 2) / (20 + 4), 3)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating a Population Proportion",
+        "url": "../guides/Week5.html#estimating-a-population-proportion-p-section-8.3"
+      }
+    ]
+  },
+  {
+    "id": "w5-mc-023",
+    "week": 5,
+    "topic": "Finite Population Correction in Confidence Intervals",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A firm audits $n = 80$ invoices without replacement out of $N = 400$ total monthly invoices ($n / N = 20\\%$). How does applying the FPC affect the $95\\%$ confidence interval for average invoice size?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "It widens the interval by multiplying the margin of error by $\\sqrt{400 / 80}$.",
+        "rationale": "Incorrect: The FPC is strictly less than $1$ and *narrows* the interval."
+      },
+      {
+        "id": "b",
+        "text": "It narrows the interval by multiplying the standard error by $\\sqrt{(400 - 80) / (400 - 1)} \\approx 0.896$.",
+        "rationale": "Correct: Observing $20\\%$ of a finite population leaves less unexamined uncertainty, shrinking the margin of error by a factor of $0.896$."
+      },
+      {
+        "id": "c",
+        "text": "It changes the sample mean $\\bar{x}$ downward by $20\\%$.",
+        "rationale": "Incorrect: The FPC adjusts only the standard error, never the point estimate $\\bar{x}$."
+      },
+      {
+        "id": "d",
+        "text": "It has no effect because $n \\ge 30$.",
+        "rationale": "Incorrect: The FPC rule depends on the sampling fraction $n / N > 0.05$, not $n \\ge 30$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Because $n / N = 80 / 400 = 0.20 > 0.05$, apply $\\text{FPC} = \\sqrt{\\frac{400 - 80}{399}} \\approx 0.8955$, narrowing the margin of error by roughly $10.4\\%$.",
+    "r_solution": "round(sqrt((400 - 80) / (400 - 1)), 4)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Mean (Sigma Known)",
+        "url": "../guides/Week5.html#estimating-a-population-mean-mu-sigma-known-z-interval-section-8.1"
+      }
+    ]
+  },
+  {
+    "id": "w5-tf-024",
+    "week": 5,
+    "topic": "Why p = 0.5 Maximizes Required Sample Size",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: When determining minimum sample size $n$ for a proportion with no prior estimate of $p$, substituting $p = 0.50$ guarantees the largest (most conservative) sample size because $p(1 - p)$ achieves its maximum value of $0.25$ at $p = 0.50$.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: The quadratic $p(1-p)$ peaks at $p = 0.50$ ($0.25$), so any true $p \\ne 0.50$ will have smaller variance and achieve an even tighter margin of error than planned."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: At $p = 0.50$, $p(1-p) = 0.25$ is strictly the global maximum over $[0, 1]$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Differentiating $f(p) = p - p^2$ gives $1 - 2p = 0 \\implies p = 0.5$, yielding the maximum possible numerator $pq = 0.25$ and guaranteeing the target margin of error regardless of true $p$.",
+    "r_solution": "p <- seq(0, 1, by = 0.1)\nmax(p * (1 - p))",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Determining Sample Size n",
+        "url": "../guides/Week5.html#determining-sample-size-n-section-8.5"
+      }
+    ]
+  },
+  {
+    "id": "w5-r-025",
+    "week": 5,
+    "topic": "R Proportion CI Continuity Correction Flag",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In `prop.test(x = 120, n = 200, correct = FALSE)`, what does setting `correct = FALSE` do?",
+    "r_code": "prop.test(x = 120, n = 200, correct = FALSE)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disables Yates' continuity correction, yielding the standard (uncorrected) Wilson Score confidence interval and $z$-test equivalent.",
+        "rationale": "Correct: By default, `prop.test()` sets `correct = TRUE` (Yates' continuity correction); setting `correct = FALSE` matches standard textbook normal-approximation formulas."
+      },
+      {
+        "id": "b",
+        "text": "Turns off confidence interval calculation completely.",
+        "rationale": "Incorrect: `prop.test()` always returns `$conf.int` regardless of `correct`."
+      },
+      {
+        "id": "c",
+        "text": "Forces R to use the $t$-distribution.",
+        "rationale": "Incorrect: `prop.test()` uses a $\\chi^2_1$ (squared normal) approximation, never a $t$-distribution."
+      },
+      {
+        "id": "d",
+        "text": "Assumes $p = 0.5$ cannot be tested.",
+        "rationale": "Incorrect: The default null hypothesis remains $p = 0.5$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`prop.test()` applies Yates' continuity correction by default (`correct = TRUE`). Passing `correct = FALSE` disables it, aligning the $p$-value and Wilson Score CI with standard uncorrected textbook formulas.",
+    "r_solution": "prop.test(x = 120, n = 200, correct = FALSE)$conf.int",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating a Population Proportion",
+        "url": "../guides/Week5.html#estimating-a-population-proportion-p-section-8.3"
+      }
+    ]
+  },
+  {
+    "id": "w5-num-026",
+    "week": 5,
+    "topic": "Chi-Square Lower Bound for Variance",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A sample of $n = 16$ normally distributed weights has sample variance $s^2 = 25.0$. Given $\\chi^2_{0.975,\\,15} = 27.4884$ and $\\chi^2_{0.025,\\,15} = 6.2621$, compute the **lower bound** of the $95\\%$ CI for $\\sigma^2$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 13.64,
+    "tolerance": 0.05,
+    "solution": "Use the upper $\\chi^2$ critical value in the denominator for the lower bound: $$\\frac{(n - 1)s^2}{\\chi^2_{0.975, 15}} = \\frac{15 \\times 25.0}{27.4884} = \\frac{375}{27.4884} \\approx 13.64$$",
+    "r_solution": "round(15 * 25.0 / qchisq(0.975, df = 15), 2)",
+    "references": [
+      {
+        "label": "Week 5 Study Guide — Estimating Variance & SD",
+        "url": "../guides/Week5.html#estimating-a-population-variance-sigma2-standard-deviation-sigma-section-8.4"
+      }
+    ]
+  }
+]

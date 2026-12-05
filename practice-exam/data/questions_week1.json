@@ -1,0 +1,890 @@
+[
+  {
+    "id": "w1-con-001",
+    "week": 1,
+    "topic": "Descriptive vs. Inferential Statistics",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A retail analytics team surveys 450 loyalty members and uses the sample mean spend to estimate the average annual spend of all 120,000 loyalty members. Which branch of statistics is being applied?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Descriptive statistics",
+        "rationale": "Incorrect: Descriptive statistics only summarizes the 450 surveyed members without generalizing to the 120,000-member population."
+      },
+      {
+        "id": "b",
+        "text": "Inferential statistics",
+        "rationale": "Correct: Using sample data (n = 450) to make estimates or conclusions about a larger population (N = 120,000) is inferential (inductive) statistics."
+      },
+      {
+        "id": "c",
+        "text": "Census enumeration",
+        "rationale": "Incorrect: A census collects data from every single member of the population rather than a sample of 450."
+      },
+      {
+        "id": "d",
+        "text": "Nonmetric classification",
+        "rationale": "Incorrect: Annual spend is a metric (ratio) variable, and classification is not the branch of statistics used for generalization."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Inferential statistics uses information gathered from a sample ($n = 450$) to estimate parameters or test hypotheses about a broader population ($N = 120{,}000$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Basic Statistical Concepts",
+        "url": "../guides/Week1.html#basic-statistical-concepts"
+      }
+    ]
+  },
+  {
+    "id": "w1-con-002",
+    "week": 1,
+    "topic": "Parameters vs. Statistics",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Which pair of symbols correctly matches a <strong>population parameter</strong> with its corresponding <strong>sample statistic</strong>?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Parameter: $\\bar{x}$, Statistic: $\\mu$",
+        "rationale": "Incorrect: This reverses the convention; Greek letters denote parameters and Roman letters denote sample statistics."
+      },
+      {
+        "id": "b",
+        "text": "Parameter: $\\sigma^2$, Statistic: $s^2$",
+        "rationale": "Correct: Population variance is denoted by the Greek letter $\\sigma^2$, whereas sample variance is denoted by the Roman letter $s^2$."
+      },
+      {
+        "id": "c",
+        "text": "Parameter: $s$, Statistic: $\\sigma$",
+        "rationale": "Incorrect: $s$ is the sample standard deviation (statistic), and $\\sigma$ is the population standard deviation (parameter)."
+      },
+      {
+        "id": "d",
+        "text": "Parameter: $n$, Statistic: $N$",
+        "rationale": "Incorrect: $N$ denotes population size and $n$ denotes sample size."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "By standard convention, population parameters are written with Greek letters ($\\mu, \\sigma^2, \\sigma$), while sample statistics use Roman letters ($\\bar{x}, s^2, s$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Basic Statistical Concepts",
+        "url": "../guides/Week1.html#basic-statistical-concepts"
+      }
+    ]
+  },
+  {
+    "id": "w1-con-003",
+    "week": 1,
+    "topic": "Levels of Measurement",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A survey records each customer's telephone area code (e.g., `312`, `415`, `212`). What level of measurement is this variable?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Nominal",
+        "rationale": "Correct: Area codes are numerical labels used solely for geographic identification; arithmetic operations and rankings are meaningless."
+      },
+      {
+        "id": "b",
+        "text": "Ordinal",
+        "rationale": "Incorrect: Area codes do not imply any natural rank order (area code 415 is not 'greater than' 312)."
+      },
+      {
+        "id": "c",
+        "text": "Interval",
+        "rationale": "Incorrect: Differences between area codes do not represent equal quantitative distances."
+      },
+      {
+        "id": "d",
+        "text": "Ratio",
+        "rationale": "Incorrect: Area codes have neither quantitative magnitude nor a meaningful zero point."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Even though telephone area codes consist of digits, they serve strictly as category labels with no order or numerical magnitude, making them **nominal** data.",
+    "r_solution": "area_codes <- factor(c(\"312\", \"415\", \"212\", \"312\"))\nis.factor(area_codes)\nis.ordered(area_codes)",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Data Measurement Levels",
+        "url": "../guides/Week1.html#data-measurement-levels"
+      }
+    ]
+  },
+  {
+    "id": "w1-con-004",
+    "week": 1,
+    "topic": "Levels of Measurement",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Corporate bond credit ratings (`AAA`, `AA`, `A`, `BBB`, `BB`) can be ranked from lowest to highest default risk, but the spacing in risk between adjacent tiers is not guaranteed to be equal. What level of measurement are these ratings?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Nominal",
+        "rationale": "Incorrect: Nominal data cannot be ranked; credit ratings have a clear ordering from safest to riskiest."
+      },
+      {
+        "id": "b",
+        "text": "Ordinal",
+        "rationale": "Correct: Ordinal data allow meaningful ranking (`AAA > AA > A`) without equal, quantifiable intervals between adjacent ranks."
+      },
+      {
+        "id": "c",
+        "text": "Interval",
+        "rationale": "Incorrect: Interval data require equal numerical distances between consecutive values."
+      },
+      {
+        "id": "d",
+        "text": "Ratio",
+        "rationale": "Incorrect: Ratio data require both equal intervals and a natural, absolute zero point."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Credit risk ratings provide an unambiguous rank order without equal quantitative spacing between categories, which is the defining property of **ordinal** data.",
+    "r_solution": "ratings <- factor(c(\"BBB\", \"AAA\", \"A\"), levels = c(\"BB\", \"BBB\", \"A\", \"AA\", \"AAA\"), ordered = TRUE)\nratings[2] > ratings[1]",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Data Measurement Levels",
+        "url": "../guides/Week1.html#data-measurement-levels"
+      }
+    ]
+  },
+  {
+    "id": "w1-con-005",
+    "week": 1,
+    "topic": "Levels of Measurement",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why is Fahrenheit temperature classified as <strong>interval</strong> data rather than <strong>ratio</strong> data?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Temperatures cannot be ordered from cold to hot.",
+        "rationale": "Incorrect: Fahrenheit temperatures have both rank order and equal 1-degree intervals."
+      },
+      {
+        "id": "b",
+        "text": "Differences between consecutive degrees are unequal.",
+        "rationale": "Incorrect: A 10-degree difference from 30°F to 40°F equals the 10-degree difference from 70°F to 80°F."
+      },
+      {
+        "id": "c",
+        "text": "Zero degrees Fahrenheit is an arbitrary reference point rather than the total absence of heat.",
+        "rationale": "Correct: Because $0^\\circ\\text{F}$ does not mean 'no heat,' ratios such as '$80^\\circ\\text{F}$ is twice as hot as $40^\\circ\\text{F}$' are invalid."
+      },
+      {
+        "id": "d",
+        "text": "Temperature is a qualitative categorical variable.",
+        "rationale": "Incorrect: Temperature is quantitative (metric), not qualitative."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Interval data have equal distances between consecutive units, but lack an absolute zero signifying absence of the measured attribute. Because $0^\\circ\\text{F}$ is arbitrary, Fahrenheit temperature is interval rather than ratio.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Data Measurement Levels",
+        "url": "../guides/Week1.html#data-measurement-levels"
+      }
+    ]
+  },
+  {
+    "id": "w1-con-006",
+    "week": 1,
+    "topic": "Levels of Measurement",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Which of the following business variables is measured at the <strong>ratio</strong> level?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Customer satisfaction rated on a 1–5 Likert scale",
+        "rationale": "Incorrect: Likert scales are ordinal because intervals between labels are not strictly equal."
+      },
+      {
+        "id": "b",
+        "text": "Calendar year in which a firm was founded (e.g., 1998)",
+        "rationale": "Incorrect: Calendar year is interval because Year 0 is an arbitrary historical reference, not the absence of time."
+      },
+      {
+        "id": "c",
+        "text": "Employee ID number assigned at hiring",
+        "rationale": "Incorrect: Employee IDs are purely nominal identifiers."
+      },
+      {
+        "id": "d",
+        "text": "Quarterly dollar sales revenue",
+        "rationale": "Correct: Dollar sales has equal intervals and a true absolute zero ($0 means no revenue), so $200,000 is genuinely twice $100,000."
+      }
+    ],
+    "correct_option_id": "d",
+    "tolerance": null,
+    "solution": "Ratio data require equal intervals plus a meaningful absolute zero representing the absence of the attribute. Quarterly dollar sales revenue satisfies both requirements.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Data Measurement Levels",
+        "url": "../guides/Week1.html#data-measurement-levels"
+      }
+    ]
+  },
+  {
+    "id": "w1-tf-007",
+    "week": 1,
+    "topic": "Parametric vs. Nonparametric Data Requirements",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: Parametric statistical procedures are generally appropriate for nominal and ordinal data because any category label can be coded as an integer.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Incorrect: Arbitrarily coding categories as integers (e.g., North = 1, South = 2) does not create equal numerical distances; parametric methods require interval or ratio data."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Correct: Parametric statistics require metric (interval or ratio) data and distributional assumptions; nominal and ordinal variables require nonparametric methods."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Assigning numeric codes to nominal or ordinal categories does not turn them into metric measurements. Parametric methods require interval or ratio data, whereas nominal and ordinal data require nonparametric techniques.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Data Measurement Levels",
+        "url": "../guides/Week1.html#data-measurement-levels"
+      }
+    ]
+  },
+  {
+    "id": "w1-r-008",
+    "week": 1,
+    "topic": "Ordered Factors in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What does the final line `satisfaction[2] > satisfaction[1]` evaluate to in R?",
+    "r_code": "satisfaction <- factor(\n  c(\"Somewhat Helpful\", \"Very Helpful\", \"Not Helpful\", \"Extremely Helpful\"),\n  levels = c(\"Not Helpful\", \"Somewhat Helpful\", \"Moderately Helpful\", \"Very Helpful\", \"Extremely Helpful\"),\n  ordered = TRUE\n)\nsatisfaction[2] > satisfaction[1]",
+    "options": [
+      {
+        "id": "a",
+        "text": "`TRUE`",
+        "rationale": "Correct: `satisfaction[2]` is `\"Very Helpful\"` (level 4) and `satisfaction[1]` is `\"Somewhat Helpful\"` (level 2); since `ordered = TRUE`, comparing them yields `TRUE`."
+      },
+      {
+        "id": "b",
+        "text": "`FALSE`",
+        "rationale": "Incorrect: `\"Very Helpful\"` appears later in the specified `levels` vector than `\"Somewhat Helpful\"`, so it ranks higher."
+      },
+      {
+        "id": "c",
+        "text": "`NA` with a warning that `>` is not meaningful for factors",
+        "rationale": "Incorrect: That warning only occurs when `ordered = FALSE` (the default for `factor()`)."
+      },
+      {
+        "id": "d",
+        "text": "An error because strings cannot be compared in R",
+        "rationale": "Incorrect: Ordered factors explicitly define a valid relational ordering based on the `levels` argument."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because `ordered = TRUE` was passed to `factor()`, R respects the hierarchy defined in `levels`. Element 2 (`\"Very Helpful\"`, rank 4) is greater than element 1 (`\"Somewhat Helpful\"`, rank 2), returning `TRUE`.",
+    "r_solution": "satisfaction <- factor(\n  c(\"Somewhat Helpful\", \"Very Helpful\", \"Not Helpful\", \"Extremely Helpful\"),\n  levels = c(\"Not Helpful\", \"Somewhat Helpful\", \"Moderately Helpful\", \"Very Helpful\", \"Extremely Helpful\"),\n  ordered = TRUE\n)\nprint(satisfaction[2] > satisfaction[1])",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Data Measurement Levels",
+        "url": "../guides/Week1.html#data-measurement-levels"
+      }
+    ]
+  },
+  {
+    "id": "w1-num-009",
+    "week": 1,
+    "topic": "Frequency Distribution Class Width",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A dataset of 60 regional unemployment rates has a minimum of $2.3\\%$ and a maximum of $12.0\\%$. Using $6$ classes and rounding the approximate class width <strong>up</strong> to the next whole integer, what is the rounded class width?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 2,
+    "tolerance": 0.01,
+    "units": "percentage points",
+    "solution": "First compute the range: $\\text{Range} = 12.0 - 2.3 = 9.7$. Divide by the number of classes ($6$): $\\frac{9.7}{6} \\approx 1.6167$. Rounding up via `ceiling(1.6167)` gives a class width of **$2$**.",
+    "r_solution": "range_val <- 12.0 - 2.3\nceiling(range_val / 6)",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Frequency Distributions",
+        "url": "../guides/Week1.html#frequency-distributions"
+      }
+    ]
+  },
+  {
+    "id": "w1-num-010",
+    "week": 1,
+    "topic": "Class Midpoint (Class Mark)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a grouped frequency distribution of employee commute times, one class interval is $[15, 23)$ minutes. What is the <strong>class midpoint (class mark)</strong> of this interval?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 19,
+    "tolerance": 0.01,
+    "units": "minutes",
+    "solution": "The class midpoint is the arithmetic average of the lower and upper class endpoints: $$M = \\frac{15 + 23}{2} = \\frac{38}{2} = 19$$",
+    "r_solution": "(15 + 23) / 2",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Frequency Distributions",
+        "url": "../guides/Week1.html#frequency-distributions"
+      }
+    ]
+  },
+  {
+    "id": "w1-mc-011",
+    "week": 1,
+    "topic": "Relative & Cumulative Frequency",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Consider the partial frequency table for $N = 60$ observations below. What are the <strong>relative frequency</strong> and <strong>cumulative frequency</strong> for the class `[5, 7)`?\n\n| Class | Frequency ($f$) |\n| :--- | :---: |\n| `[1, 3)` | 4 |\n| `[3, 5)` | 9 |\n| `[5, 7)` | 15 |\n| `[7, 9)` | 20 |\n| `[9, 11)` | 7 |\n| `[11, 13)` | 5 |",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Relative frequency = $0.25$, Cumulative frequency = $28$",
+        "rationale": "Correct: Relative frequency is $15 / 60 = 0.25$, and cumulative frequency is $4 + 9 + 15 = 28$."
+      },
+      {
+        "id": "b",
+        "text": "Relative frequency = $0.25$, Cumulative frequency = $15$",
+        "rationale": "Incorrect: $15$ is only the class frequency, not the running cumulative sum through `[5, 7)`."
+      },
+      {
+        "id": "c",
+        "text": "Relative frequency = $0.467$, Cumulative frequency = $28$",
+        "rationale": "Incorrect: $28 / 60 = 0.467$ is the cumulative relative frequency, not the individual class relative frequency."
+      },
+      {
+        "id": "d",
+        "text": "Relative frequency = $0.15$, Cumulative frequency = $48$",
+        "rationale": "Incorrect: $0.15$ confuses raw count ($15$) with a percentage, and $48$ includes the next class (`[7, 9)`)."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "For class `[5, 7)`, the relative frequency is $\\frac{f}{N} = \\frac{15}{60} = 0.25$. The cumulative frequency sums all frequencies up to and including this class: $4 + 9 + 15 = 28$.",
+    "r_solution": "freqs <- c(4, 9, 15, 20, 7, 5)\nrel_f <- freqs / sum(freqs)\ncum_f <- cumsum(freqs)\nprint(sprintf(\"Rel Freq = %.2f | Cum Freq = %d\", rel_f[3], cum_f[3]))",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Frequency Distributions",
+        "url": "../guides/Week1.html#frequency-distributions"
+      }
+    ]
+  },
+  {
+    "id": "w1-r-012",
+    "week": 1,
+    "topic": "Binning Data with cut() in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In the R code below, which bin does the observation `x = 5` fall into?",
+    "r_code": "bins <- seq(1, 13, by = 2)\nclasses <- cut(c(3, 5, 7), breaks = bins, right = FALSE)\nclasses[2]",
+    "options": [
+      {
+        "id": "a",
+        "text": "`[3,5)`",
+        "rationale": "Incorrect: Because `right = FALSE`, intervals are left-closed and right-open, so `5` is excluded from `[3,5)`."
+      },
+      {
+        "id": "b",
+        "text": "`[5,7)`",
+        "rationale": "Correct: With `right = FALSE`, bins take the form `[lower, upper)`, placing `5` at the closed lower endpoint of `[5,7)`."
+      },
+      {
+        "id": "c",
+        "text": "`(3,5]`",
+        "rationale": "Incorrect: `(3,5]` would occur only if `right = TRUE` (the default)."
+      },
+      {
+        "id": "d",
+        "text": "`NA`",
+        "rationale": "Incorrect: `5` lies strictly inside the break range `1` to `13`, so it is binned cleanly into `[5,7)`."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Setting `right = FALSE` in `cut()` produces left-closed, right-open intervals `[a, b)`. Therefore, `5` satisfies $5 \\le x < 7$ and is assigned to `[5,7)`.",
+    "r_solution": "bins <- seq(1, 13, by = 2)\nclasses <- cut(c(3, 5, 7), breaks = bins, right = FALSE)\nprint(classes[2])",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Frequency Distributions",
+        "url": "../guides/Week1.html#frequency-distributions"
+      }
+    ]
+  },
+  {
+    "id": "w1-mc-013",
+    "week": 1,
+    "topic": "Frequency Polygon vs. Ogive",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "How does an <strong>ogive</strong> differ from a <strong>frequency polygon</strong>?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "An ogive plots cumulative frequencies at class endpoints, whereas a frequency polygon plots class frequencies at class midpoints.",
+        "rationale": "Correct: An ogive starts at zero on the first lower boundary and plots running cumulative totals at upper class endpoints; a frequency polygon plots class counts above class midpoints."
+      },
+      {
+        "id": "b",
+        "text": "An ogive is used exclusively for nominal data, whereas a frequency polygon is for ratio data.",
+        "rationale": "Incorrect: Both ogives and frequency polygons display grouped quantitative (numerical) data."
+      },
+      {
+        "id": "c",
+        "text": "An ogive always descends from left to right, whereas a frequency polygon always rises.",
+        "rationale": "Incorrect: Cumulative frequencies are non-decreasing, so an ogive never descends from left to right."
+      },
+      {
+        "id": "d",
+        "text": "An ogive uses contiguous rectangles, whereas a frequency polygon uses stacked dots.",
+        "rationale": "Incorrect: Contiguous rectangles describe a histogram and stacked dots describe a dot plot."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A **frequency polygon** connects points plotted at each `(class midpoint, class frequency)`. An **ogive** plots `(class endpoint, cumulative frequency)` starting from $0$ at the lowest class boundary.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Quantitative Data Graphs",
+        "url": "../guides/Week1.html#quantitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-mc-014",
+    "week": 1,
+    "topic": "Stem-and-Leaf Plot",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "What is a primary advantage of a <strong>stem-and-leaf plot</strong> over a traditional histogram for small-to-moderate quantitative datasets?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "It can display nominal categories without numeric values.",
+        "rationale": "Incorrect: Stem-and-leaf plots require numerical digits separated into stems and leaves."
+      },
+      {
+        "id": "b",
+        "text": "It retains the original raw data values while also showing the shape of the distribution.",
+        "rationale": "Correct: Unlike histograms (which aggregate observations into bins and lose individual values), a stem-and-leaf plot preserves every observation's digits."
+      },
+      {
+        "id": "c",
+        "text": "It automatically computes Pearson's correlation between two variables.",
+        "rationale": "Incorrect: A stem-and-leaf plot is a univariate display for a single numerical variable."
+      },
+      {
+        "id": "d",
+        "text": "It is better suited for datasets with millions of records.",
+        "rationale": "Incorrect: Stem-and-leaf plots become unreadable for very large datasets; histograms or density plots scale better."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "A stem-and-leaf plot (`stem()` in R) splits numbers into leading stems and trailing leaves, preserving the exact raw observations while revealing distribution shape, clusters, and outliers.",
+    "r_solution": "stem(c(23, 25, 28, 31, 34, 34, 42, 47))",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Quantitative Data Graphs",
+        "url": "../guides/Week1.html#quantitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-r-015",
+    "week": 1,
+    "topic": "Quantitative Graphics in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Which R function call creates a <strong>dot plot</strong> with vertically stacked dots along a horizontal numerical axis, as demonstrated in the Week 1 Study Guide?",
+    "r_code": "unemp <- c(2.3, 7.0, 6.3, 7.1, 7.1, 5.6, 4.7, 7.5)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`stripchart(unemp, method = \"stack\", pch = 19)`",
+        "rationale": "Correct: `stripchart()` with `method = \"stack\"` stacks repeated or nearby values vertically along a single numeric axis to form a dot plot."
+      },
+      {
+        "id": "b",
+        "text": "`pie(unemp)`",
+        "rationale": "Incorrect: `pie()` draws a circular proportional chart for categorical totals, not a dot plot."
+      },
+      {
+        "id": "c",
+        "text": "`stem(unemp, scale = 1)`",
+        "rationale": "Incorrect: `stem()` produces a text-based stem-and-leaf display, not a dot plot."
+      },
+      {
+        "id": "d",
+        "text": "`barplot(unemp)`",
+        "rationale": "Incorrect: `barplot()` creates rectangular bars for categories rather than stacked dots along a numeric scale."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "In base R, `stripchart(x, method = \"stack\", pch = 19)` produces a stacked dot plot ideal for spotting clusters, gaps, and outliers in small-to-moderate numerical datasets.",
+    "r_solution": "unemp <- c(2.3, 7.0, 6.3, 7.1, 7.1, 5.6, 4.7, 7.5)\nstripchart(unemp, method = \"stack\", pch = 19)",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Quantitative Data Graphs",
+        "url": "../guides/Week1.html#quantitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-num-016",
+    "week": 1,
+    "topic": "Pie Chart Central Angle",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a soft-drink channel breakdown, **Supermarket** accounts for $44\\%$ of total sales. How many degrees of a $360^\\circ$ pie chart should the Supermarket slice occupy?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 158.4,
+    "tolerance": 0.1,
+    "units": "degrees",
+    "solution": "Multiply the category proportion by $360^\\circ$: $$\\text{Degrees} = 0.44 \\times 360^\\circ = 158.4^\\circ$$",
+    "r_solution": "0.44 * 360",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Qualitative Data Graphs",
+        "url": "../guides/Week1.html#qualitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-mc-017",
+    "week": 1,
+    "topic": "Pareto Chart in Quality Management",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A manufacturing engineer builds a **Pareto chart** of product defects. How must the categorical bars be ordered, and what line is typically overlaid?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Alphabetical order, overlaid with a moving average line",
+        "rationale": "Incorrect: Alphabetical sorting defeats the Pareto goal of isolating the largest defect causes first."
+      },
+      {
+        "id": "b",
+        "text": "Ascending frequency order, overlaid with a standard deviation band",
+        "rationale": "Incorrect: Pareto charts sort bars from highest to lowest frequency, not lowest to highest."
+      },
+      {
+        "id": "c",
+        "text": "Descending frequency order from left to right, overlaid with a cumulative percentage line",
+        "rationale": "Correct: Sorting from largest to smallest count with a cumulative percentage ogive highlights the 'vital few' causes versus the 'trivial many.'"
+      },
+      {
+        "id": "d",
+        "text": "Chronological order by shift, overlaid with a linear regression line",
+        "rationale": "Incorrect: Chronological plotting describes a time-series or run chart, not a Pareto chart."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "A Pareto chart arranges defect categories in **descending order** from left to right and overlays a **cumulative percentage curve** to separate the 'vital few' causes from the 'trivial many.'",
+    "r_solution": "defects <- c(Poor_Wiring = 40, Short_Coil = 30, Defect_Plug = 25, Bearings = 5)\nsorted_d <- sort(defects, decreasing = TRUE)\ncumsum(sorted_d) / sum(sorted_d) * 100",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Qualitative Data Graphs",
+        "url": "../guides/Week1.html#qualitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-tf-018",
+    "week": 1,
+    "topic": "Bar Graph vs. Pie Chart",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: A bar graph is generally superior to a pie chart when readers need to compare categories that have similar magnitudes.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: Human vision compares bar lengths along a common baseline much more accurately than circular wedge angles or areas."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: Pie charts make small differences between similarly sized slices difficult to judge visually."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because humans judge aligned linear lengths much more precisely than angles or slice areas, bar graphs outperform pie charts whenever categories have close frequencies or percentages.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Qualitative Data Graphs",
+        "url": "../guides/Week1.html#qualitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-mc-019",
+    "week": 1,
+    "topic": "Histograms vs. Bar Charts",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Why are rectangles in a <strong>histogram</strong> drawn contiguously (touching with no gaps between adjacent populated bins), whereas bars in a <strong>bar chart</strong> have spaces between them?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Histograms represent continuous numerical intervals along the horizontal axis, while bar charts represent discrete, separate categories.",
+        "rationale": "Correct: Touching bars signify a continuous numerical scale across class boundaries; gaps in a bar chart emphasize distinct nominal or ordinal categories."
+      },
+      {
+        "id": "b",
+        "text": "Histograms can only display percentages, while bar charts display raw counts.",
+        "rationale": "Incorrect: Both histograms and bar charts can plot either counts or relative frequencies/percentages."
+      },
+      {
+        "id": "c",
+        "text": "Bar charts require equal class midpoints, while histograms do not.",
+        "rationale": "Incorrect: Categories in a bar chart do not have numerical class midpoints."
+      },
+      {
+        "id": "d",
+        "text": "Histograms are only used for populations, while bar charts are only used for samples.",
+        "rationale": "Incorrect: Either chart type can be constructed from population or sample data."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A histogram maps a continuous numerical scale along the x-axis so adjacent class boundaries meet seamlessly; a bar chart separates discrete categories with whitespace.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Quantitative Data Graphs",
+        "url": "../guides/Week1.html#quantitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-r-020",
+    "week": 1,
+    "topic": "Scatter Plot with Regression Line in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What does the second line `abline(lm(sales ~ adv), col = \"red\", lwd = 2, lty = 2)` add to the scatter plot?",
+    "r_code": "adv <- c(4.2, 1.6, 6.3, 2.7, 10.4, 7.1, 5.5, 8.3)\nsales <- c(155.7, 87.3, 135.6, 99.0, 168.2, 136.9, 101.4, 158.2)\nplot(adv, sales, pch = 19, col = \"navy\")\nabline(lm(sales ~ adv), col = \"red\", lwd = 2, lty = 2)",
+    "options": [
+      {
+        "id": "a",
+        "text": "A dashed red ordinary least squares linear trend line predicting `sales` from `adv`",
+        "rationale": "Correct: `lm(sales ~ adv)` fits the OLS linear regression of `sales` on `adv`, and `abline(..., lty = 2)` overlays it as a red dashed line of width 2."
+      },
+      {
+        "id": "b",
+        "text": "A vertical dashed line at the mean of `adv`",
+        "rationale": "Incorrect: A vertical line would require `abline(v = mean(adv))`."
+      },
+      {
+        "id": "c",
+        "text": "A horizontal reference line at the median of `sales`",
+        "rationale": "Incorrect: A horizontal line would require `abline(h = median(sales))`."
+      },
+      {
+        "id": "d",
+        "text": "A linear trend line predicting `adv` from `sales`",
+        "rationale": "Incorrect: In R formula syntax `y ~ x`, the variable on the left (`sales`) is the response and `adv` is the predictor."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "In R formula notation, `lm(sales ~ adv)` regresses `sales` ($y$) on `adv` ($x$). Passing the fitted model directly to `abline()` draws the fitted intercept and slope line; `lty = 2` sets a dashed line type.",
+    "r_solution": "adv <- c(4.2, 1.6, 6.3, 2.7, 10.4, 7.1, 5.5, 8.3)\nsales <- c(155.7, 87.3, 135.6, 99.0, 168.2, 136.9, 101.4, 158.2)\ncoef(lm(sales ~ adv))",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Scatter Plots",
+        "url": "../guides/Week1.html#scatter-plots-for-two-variable-numerical-data"
+      }
+    ]
+  },
+  {
+    "id": "w1-ma-021",
+    "week": 1,
+    "topic": "Ethical Data Presentation",
+    "type": "multiple_answers",
+    "points": 2,
+    "prompt": "Which of the following practices violate **ethical standards in graphical and statistical presentation**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Truncating the vertical axis of a bar chart so a 2% difference looks like a 300% jump",
+        "rationale": "Correct violation: Truncating bar chart baselines visually exaggerates minor differences."
+      },
+      {
+        "id": "b",
+        "text": "Choosing manipulative histogram bin widths to conceal bimodal clusters or dispersion",
+        "rationale": "Correct violation: Cherry-picking bin widths distorts the true distribution shape."
+      },
+      {
+        "id": "c",
+        "text": "Computing arithmetic means and t-tests on purely nominal ZIP codes",
+        "rationale": "Correct violation: Applying parametric arithmetic to nominal labels produces meaningless results."
+      },
+      {
+        "id": "d",
+        "text": "Reporting both relative frequencies and raw sample sizes alongside a chart",
+        "rationale": "Not a violation: Providing raw counts and sample sizes alongside percentages improves transparency."
+      }
+    ],
+    "correct_option_ids": [
+      "a",
+      "b",
+      "c"
+    ],
+    "tolerance": null,
+    "solution": "Ethical data presentation requires honest bin widths, non-truncated/non-distorted axes, and analytical methods calibrated to the measurement level. Showing both counts and percentages is good practice.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Ethical Considerations",
+        "url": "../guides/Week1.html#ethical-considerations-in-data-presentation"
+      }
+    ]
+  },
+  {
+    "id": "w1-mc-022",
+    "week": 1,
+    "topic": "Census vs. Sample",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A pharmaceutical manufacturer tests the breaking strength of 50 tablets drawn randomly from a batch of 100,000 tablets because testing destroys each tablet. Why is a <strong>sample</strong> necessary here instead of a <strong>census</strong>?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "A census would destroy the entire production batch (destructive testing).",
+        "rationale": "Correct: When measurement destroys the item—or when a census is prohibitively costly or slow—sampling is essential."
+      },
+      {
+        "id": "b",
+        "text": "A sample always has zero sampling error compared to a census.",
+        "rationale": "Incorrect: A census has zero sampling error; samples always carry some sampling variability."
+      },
+      {
+        "id": "c",
+        "text": "Parameters can only be computed from samples, never from censuses.",
+        "rationale": "Incorrect: Parameters are computed from populations (censuses), whereas statistics are computed from samples."
+      },
+      {
+        "id": "d",
+        "text": "R cannot store vectors with more than 10,000 elements.",
+        "rationale": "Incorrect: R easily handles millions of rows; the limitation here is physical destruction of inventory."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Sampling is required whenever measuring every unit in the population is destructive, too expensive, or too time-consuming.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Basic Statistical Concepts",
+        "url": "../guides/Week1.html#basic-statistical-concepts"
+      }
+    ]
+  },
+  {
+    "id": "w1-num-023",
+    "week": 1,
+    "topic": "Pareto Cumulative Percentage",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A quality audit logs four defect causes: `Poor Wiring = 40`, `Short Coil = 30`, `Defect Plug = 25`, and `Bearings = 5`. On a Pareto chart, what is the **cumulative percentage** after the top two defect causes?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 70,
+    "tolerance": 0.1,
+    "units": "%",
+    "solution": "Total defects $= 40 + 30 + 25 + 5 = 100$. The top two causes (`Poor Wiring` + `Short Coil`) account for $40 + 30 = 70$ defects, or $\\frac{70}{100} \\times 100\\% = 70\\%$.",
+    "r_solution": "defects <- c(40, 30, 25, 5)\nsorted_d <- sort(defects, decreasing = TRUE)\n(cumsum(sorted_d) / sum(sorted_d) * 100)[2]",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Qualitative Data Graphs",
+        "url": "../guides/Week1.html#qualitative-data-graphs"
+      }
+    ]
+  },
+  {
+    "id": "w1-r-024",
+    "week": 1,
+    "topic": "Extracting Histogram Midpoints in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Why does the code below pass `plot = FALSE` to `hist()` before calling `plot()`?",
+    "r_code": "h <- hist(unemp, breaks = seq(1, 13, by = 2), plot = FALSE, right = FALSE)\nplot(h$mids, h$counts, type = \"o\", pch = 16)",
+    "options": [
+      {
+        "id": "a",
+        "text": "To suppress drawing the histogram bars while still computing the bin midpoints (`h$mids`) and counts (`h$counts`) needed for a frequency polygon",
+        "rationale": "Correct: `plot = FALSE` returns the histogram object silently so its midpoints and counts can be plotted directly as a frequency polygon."
+      },
+      {
+        "id": "b",
+        "text": "To disable axis labels on the resulting histogram",
+        "rationale": "Incorrect: `plot = FALSE` prevents the histogram from being plotted at all."
+      },
+      {
+        "id": "c",
+        "text": "To force R to switch from a histogram to a horizontal boxplot",
+        "rationale": "Incorrect: `hist()` never draws a boxplot; `plot(h$mids, h$counts, type = \"o\")` draws a connected line-and-point frequency polygon."
+      },
+      {
+        "id": "d",
+        "text": "To make `hist()` calculate cumulative frequencies instead of class counts",
+        "rationale": "Incorrect: `h$counts` stores raw class frequencies; cumulative frequencies require `cumsum(h$counts)`."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Calling `hist(..., plot = FALSE)` computes the binning summary object (`$mids`, `$counts`, `$breaks`) without rendering a chart, allowing clean construction of a frequency polygon or ogive.",
+    "r_solution": "unemp <- c(2.3, 4.1, 5.9, 7.1, 7.5, 9.6, 11.4)\nh <- hist(unemp, breaks = seq(1, 13, by = 2), plot = FALSE, right = FALSE)\nprint(data.frame(Midpoint = h$mids, Count = h$counts))",
+    "references": [
+      {
+        "label": "Week 1 Study Guide — Quantitative Data Graphs",
+        "url": "../guides/Week1.html#quantitative-data-graphs"
+      }
+    ]
+  }
+]

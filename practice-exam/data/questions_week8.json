@@ -1,0 +1,847 @@
+[
+  {
+    "id": "w8-mc-001",
+    "week": 8,
+    "topic": "Why ANOVA Instead of Multiple t-Tests",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If an analyst compares $k = 5$ treatment means using all $\\binom{5}{2} = 10$ separate pairwise $t$-tests each at $\\alpha = 0.05$, what problem arises?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The family-wise Type I error rate inflates dramatically—up to $1 - (0.95)^{10} \\approx 40.1\\%$ chance of at least one false positive.",
+        "rationale": "Correct: Running many unadjusted tests compounds the false-positive risk; One-Way ANOVA tests all $k$ means simultaneously at a single overall $\\alpha$."
+      },
+      {
+        "id": "b",
+        "text": "The sample variances become negative.",
+        "rationale": "Incorrect: Running multiple $t$-tests does not change variance signs."
+      },
+      {
+        "id": "c",
+        "text": "The $F$-statistic becomes smaller than $0$.",
+        "rationale": "Incorrect: $F = MSB / MSW$ is a ratio of mean squares and is always $\\ge 0$."
+      },
+      {
+        "id": "d",
+        "text": "Pairwise $t$-tests cannot compare two groups with equal sample sizes.",
+        "rationale": "Incorrect: Pairwise $t$-tests work fine for two groups; the flaw is multiple-testing error inflation across many pairs."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Performing $10$ independent tests at $\\alpha = 0.05$ inflates the family-wise error rate to $1 - (1 - 0.05)^{10} \\approx 0.4013$ ($40.1\\%$). **ANOVA** controls the overall Type I error rate at $\\alpha = 0.05$ in a single global $F$-test.",
+    "r_solution": "round(1 - (1 - 0.05)^choose(5, 2), 4)",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Why Not Multiple t-Tests?",
+        "url": "../guides/Week8.html#why-not-multiple-t-tests"
+      },
+      {
+        "label": "Week 8 Practice Notebook (Week8.ipynb)",
+        "url": "../Week8.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-002",
+    "week": 8,
+    "topic": "One-Way ANOVA Hypotheses",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a One-Way ANOVA comparing $k = 4$ regional sales strategies, what is the **alternative hypothesis** $H_a$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "All four population means are strictly different from one another ($\\mu_1 \\ne \\mu_2 \\ne \\mu_3 \\ne \\mu_4$).",
+        "rationale": "Incorrect: Classic trap! Rejecting $H_0$ does NOT require every single mean to differ—just *at least one* pair."
+      },
+      {
+        "id": "b",
+        "text": "At least one population mean differs from the others.",
+        "rationale": "Correct: $H_0: \\mu_1 = \\mu_2 = \\mu_3 = \\mu_4$ vs. $H_a$: at least two population means are not equal."
+      },
+      {
+        "id": "c",
+        "text": "All four population variances are unequal.",
+        "rationale": "Incorrect: ANOVA tests equality of *means* while *assuming* equal population variances (homoscedasticity)."
+      },
+      {
+        "id": "d",
+        "text": "The sample means $\\bar{x}_1, \\dots, \\bar{x}_4$ are all zero.",
+        "rationale": "Incorrect: Hypotheses concern population parameters $\\mu_j$, not sample means equal to zero."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "ANOVA tests $H_0: \\mu_1 = \\mu_2 = \\dots = \\mu_k$ against $H_a$: **at least one population mean differs** from the others.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — ANOVA Hypotheses & Assumptions",
+        "url": "../guides/Week8.html#hypotheses-assumptions"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-003",
+    "week": 8,
+    "topic": "ANOVA Partitioning & F-Statistic Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A One-Way ANOVA across $k = 4$ groups ($N = 24$ total observations) yields Between-Group Sum of Squares $SSC = 120$ and Within-Group Error Sum of Squares $SSE = 160$. Compute the **ANOVA $F$-statistic** $F = MSB / MSW$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 5.0,
+    "tolerance": 0.02,
+    "solution": "Compute degrees of freedom: $df_B = k - 1 = 3$ and $df_W = N - k = 24 - 4 = 20$. Then $MSB = \\frac{120}{3} = 40$ and $MSW = \\frac{160}{20} = 8$. Therefore, $$F = \\frac{MSB}{MSW} = \\frac{40}{8} = 5.00$$",
+    "r_solution": "msb <- 120 / (4 - 1)\nmsw <- 160 / (24 - 4)\nmsb / msw",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — One-Way ANOVA Summary Table",
+        "url": "../guides/Week8.html#one-way-anova-summary-table"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-004",
+    "week": 8,
+    "topic": "ANOVA Degrees of Freedom",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a Completely Randomized Design (One-Way ANOVA) with $k = 4$ treatment groups and $N = 22$ total observations, what are the numerator ($df_{\\text{between}}$), denominator ($df_{\\text{within}}$), and total ($df_{\\text{total}}$) degrees of freedom?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$df_{\\text{between}} = 3$, $df_{\\text{within}} = 18$, $df_{\\text{total}} = 21$",
+        "rationale": "Correct: $k - 1 = 3$, $N - k = 22 - 4 = 18$, and $N - 1 = 21$ (notice $3 + 18 = 21$)."
+      },
+      {
+        "id": "b",
+        "text": "$df_{\\text{between}} = 4$, $df_{\\text{within}} = 18$, $df_{\\text{total}} = 22$",
+        "rationale": "Incorrect: Forgets to subtract $1$ from $k$ and from $N$."
+      },
+      {
+        "id": "c",
+        "text": "$df_{\\text{between}} = 3$, $df_{\\text{within}} = 21$, $df_{\\text{total}} = 24$",
+        "rationale": "Incorrect: $df_{\\text{within}}$ is $N - k = 18$, not $N - 1 = 21$."
+      },
+      {
+        "id": "d",
+        "text": "$df_{\\text{between}} = 18$, $df_{\\text{within}} = 3$, $df_{\\text{total}} = 21$",
+        "rationale": "Incorrect: Swaps numerator (between-group) and denominator (within-group) degrees of freedom."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "In One-Way ANOVA, $df_B = k - 1 = 3$, $df_W = N - k = 18$, and $df_T = N - 1 = 21$, satisfying $df_B + df_W = df_T$.",
+    "r_solution": "c(df_between = 4 - 1, df_within = 22 - 4, df_total = 22 - 1)",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — One-Way ANOVA Summary Table",
+        "url": "../guides/Week8.html#one-way-anova-summary-table"
+      },
+      {
+        "label": "Week 8 Practice Notebook (Week8.ipynb)",
+        "url": "../Week8.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-005",
+    "week": 8,
+    "topic": "Tukey's HSD vs. Tukey-Kramer Post-Hoc Test",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "After obtaining a significant overall ANOVA $F$-test across $4$ groups with **unequal sample sizes** ($n_1 = 8, n_2 = 10, n_3 = 7, n_4 = 12$), which post-hoc procedure identifies which specific pairs of means differ?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Tukey-Kramer procedure (implemented in R by `TukeyHSD()`)",
+        "rationale": "Correct: The Tukey-Kramer generalization replaces $1/n$ with $\\frac{1}{2}(1/n_i + 1/n_j)$ to support unequal group sizes while controlling family-wise error."
+      },
+      {
+        "id": "b",
+        "text": "One-sample $z$-test on each group",
+        "rationale": "Incorrect: One-sample $z$-tests do not compare pairs of groups or control family-wise error."
+      },
+      {
+        "id": "c",
+        "text": "Chi-square Goodness-of-Fit test",
+        "rationale": "Incorrect: Chi-square tests categorical counts, not continuous group means."
+      },
+      {
+        "id": "d",
+        "text": "Simple linear regression slope test",
+        "rationale": "Incorrect: Post-hoc pairwise comparisons among categorical groups require multiple-comparison tests like Tukey-Kramer."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "When group sample sizes are equal, Tukey's HSD applies; when sample sizes are unequal, the **Tukey-Kramer procedure** generalizes HSD using $\\sqrt{\\frac{MSW}{2}\\left(\\frac{1}{n_i} + \\frac{1}{n_j}\\right)}$. R's `TukeyHSD()` automatically handles both.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Multiple Comparisons (Post-Hoc)",
+        "url": "../guides/Week8.html#multiple-comparisons-post-hoc-analysis"
+      }
+    ]
+  },
+  {
+    "id": "w8-r-006",
+    "week": 8,
+    "topic": "One-Way ANOVA & TukeyHSD in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In `hot_dogs.csv`, `Calories` is numeric and `Type` has 3 categories (`Beef`, `Meat`, `Poultry`). What does the R code below produce?",
+    "r_code": "hot_dogs <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/hot_dogs.csv\")\nfit <- aov(Calories ~ Type, data = hot_dogs)\nsummary(fit)\nTukeyHSD(fit)",
+    "options": [
+      {
+        "id": "a",
+        "text": "An ANOVA table testing whether mean calories differ across the 3 hot dog types, followed by family-wise adjusted pairwise confidence intervals and `p adj` values for all 3 pairs.",
+        "rationale": "Correct: `aov()` fits the One-Way ANOVA, `summary()` prints the $F$-table, and `TukeyHSD()` reports pairwise differences with adjusted $95\\%$ CIs and $p$-values."
+      },
+      {
+        "id": "b",
+        "text": "A simple linear regression predicting `Type` from `Calories`.",
+        "rationale": "Incorrect: `Calories` is the numeric response on the left of `~`, and `Type` is the categorical factor."
+      },
+      {
+        "id": "c",
+        "text": "A two-way ANOVA with interaction.",
+        "rationale": "Incorrect: Only one factor (`Type`) is included, so this is a One-Way ANOVA."
+      },
+      {
+        "id": "d",
+        "text": "An error because `TukeyHSD()` only works on `t.test()` objects.",
+        "rationale": "Incorrect: `TukeyHSD()` is specifically designed to take an `aov()` object."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`aov(Calories ~ Type, data = hot_dogs)` fits the One-Way ANOVA; `summary(fit)` displays $df$, $SS$, $MS$, $F$, and `Pr(>F)`; `TukeyHSD(fit)` computes all pairwise comparisons adjusted for multiple testing.",
+    "r_solution": "hot_dogs <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/hot_dogs.csv\")\nfit <- aov(Calories ~ Type, data = hot_dogs)\nprint(summary(fit))\nprint(TukeyHSD(fit))",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Multiple Comparisons (Post-Hoc)",
+        "url": "../guides/Week8.html#multiple-comparisons-post-hoc-analysis"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-007",
+    "week": 8,
+    "topic": "Randomized Block Design Purpose",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a **Randomized Block Design (RBD)**, why do researchers partition out a **Blocking Sum of Squares ($SSB$)** from the Error Sum of Squares ($SSE$)?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "To isolate known nuisance variability (such as store size or day of week), shrinking $MSE$ and increasing the power to detect true treatment effects.",
+        "rationale": "Correct: Blocking is the multi-group generalization of matched pairs—removing systematic block variation shrinks residual error $MSE$."
+      },
+      {
+        "id": "b",
+        "text": "To increase $MSE$ so the $F$-statistic becomes smaller.",
+        "rationale": "Incorrect: Blocking aims to *reduce* unexplained error $MSE$, not increase it."
+      },
+      {
+        "id": "c",
+        "text": "To eliminate the need for random assignment within blocks.",
+        "rationale": "Incorrect: Treatments are still randomly assigned within each block."
+      },
+      {
+        "id": "d",
+        "text": "To double the total sum of squares $SST$.",
+        "rationale": "Incorrect: $SST = SSC + SSB + SSE$ stays unchanged; blocking simply moves variation out of $SSE$ into $SSB$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A **Randomized Block Design** splits $SST = SSC + SSB + SSE$. Accounting for nuisance block differences shrinks $SSE$ and $MSE$, yielding a sharper treatment $F$-test.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Randomized Block & Two-Way ANOVA",
+        "url": "../guides/Week8.html#randomized-block-design-two-way-anova"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-008",
+    "week": 8,
+    "topic": "Two-Way ANOVA Interaction Effect",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a **Two-Way ANOVA** (`aov(Sales ~ Price * Display)`), what does a statistically significant **interaction effect** (`Price:Display`, $p = 0.002$) mean?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The effect of `Price` on `Sales` depends on which level of `Display` is used, so main effects should not be interpreted in isolation.",
+        "rationale": "Correct: An interaction means the lines on an interaction plot are non-parallel—the impact of one factor changes across levels of the other."
+      },
+      {
+        "id": "b",
+        "text": "Both `Price` and `Display` have zero effect on `Sales`.",
+        "rationale": "Incorrect: A significant interaction demonstrates a joint effect of the two factors on the response."
+      },
+      {
+        "id": "c",
+        "text": "The two factors are perfectly multicollinear and one must be deleted.",
+        "rationale": "Incorrect: In balanced factorial designs, factors are orthogonal; interaction is a substantive joint effect, not multicollinearity."
+      },
+      {
+        "id": "d",
+        "text": "The ANOVA model failed to converge.",
+        "rationale": "Incorrect: `Price:Display` is a standard interaction term estimated cleanly via least squares."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A significant interaction means the effect of Factor A varies depending on the level of Factor B. Always examine the interaction first before interpreting main effects.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Randomized Block & Two-Way ANOVA",
+        "url": "../guides/Week8.html#randomized-block-design-two-way-anova"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-009",
+    "week": 8,
+    "topic": "Correlation vs. Regression",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "How does **Simple Linear Regression** differ fundamentally from **Pearson's Correlation ($r$)**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Correlation is symmetric between $X$ and $Y$ ($r_{XY} = r_{YX}$) and unitless, whereas regression designates a response $Y$ and predictor $X$ with slope $b_1$ in units of $Y$ per unit of $X$.",
+        "rationale": "Correct: Swapping $X$ and $Y$ leaves $r$ unchanged but produces a completely different regression line!"
+      },
+      {
+        "id": "b",
+        "text": "Correlation can be negative, whereas regression slopes are always positive.",
+        "rationale": "Incorrect: Both $r$ and $b_1$ share the exact same sign (either positive or negative)."
+      },
+      {
+        "id": "c",
+        "text": "Regression proves causation, whereas correlation does not.",
+        "rationale": "Incorrect: Neither correlation nor observational regression by itself establishes causation."
+      },
+      {
+        "id": "d",
+        "text": "Correlation requires $n > 100$, whereas regression works for $n = 2$.",
+        "rationale": "Incorrect: Both can be computed on the exact same sample size."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Correlation is symmetric and dimensionless ($-1 \\le r \\le 1$), while OLS regression is directional ($\\hat{y} = b_0 + b_1 x$) and models the expected change in $Y$ per 1-unit increase in $X$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Correlation vs. Regression",
+        "url": "../guides/Week8.html#correlation-vs.-regression-section-12.1"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-010",
+    "week": 8,
+    "topic": "Ordinary Least Squares (OLS) Objective",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "What exact quantity does **Ordinary Least Squares (OLS)** minimize to find the estimated intercept $b_0$ and slope $b_1$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The sum of raw signed residuals $\\sum (y_i - \\hat{y}_i)$",
+        "rationale": "Incorrect: Signed residuals cancel out to zero for infinitely many lines passing through $(\\bar{x}, \\bar{y})$."
+      },
+      {
+        "id": "b",
+        "text": "The Sum of Squared Errors (Residuals), $SSE = \\sum_{i=1}^n (y_i - \\hat{y}_i)^2$",
+        "rationale": "Correct: OLS chooses $(b_0, b_1)$ to uniquely minimize the sum of squared vertical deviations between observed $y_i$ and fitted $\\hat{y}_i$."
+      },
+      {
+        "id": "c",
+        "text": "The Total Sum of Squares $SST = \\sum (y_i - \\bar{y})^2$",
+        "rationale": "Incorrect: $SST$ depends solely on the observed $y_i$ values and does not change with $b_0$ or $b_1$."
+      },
+      {
+        "id": "d",
+        "text": "The coefficient of determination $R^2$",
+        "rationale": "Incorrect: Minimizing $SSE$ *maximizes* $R^2 = 1 - SSE/SST$, not minimizes it."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Ordinary Least Squares selects $b_0$ and $b_1$ to minimize $SSE = \\sum_{i=1}^n (y_i - (b_0 + b_1 x_i))^2$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Determining the Regression Line",
+        "url": "../guides/Week8.html#determining-the-equation-of-the-regression-line-section-12.2"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-011",
+    "week": 8,
+    "topic": "OLS Slope Calculation from Summary Sums",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "For a bivariate sample, $SS_{xx} = 250$, $SS_{xy} = 400$, $\\bar{x} = 10$, and $\\bar{y} = 30$. Compute the OLS **slope** $b_1 = SS_{xy} / SS_{xx}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 1.6,
+    "tolerance": 0.01,
+    "solution": "$$b_1 = \\frac{SS_{xy}}{SS_{xx}} = \\frac{400}{250} = 1.60$$ (and the intercept is $b_0 = \\bar{y} - b_1\\bar{x} = 30 - 1.6(10) = 14.0$).",
+    "r_solution": "400 / 250",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — OLS Formulas",
+        "url": "../guides/Week8.html#ols-formulas"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-012",
+    "week": 8,
+    "topic": "OLS Intercept Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Using the same regression summary ($\\bar{x} = 10$, $\\bar{y} = 30$, and slope $b_1 = 1.6$), compute the OLS **y-intercept** $b_0 = \\bar{y} - b_1\\bar{x}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 14.0,
+    "tolerance": 0.01,
+    "solution": "Because every OLS line passes through the centroid $(\\bar{x}, \\bar{y})$, $$b_0 = \\bar{y} - b_1\\bar{x} = 30 - 1.6(10) = 14.0$$",
+    "r_solution": "30 - 1.6 * 10",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — OLS Formulas",
+        "url": "../guides/Week8.html#ols-formulas"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-013",
+    "week": 8,
+    "topic": "Business Interpretation of Slope and Intercept",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A regression predicting home selling price ($Y$, in thousands of dollars) from square footage ($X$, in sq ft, ranging from $1{,}000$ to $3{,}500$ sq ft) gives $\\hat{y} = 45.0 + 0.14x$. How should the slope $b_1 = 0.14$ be interpreted?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Each additional $1$ sq ft of floor area is associated with an average increase of $\\$140$ ($0.14$ thousand dollars) in selling price.",
+        "rationale": "Correct: $b_1 = 0.14$ thousand dollars $= \\$140$ per $1$-unit increase in $X$."
+      },
+      {
+        "id": "b",
+        "text": "Each additional $\\$1{,}000$ in price causes the house to grow by $0.14$ sq ft.",
+        "rationale": "Incorrect: Reverses predictor and response and falsely claims causation."
+      },
+      {
+        "id": "c",
+        "text": "Square footage explains $14\\%$ of the variation in selling price.",
+        "rationale": "Incorrect: Percentage of explained variance is $R^2$, NOT the slope $b_1$."
+      },
+      {
+        "id": "d",
+        "text": "A house with $0$ sq ft sells for $\\$45{,}000$ with $100\\%$ certainty.",
+        "rationale": "Incorrect: $X = 0$ is far outside the observed data range ($1{,}000$–$3{,}500$), so interpreting $b_0$ physically is meaningless extrapolation."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "The slope $b_1 = 0.14$ indicates that a $1$-unit increase in square footage is associated with a $0.14$ thousand-dollar ($\\$140$) average increase in predicted price.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Business Interpretation",
+        "url": "../guides/Week8.html#business-interpretation"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-014",
+    "week": 8,
+    "topic": "Residual Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "For the regression model $\\hat{y} = 10 + 2.5x$, an observation has $x = 6$ and observed $y = 22.0$. Compute its **residual** $e_i = y_i - \\hat{y}_i$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": -3.0,
+    "tolerance": 0.01,
+    "solution": "First compute predicted $\\hat{y} = 10 + 2.5(6) = 25.0$. Then the residual is $$e = y - \\hat{y} = 22.0 - 25.0 = -3.0$$ (the model overpredicted by $3.0$ units).",
+    "r_solution": "22.0 - (10 + 2.5 * 6)",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Residual Analysis",
+        "url": "../guides/Week8.html#residual-analysis-standard-error-of-the-estimate-section-12.3"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-015",
+    "week": 8,
+    "topic": "Coefficient of Determination (R-Squared)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a simple linear regression, Pearson's correlation is $r = -0.80$. What is the **coefficient of determination** $R^2$ (as a decimal between $0$ and $1$)?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.64,
+    "tolerance": 0.005,
+    "solution": "In simple linear regression, $R^2 = r^2 = (-0.80)^2 = 0.64$, meaning $64\\%$ of the total variation in $Y$ is explained by the linear relationship with $X$.",
+    "r_solution": "(-0.80)^2",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Partitioning Variance & Goodness of Fit",
+        "url": "../guides/Week8.html#partitioning-variance-goodness-of-fit"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-016",
+    "week": 8,
+    "topic": "Standard Error of the Estimate (s_e)",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A simple linear regression fitted to $n = 12$ data points produces $SSE = 160$. Compute the **standard error of the estimate** $s_e = \\sqrt{\\frac{SSE}{n - 2}}$.",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 4.0,
+    "tolerance": 0.01,
+    "solution": "In simple linear regression, $df_{\\text{error}} = n - 2 = 10$ (losing 2 degrees of freedom for estimating $b_0$ and $b_1$). Thus $$s_e = \\sqrt{\\frac{160}{12 - 2}} = \\sqrt{16} = 4.0$$",
+    "r_solution": "sqrt(160 / (12 - 2))",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Key Fit Metrics",
+        "url": "../guides/Week8.html#key-fit-metrics"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-017",
+    "week": 8,
+    "topic": "Regression Variance Partitioning (SST = SSR + SSE)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a simple linear regression, $SST = 500$ and $SSE = 125$. What are $SSR$ (Regression Sum of Squares) and $R^2$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$SSR = 375$ and $R^2 = 0.75$",
+        "rationale": "Correct: $SSR = SST - SSE = 500 - 125 = 375$, and $R^2 = SSR / SST = 375 / 500 = 0.75$."
+      },
+      {
+        "id": "b",
+        "text": "$SSR = 375$ and $R^2 = 0.25$",
+        "rationale": "Incorrect: $0.25 = SSE / SST$ is the *unexplained* proportion ($1 - R^2$)."
+      },
+      {
+        "id": "c",
+        "text": "$SSR = 625$ and $R^2 = 0.80$",
+        "rationale": "Incorrect: $SSR$ cannot exceed $SST$; $SST = SSR + SSE$."
+      },
+      {
+        "id": "d",
+        "text": "$SSR = 125$ and $R^2 = 0.25$",
+        "rationale": "Incorrect: Confuses $SSR$ with $SSE$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Since $SST = SSR + SSE$, we have $SSR = 500 - 125 = 375$ and $R^2 = \\frac{SSR}{SST} = 1 - \\frac{SSE}{SST} = \\frac{375}{500} = 0.75$.",
+    "r_solution": "sst <- 500; sse <- 125; ssr <- sst - sse\nc(SSR = ssr, R2 = ssr / sst)",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Partitioning Variance & Goodness of Fit",
+        "url": "../guides/Week8.html#partitioning-variance-goodness-of-fit"
+      }
+    ]
+  },
+  {
+    "id": "w8-r-018",
+    "week": 8,
+    "topic": "Predicting New Values with predict() in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Why does the `predict()` call below pass `newdata = data.frame(Daily = 500)` instead of simply `predict(mod, 500)`?",
+    "r_code": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\nmod <- lm(Sunday ~ Daily, data = newspapers)\npredict(mod, newdata = data.frame(Daily = 500))",
+    "options": [
+      {
+        "id": "a",
+        "text": "`predict.lm()` requires a data frame whose column name matches the exact predictor name (`Daily`) used in the `lm()` formula.",
+        "rationale": "Correct: Passing a bare number throws an error or ignores it; `newdata` must be a `data.frame` containing column `Daily`."
+      },
+      {
+        "id": "b",
+        "text": "Because `predict()` only works when predicting 500 rows at once.",
+        "rationale": "Incorrect: `data.frame(Daily = 500)` has 1 row predicting for `Daily = 500`."
+      },
+      {
+        "id": "c",
+        "text": "Because `lm()` cannot predict values outside $0$ to $100$.",
+        "rationale": "Incorrect: `predict()` evaluates any numeric value supplied in `newdata`."
+      },
+      {
+        "id": "d",
+        "text": "Because `Daily` is the response variable.",
+        "rationale": "Incorrect: In `Sunday ~ Daily`, `Sunday` is the response and `Daily` is the predictor."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "R's `predict.lm()` matches predictors by column name inside `newdata`, requiring `data.frame(Daily = 500)`.",
+    "r_solution": "newspapers <- read.csv(\"https://raw.githubusercontent.com/telpirion/CumulativeStudyGuide/refs/heads/main/data/newspapers.csv\")\nmod <- lm(Sunday ~ Daily, data = newspapers)\npredict(mod, newdata = data.frame(Daily = 500))",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Determining the Regression Line",
+        "url": "../guides/Week8.html#determining-the-equation-of-the-regression-line-section-12.2"
+      }
+    ]
+  },
+  {
+    "id": "w8-ma-019",
+    "week": 8,
+    "topic": "LINE Assumptions of Simple Linear Regression",
+    "type": "multiple_answers",
+    "points": 2,
+    "prompt": "Select **all four** components of the **LINE** assumptions for classical linear regression errors $\\varepsilon_i$.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "**L**inearity: The mean of $Y$ is a linear function of $X$.",
+        "rationale": "Correct: Linearity of the conditional mean relationship."
+      },
+      {
+        "id": "b",
+        "text": "**I**ndependence: Error terms $\\varepsilon_i$ are statistically independent across observations.",
+        "rationale": "Correct: Independence of residuals (no autocorrelation)."
+      },
+      {
+        "id": "c",
+        "text": "**N**ormality: Error terms $\\varepsilon_i$ are normally distributed at each $X$.",
+        "rationale": "Correct: Normality of the error distribution."
+      },
+      {
+        "id": "d",
+        "text": "**E**qual variance (homoscedasticity): Error variance $\\sigma_\\varepsilon^2$ is constant across all values of $X$.",
+        "rationale": "Correct: Constant variance across predictor values."
+      },
+      {
+        "id": "e",
+        "text": "**E**qual sample means: $\\bar{x}$ must equal $\\bar{y}$.",
+        "rationale": "Incorrect: $X$ and $Y$ can have completely different scales and means."
+      }
+    ],
+    "correct_option_ids": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "tolerance": null,
+    "solution": "The **LINE** acronym stands for **L**inearity, **I**ndependence of errors, **N**ormality of errors, and **E**qual error variance (homoscedasticity).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — LINE Assumptions",
+        "url": "../guides/Week8.html#line-assumptions-line"
+      }
+    ]
+  },
+  {
+    "id": "w8-tf-020",
+    "week": 8,
+    "topic": "One-Way ANOVA Equivalence to Pooled t-Test for k = 2",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: When comparing exactly $k = 2$ independent groups, the One-Way ANOVA $F$-statistic equals the square of the two-sample **pooled** $t$-statistic ($F = t^2$) and yields the identical two-tailed $p$-value.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: A $t_{df}^2$ random variable follows an $F_{1, df}$ distribution, so One-Way ANOVA with $k = 2$ is mathematically identical to a two-tailed pooled $t$-test."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: $F_{1, n-2} = t_{n-2}^2$ is an exact identity."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "For $k = 2$ groups, $F_{1, N-2} = t_{\\text{pooled}}^2$ identically, and both yield the exact same two-tailed $p$-value.",
+    "r_solution": "g1 <- c(10, 12, 14, 15, 19)\ng2 <- c(16, 18, 20, 22, 24)\ndf <- data.frame(y = c(g1, g2), g = factor(rep(c(\"A\", \"B\"), each = 5)))\nt_val <- t.test(y ~ g, data = df, var.equal = TRUE)$statistic\nf_val <- summary(aov(y ~ g, data = df))[[1]][[\"F value\"]][1]\nprint(sprintf(\"t^2 = %.4f | ANOVA F = %.4f\", t_val^2, f_val))",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — One-Way ANOVA",
+        "url": "../guides/Week8.html#one-way-anova-completely-randomized-design"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-021",
+    "week": 8,
+    "topic": "ANOVA Mean Square Interpretation",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In One-Way ANOVA, if the null hypothesis $H_0: \\mu_1 = \\mu_2 = \\dots = \\mu_k$ is **true**, approximately what value should the ratio $F = MSB / MSW$ center around?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0$",
+        "rationale": "Incorrect: Even when $H_0$ is true, sample means fluctuate randomly, so $MSB$ estimates $\\sigma^2$ rather than $0$."
+      },
+      {
+        "id": "b",
+        "text": "$1$",
+        "rationale": "Correct: Under $H_0$, both $MSB$ and $MSW$ are independent unbiased estimators of the common error variance $\\sigma^2$, so $F = MSB / MSW \\approx 1$."
+      },
+      {
+        "id": "c",
+        "text": "$k - 1$",
+        "rationale": "Incorrect: $k - 1$ is the numerator degrees of freedom, not the expected $F$-ratio under $H_0$."
+      },
+      {
+        "id": "d",
+        "text": "$N - k$",
+        "rationale": "Incorrect: $N - k$ is the denominator degrees of freedom."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "$MSW$ always estimates $\\sigma^2$, while $MSB$ estimates $\\sigma^2$ plus any true treatment-mean differences. Under $H_0$, both estimate $\\sigma^2$, so $F \\approx 1$; large $F \\gg 1$ provides evidence against $H_0$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Partitioning Sum of Squares",
+        "url": "../guides/Week8.html#partitioning-sum-of-squares"
+      }
+    ]
+  },
+  {
+    "id": "w8-r-022",
+    "week": 8,
+    "topic": "Reading Residual Standard Error in summary(lm())",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "In R's `summary(lm(y ~ x))` output, the line reads: `Residual standard error: 3.42 on 18 degrees of freedom`. How many observations $n$ were in the dataset?",
+    "r_code": "summary(lm(y ~ x))",
+    "options": [
+      {
+        "id": "a",
+        "text": "$n = 18$",
+        "rationale": "Incorrect: $18$ is $df_{\\text{error}} = n - 2$, not $n$."
+      },
+      {
+        "id": "b",
+        "text": "$n = 19$",
+        "rationale": "Incorrect: Simple linear regression estimates *two* parameters ($b_0$ and $b_1$), so $n = df + 2$, not $df + 1$."
+      },
+      {
+        "id": "c",
+        "text": "$n = 20$",
+        "rationale": "Correct: In simple linear regression, residual $df = n - 2 = 18$, so $n = 18 + 2 = 20$."
+      },
+      {
+        "id": "d",
+        "text": "$n = 21$",
+        "rationale": "Incorrect: $n = 21$ would yield $19$ residual degrees of freedom."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Simple linear regression estimates $2$ parameters ($\\beta_0, \\beta_1$), leaving $df = n - 2$. Therefore, $18 = n - 2 \\implies n = 20$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Key Fit Metrics",
+        "url": "../guides/Week8.html#key-fit-metrics"
+      }
+    ]
+  },
+  {
+    "id": "w8-mc-023",
+    "week": 8,
+    "topic": "One-Way ANOVA Assumptions",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Which of the following is a required assumption for classical **One-Way ANOVA**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Equal sample sizes across all groups ($n_1 = n_2 = \\dots = n_k$)",
+        "rationale": "Incorrect: One-Way ANOVA works seamlessly with unequal group sample sizes (though balanced designs are more robust to unequal variances)."
+      },
+      {
+        "id": "b",
+        "text": "Independent random samples from normally distributed populations with equal population variances (homoscedasticity)",
+        "rationale": "Correct: Independence, normality within each group, and homogeneous population variances ($\\sigma_1^2 = \\dots = \\sigma_k^2$) are the three classical ANOVA assumptions."
+      },
+      {
+        "id": "c",
+        "text": "Zero correlation between $X$ and $Y$",
+        "rationale": "Incorrect: ANOVA tests whether group means differ, not zero correlation between two continuous variables."
+      },
+      {
+        "id": "d",
+        "text": "At least $10$ treatment groups",
+        "rationale": "Incorrect: One-Way ANOVA applies to any $k \\ge 2$ groups."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Classical One-Way ANOVA assumes independent observations, normal populations within each treatment level, and equal group variances ($\\sigma_1^2 = \\sigma_2^2 = \\dots = \\sigma_k^2$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 8 Study Guide — ANOVA Hypotheses & Assumptions",
+        "url": "../guides/Week8.html#hypotheses-assumptions"
+      }
+    ]
+  },
+  {
+    "id": "w8-num-024",
+    "week": 8,
+    "topic": "ANOVA Total Sum of Squares Identity",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a Randomized Block Design ANOVA, Treatment Sum of Squares $SSC = 85.4$, Block Sum of Squares $SSB = 42.6$, and Error Sum of Squares $SSE = 32.0$. What is the **Total Sum of Squares ($SST$)**?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 160.0,
+    "tolerance": 0.05,
+    "solution": "In a Randomized Block Design, total variation partitions cleanly into three orthogonal components: $$SST = SSC + SSB + SSE = 85.4 + 42.6 + 32.0 = 160.0$$",
+    "r_solution": "85.4 + 42.6 + 32.0",
+    "references": [
+      {
+        "label": "Week 8 Study Guide — Randomized Block & Two-Way ANOVA",
+        "url": "../guides/Week8.html#randomized-block-design-two-way-anova"
+      }
+    ]
+  }
+]

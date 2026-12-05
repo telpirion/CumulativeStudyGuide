@@ -1,0 +1,848 @@
+[
+  {
+    "id": "fe-001",
+    "week": 10,
+    "module": "final",
+    "topic": "Descriptive vs. Inferential Statistics",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If data are used to reach conclusions only about the group from which the data are gathered, then the statistics are referred to as _______________ statistics.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Inferential",
+        "rationale": "Incorrect: Inferential statistics generalizes from a sample to a broader population."
+      },
+      {
+        "id": "b",
+        "text": "Descriptive",
+        "rationale": "Correct: Descriptive statistics summarizes and describes only the specific dataset observed."
+      },
+      {
+        "id": "c",
+        "text": "Sample",
+        "rationale": "Incorrect: 'Sample' refers to the subset of units collected, not the branch of statistics."
+      },
+      {
+        "id": "d",
+        "text": "Population",
+        "rationale": "Incorrect: 'Population' refers to the complete target group, not the branch of statistics."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "**Descriptive statistics** organizes, summarizes, and reaches conclusions strictly about the observed group without generalizing to an unobserved population.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 1 Study Guide — Basic Concepts",
+        "url": "../guides/Week1.html#basic-statistical-concepts"
+      }
+    ]
+  },
+  {
+    "id": "fe-002",
+    "week": 10,
+    "module": "final",
+    "topic": "Chebyshev's Theorem",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In estimating what proportion of values fall within so many standard deviations of the mean, you should use _______________ if the shape of the distribution of numbers is unknown.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Chebyshev's Theorem",
+        "rationale": "Correct: Chebyshev's Theorem guarantees at least $1 - 1/k^2$ (for $k > 1$) of observations lie within $\\pm k\\sigma$ for *any* distribution shape."
+      },
+      {
+        "id": "b",
+        "text": "Central Limit Theorem",
+        "rationale": "Incorrect: The CLT describes the sampling distribution of $\\bar{x}$, not raw individual observations from an arbitrary shape."
+      },
+      {
+        "id": "c",
+        "text": "t-statistic",
+        "rationale": "Incorrect: The $t$-statistic is used for inference about $\\mu$ under approximate normality."
+      },
+      {
+        "id": "d",
+        "text": "z-statistic",
+        "rationale": "Incorrect: Standard normal $z$-probabilities require a normal/bell-shaped distribution."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "**Chebyshev's Theorem** ($1 - 1/k^2$ for $k > 1$) is completely distribution-free and holds regardless of skewness or modality.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 2 Study Guide — Measures of Variability",
+        "url": "../guides/Week2.html#measures-of-variability-ungrouped-data"
+      }
+    ]
+  },
+  {
+    "id": "fe-003",
+    "week": 10,
+    "module": "final",
+    "topic": "Sum of Deviations from the Mean",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "The sum of the deviations of the data points from the mean is always ______________.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$1$",
+        "rationale": "Incorrect: Probabilities sum to $1$, not deviations from the mean."
+      },
+      {
+        "id": "b",
+        "text": "$0$",
+        "rationale": "Correct: $\\sum_{i=1}^n (x_i - \\bar{x}) = \\sum x_i - n\\bar{x} = 0$ identically for every dataset."
+      },
+      {
+        "id": "c",
+        "text": "cannot be determined",
+        "rationale": "Incorrect: It is always exactly $0$ regardless of the numbers."
+      },
+      {
+        "id": "d",
+        "text": "positive",
+        "rationale": "Incorrect: Positive and negative deviations around the arithmetic mean balance out to exactly $0$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "$\\sum_{i=1}^n (x_i - \\bar{x}) = 0$ is a fundamental algebraic property of the arithmetic mean.",
+    "r_solution": "x <- c(12, 18, 25, 31, 44)\nsum(x - mean(x))",
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  },
+  {
+    "id": "fe-004",
+    "week": 10,
+    "module": "final",
+    "topic": "Conditional Probability & Independence Trap",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If $P(A \\mid B) = P(B)$, then the events $A, B$ are _______________ events.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Independent",
+        "rationale": "Incorrect: Watch the letter carefully! Independence requires $P(A \\mid B) = P(A)$, NOT $P(B)$."
+      },
+      {
+        "id": "b",
+        "text": "Mutually exclusive",
+        "rationale": "Incorrect: Mutually exclusive events satisfy $P(A \\mid B) = 0$ (assuming $P(B) > 0$)."
+      },
+      {
+        "id": "c",
+        "text": "None of the above",
+        "rationale": "Correct: $P(A \\mid B) = P(B)$ implies $P(A \\cap B) = P(B)^2$, which defines neither independence nor mutual exclusivity."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Independence requires $P(A \\mid B) = P(A)$ (not $P(B)$), and mutual exclusivity requires $P(A \\cap B) = 0$. Therefore, **None of the above** is correct.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 3 Study Guide — Independence",
+        "url": "../guides/Week3.html#conditional-probability-independence"
+      }
+    ]
+  },
+  {
+    "id": "fe-005",
+    "week": 10,
+    "module": "final",
+    "topic": "Union vs. Intersection Independence Trap",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If $P(X \\cup Y) = P(X) \\cdot P(Y)$, then the events $X, Y$ are _______________ events.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Independent",
+        "rationale": "Incorrect: Watch the set symbol! Independence is $P(X \\cap Y) = P(X) \\cdot P(Y)$ (intersection), NOT union ($\\cup$)."
+      },
+      {
+        "id": "b",
+        "text": "Mutually exclusive",
+        "rationale": "Incorrect: Mutually exclusive events satisfy $P(X \\cup Y) = P(X) + P(Y)$ (addition, not multiplication)."
+      },
+      {
+        "id": "c",
+        "text": "None of the above",
+        "rationale": "Correct: Neither independence nor mutual exclusivity is defined by $P(X \\cup Y) = P(X) \\cdot P(Y)$."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Independence requires $P(X \\cap Y) = P(X) \\cdot P(Y)$ (intersection), while mutual exclusivity requires $P(X \\cup Y) = P(X) + P(Y)$. Thus **None of the above** is correct.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 3 Study Guide — Addition Law",
+        "url": "../guides/Week3.html#the-addition-law"
+      }
+    ]
+  },
+  {
+    "id": "fe-006",
+    "week": 10,
+    "module": "final",
+    "topic": "Bayes' Rule",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If you want to revise the probability of an event using current data, _______________ is used.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Bayes' Rule",
+        "rationale": "Correct: Bayes' Rule updates prior probabilities $P(H)$ with new data likelihoods $P(D \\mid H)$ to yield revised posterior probabilities $P(H \\mid D)$."
+      },
+      {
+        "id": "b",
+        "text": "Addition law",
+        "rationale": "Incorrect: The Addition Law computes union probabilities $P(A \\cup B)$."
+      },
+      {
+        "id": "c",
+        "text": "Multiplication Law",
+        "rationale": "Incorrect: The Multiplication Law computes joint intersections $P(A \\cap B)$, which is only one piece inside Bayes' Rule."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "**Bayes' Rule** revises prior probabilities in light of observed evidence to compute posterior probabilities.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Classical vs. Bayesian",
+        "url": "../guides/FinalExam.html#classical-frequentist-vs.-bayesian-inference"
+      }
+    ]
+  },
+  {
+    "id": "fe-007",
+    "week": 10,
+    "module": "final",
+    "topic": "Discrete Random Variables",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "An experiment in which a die is rolled 10 times will likely produce values of a _______________ random variable.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "discrete",
+        "rationale": "Correct: Die face outcomes ($1, 2, 3, 4, 5, 6$) are countable integers, forming a discrete random variable."
+      },
+      {
+        "id": "b",
+        "text": "binomial",
+        "rationale": "Incorrect: A die has 6 outcomes per roll, not just 2 binary outcomes (unless a specific binary success event is defined)."
+      },
+      {
+        "id": "c",
+        "text": "Poisson",
+        "rationale": "Incorrect: Poisson models unbounded event counts over a continuous interval of time or space."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because rolling a die yields countable integer outcomes, it produces a **discrete** random variable.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 3 Study Guide — Discrete Distributions",
+        "url": "../guides/Week3.html#chapter-5-discrete-distributions"
+      }
+    ]
+  },
+  {
+    "id": "fe-008",
+    "week": 10,
+    "module": "final",
+    "topic": "Area Under Normal Curve",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "The area under the curve of a normal distribution represents ________.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Z-score",
+        "rationale": "Incorrect: Z-scores lie along the horizontal axis, not the area under the curve."
+      },
+      {
+        "id": "b",
+        "text": "probability",
+        "rationale": "Correct: For any continuous probability density function, area under the curve over an interval equals probability (with total area $= 1$)."
+      },
+      {
+        "id": "c",
+        "text": "frequency",
+        "rationale": "Incorrect: Raw counts/frequencies appear on histograms, whereas the continuous normal curve integrates to total probability $1$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The area under any continuous PDF (including the Normal distribution) between two values $a$ and $b$ equals the **probability** $P(a \\le X \\le b)$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 4 Study Guide — Normal Distribution",
+        "url": "../guides/Week4.html#the-normal-standard-normal-distributions-section-6.2"
+      }
+    ]
+  },
+  {
+    "id": "fe-009",
+    "week": 10,
+    "module": "final",
+    "topic": "Standard Error vs. Population SD",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "The standard deviation of sample means is _______________ the standard deviation of the population.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "equal to",
+        "rationale": "Incorrect: $\\sigma_{\\bar{x}} = \\sigma$ only in the trivial case $n = 1$."
+      },
+      {
+        "id": "b",
+        "text": "less than",
+        "rationale": "Correct: Because $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$ and $\\sqrt{n} > 1$ for any sample $n > 1$, sample means vary less than individual observations."
+      },
+      {
+        "id": "c",
+        "text": "greater than",
+        "rationale": "Incorrect: Averaging reduces variability rather than increasing it."
+      },
+      {
+        "id": "d",
+        "text": "cannot be determined",
+        "rationale": "Incorrect: For any sample of size $n > 1$ with $\\sigma > 0$, $\\sigma / \\sqrt{n} < \\sigma$ always holds."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The standard error of the mean $\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$ is always **less than** $\\sigma$ for $n > 1$.",
+    "r_solution": "sigma <- 10; n <- 25\nprint(sprintf(\"Population SD = %.2f | SE = %.2f\", sigma, sigma / sqrt(n)))",
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  },
+  {
+    "id": "fe-010",
+    "week": 10,
+    "module": "final",
+    "topic": "Chi-Square Table Indexing",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In order to find values in the chi-square distribution table, you must convert the sample size to _______________.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Degrees of freedom",
+        "rationale": "Correct: The $\\chi^2$ family of distributions is indexed by degrees of freedom (e.g., $df = n - 1$ for variance inference)."
+      },
+      {
+        "id": "b",
+        "text": "mean",
+        "rationale": "Incorrect: You do not look up rows in a $\\chi^2$ table by sample mean."
+      },
+      {
+        "id": "c",
+        "text": "standard deviation",
+        "rationale": "Incorrect: Standard deviation does not index the $\\chi^2$ table."
+      },
+      {
+        "id": "d",
+        "text": "none of the above",
+        "rationale": "Incorrect: Degrees of freedom is the exact parameter indexing the $\\chi^2$ table."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Chi-square critical values depend on **degrees of freedom** (e.g., `qchisq(0.95, df = n - 1)`).",
+    "r_solution": "qchisq(0.95, df = 19)",
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Probability Distributions",
+        "url": "../guides/FinalExam.html#probability-distributions-their-roles-in-classical-inference"
+      }
+    ]
+  },
+  {
+    "id": "fe-011",
+    "week": 10,
+    "module": "final",
+    "topic": "Type I Error and Power Sensitivity",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When you increase the probability of Type I error for a given problem, then the power of the test _______.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Increases",
+        "rationale": "Correct: Raising $\\alpha$ enlarges the rejection region, which reduces $\\beta$ and increases Power ($1 - \\beta$)."
+      },
+      {
+        "id": "b",
+        "text": "decreases",
+        "rationale": "Incorrect: Decreasing $\\alpha$ lowers power; increasing $\\alpha$ increases power."
+      },
+      {
+        "id": "c",
+        "text": "cannot be determined",
+        "rationale": "Incorrect: Holding $n$ and the true effect fixed, the monotone trade-off between $\\alpha$ and power is always strictly increasing."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Increasing $\\alpha$ makes rejecting $H_0$ easier, decreasing $\\beta$ and therefore **increasing** statistical power ($1 - \\beta$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Sensitivity Analysis",
+        "url": "../guides/FinalExam.html#sensitivity-analysis-effects-of-alpha-sample-size-n-and-parameter-values"
+      }
+    ]
+  },
+  {
+    "id": "fe-012",
+    "week": 10,
+    "module": "final",
+    "topic": "Testing Equality of Two Variances",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When you test the equality of means of two populations, first you want to test the equality of the variances of the two populations. You will use a ______________ test for that.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Z",
+        "rationale": "Incorrect: $Z$-tests compare means or proportions, not two variances."
+      },
+      {
+        "id": "b",
+        "text": "t",
+        "rationale": "Incorrect: $t$-tests compare means, not variances."
+      },
+      {
+        "id": "c",
+        "text": "F",
+        "rationale": "Correct: Under $H_0: \\sigma_1^2 = \\sigma_2^2$, the variance ratio $s_1^2 / s_2^2$ follows an $F$-distribution (`var.test()`)."
+      },
+      {
+        "id": "d",
+        "text": "chi-square",
+        "rationale": "Incorrect: A $\\chi^2$ test evaluates a *single* variance ($\\sigma^2 = \\sigma_0^2$), whereas *two* variances use an $F$-test."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Equality of two population variances ($H_0: \\sigma_1^2 = \\sigma_2^2$) is tested using the **$F$-test** ($F = s_1^2 / s_2^2$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 7 Study Guide — Two-Variance F-Test",
+        "url": "../guides/Week7.html#testing-hypotheses-about-two-population-variances-f-test"
+      }
+    ]
+  },
+  {
+    "id": "fe-013",
+    "week": 10,
+    "module": "final",
+    "topic": "Multiple Comparisons with Unequal Sample Sizes",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If you want to compare means of multiple populations, with unequal sample sizes, you will use a ___________.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "t-test",
+        "rationale": "Incorrect: Multiple unadjusted $t$-tests inflate the family-wise Type I error rate."
+      },
+      {
+        "id": "b",
+        "text": "Z-test",
+        "rationale": "Incorrect: $Z$-tests do not control family-wise error across multiple group means."
+      },
+      {
+        "id": "c",
+        "text": "chi-square test",
+        "rationale": "Incorrect: Chi-square tests categorical frequencies, not multiple population means."
+      },
+      {
+        "id": "d",
+        "text": "Tukey",
+        "rationale": "Correct: The Tukey (Tukey-Kramer) post-hoc procedure compares multiple group means pairwise while accommodating unequal sample sizes."
+      }
+    ],
+    "correct_option_id": "d",
+    "tolerance": null,
+    "solution": "The **Tukey** (Tukey-Kramer) multiple comparison procedure handles pairwise comparisons across $k > 2$ populations even when sample sizes differ.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 8 Study Guide — Post-Hoc Comparisons",
+        "url": "../guides/Week8.html#multiple-comparisons-post-hoc-analysis"
+      }
+    ]
+  },
+  {
+    "id": "fe-014",
+    "week": 10,
+    "module": "final",
+    "topic": "Simple Linear Regression Parameter Notation",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In simple linear regression analysis, $\\beta_1$ represents the ________________.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "intercept",
+        "rationale": "Incorrect: The population intercept is $\\beta_0$, not $\\beta_1$."
+      },
+      {
+        "id": "b",
+        "text": "population slope",
+        "rationale": "Correct: Greek $\\beta_1$ denotes the true population slope parameter."
+      },
+      {
+        "id": "c",
+        "text": "correlation coefficient",
+        "rationale": "Incorrect: Population correlation is denoted by $\\rho$ (sample by $r$)."
+      },
+      {
+        "id": "d",
+        "text": "sample slope",
+        "rationale": "Incorrect: The sample slope estimate is denoted by Roman $b_1$ (or $\\hat{\\beta}_1$)."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "In $Y = \\beta_0 + \\beta_1 X + \\varepsilon$, $\\beta_1$ is the **population slope** (estimated from sample data by $b_1$).",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  },
+  {
+    "id": "fe-015",
+    "week": 10,
+    "module": "final",
+    "topic": "Overall Significance Test in Multiple Regression",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In multiple regression, an _______ statistic is used to test for the significance of the overall model.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "R-square",
+        "rationale": "Incorrect: $R^2$ is a descriptive goodness-of-fit measure, not the hypothesis test statistic itself."
+      },
+      {
+        "id": "b",
+        "text": "Chi-square",
+        "rationale": "Incorrect: OLS multiple regression global significance uses an $F$-test, not $\\chi^2$."
+      },
+      {
+        "id": "c",
+        "text": "Sums of squares of error",
+        "rationale": "Incorrect: $SSE$ measures unexplained variation rather than serving as the standardized test statistic."
+      },
+      {
+        "id": "d",
+        "text": "F test",
+        "rationale": "Correct: The overall ANOVA $F$-test evaluates $H_0: \\beta_1 = \\beta_2 = \\dots = \\beta_k = 0$."
+      }
+    ],
+    "correct_option_id": "d",
+    "tolerance": null,
+    "solution": "The global **$F$-test** ($F = MSR / MSE$) tests whether the multiple regression model as a whole explains significant variation in $Y$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      },
+      {
+        "label": "Week 9 Study Guide — Global F-Test",
+        "url": "../guides/Week9.html#overall-significance-the-global-f-test"
+      }
+    ]
+  },
+  {
+    "id": "fe-016",
+    "week": 10,
+    "module": "final",
+    "topic": "Standard Error of the Sample Mean",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Standard deviation of the sample mean is a function of:",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "mean",
+        "rationale": "Incorrect: $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$ does not depend on the value of $\\mu$."
+      },
+      {
+        "id": "b",
+        "text": "alpha",
+        "rationale": "Incorrect: $\\alpha$ controls the critical value $z_{\\alpha/2}$, not the standard error itself."
+      },
+      {
+        "id": "c",
+        "text": "beta",
+        "rationale": "Incorrect: $\\beta$ is Type II error probability, not an input to $\\sigma_{\\bar{x}}$."
+      },
+      {
+        "id": "d",
+        "text": "sample size",
+        "rationale": "Correct: $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$ directly depends on the population standard deviation $\\sigma$ and the sample size $n$."
+      }
+    ],
+    "correct_option_id": "d",
+    "tolerance": null,
+    "solution": "The standard error of the sample mean is $\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$, making it a direct function of **sample size** $n$ (and $\\sigma$).",
+    "r_solution": "for (n in c(25, 100, 400)) { print(sprintf(\"n=%d -> SE=%.2f\", n, 10 / sqrt(n))) }",
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  },
+  {
+    "id": "fe-017",
+    "week": 10,
+    "module": "final",
+    "topic": "Robustness to Symmetric Outliers",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In a data set, there are 2 outliers — one on the \"high\" end and the other on the \"low\" end. Which statistic is affected the most?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "standard deviation",
+        "rationale": "Correct: Both the high and low outliers contribute huge positive squared deviations $(x_i - \\bar{x})^2$, inflating standard deviation dramatically."
+      },
+      {
+        "id": "b",
+        "text": "median",
+        "rationale": "Incorrect: Adding one high and one low extreme outlier leaves the middle rank (median) completely unchanged."
+      },
+      {
+        "id": "c",
+        "text": "1st Quartile",
+        "rationale": "Incorrect: Order-based quartiles resist extreme tail values."
+      },
+      {
+        "id": "d",
+        "text": "3rd Quartile",
+        "rationale": "Incorrect: Order-based quartiles resist extreme tail values."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because **standard deviation** squares every deviation from the mean, extreme values at *both* tails compound to inflate $s$, whereas the median and quartiles remain resistant.",
+    "r_solution": "base <- c(10, 12, 14, 15, 16, 18, 20)\nwith_out <- c(-100, 12, 14, 15, 16, 18, 130)\nprint(sprintf(\"Base SD=%.2f Med=%.1f | Outlier SD=%.2f Med=%.1f\", sd(base), median(base), sd(with_out), median(with_out)))",
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  },
+  {
+    "id": "fe-018",
+    "week": 10,
+    "module": "final",
+    "topic": "Impossible Event Probability",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A 4-sided tetrahedron is rolled once. What is the probability of getting a 6?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$1$",
+        "rationale": "Incorrect: Probability $1$ denotes a certain event."
+      },
+      {
+        "id": "b",
+        "text": "$0$",
+        "rationale": "Correct: A 4-sided tetrahedron has sample space $\\{1, 2, 3, 4\\}$, so rolling a $6$ is impossible ($P = 0$)."
+      },
+      {
+        "id": "c",
+        "text": "$1/2$",
+        "rationale": "Incorrect: $6$ is not in the sample space at all."
+      },
+      {
+        "id": "d",
+        "text": "cannot be determined",
+        "rationale": "Incorrect: The sample space $\\{1, 2, 3, 4\\}$ makes the probability unambiguously $0$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Because $6 \\notin \\{1, 2, 3, 4\\}$, the event is empty ($\\emptyset$) and has probability **$0$**.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  },
+  {
+    "id": "fe-019",
+    "week": 10,
+    "module": "final",
+    "topic": "Sample Size Effect on Margin of Error",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If the sample size is increased in a problem, then the margin of error would:",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "decrease",
+        "rationale": "Correct: Margin of error $E = z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}$ shrinks inversely with $\\sqrt{n}$ as $n$ increases."
+      },
+      {
+        "id": "b",
+        "text": "increase",
+        "rationale": "Incorrect: Larger samples yield *tighter* (more precise) intervals, not wider ones."
+      },
+      {
+        "id": "c",
+        "text": "stays the same",
+        "rationale": "Incorrect: $n$ appears directly in the denominator of the margin of error."
+      },
+      {
+        "id": "d",
+        "text": "cannot be determined",
+        "rationale": "Incorrect: Holding confidence level and $\\sigma$ fixed, increasing $n$ always reduces $E$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Because $E \\propto 1 / \\sqrt{n}$, increasing sample size $n$ **decreases** the margin of error and narrows the confidence interval.",
+    "r_solution": "qnorm(0.975) * 10 / sqrt(c(25, 100, 400))",
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Sensitivity Analysis",
+        "url": "../guides/FinalExam.html#sensitivity-analysis-effects-of-alpha-sample-size-n-and-parameter-values"
+      }
+    ]
+  },
+  {
+    "id": "fe-020",
+    "week": 10,
+    "module": "final",
+    "topic": "Exhaustive Events Probability",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A fair coin is tossed once. What is the probability of getting a head OR tail?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0$",
+        "rationale": "Incorrect: $0$ is the probability of an impossible event (such as getting *both* head AND tail on one toss)."
+      },
+      {
+        "id": "b",
+        "text": "$1/2$",
+        "rationale": "Incorrect: $1/2$ is the probability of getting a head alone (or a tail alone)."
+      },
+      {
+        "id": "c",
+        "text": "$1$",
+        "rationale": "Correct: Head and Tail are mutually exclusive and collectively exhaustive: $P(H \\cup T) = 0.5 + 0.5 = 1$."
+      },
+      {
+        "id": "d",
+        "text": "cannot be determined",
+        "rationale": "Incorrect: A fair coin's sample space $\\{H, T\\}$ is completely defined."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Heads and Tails partition the entire sample space $S = \\{H, T\\}$, so $P(H \\cup T) = P(H) + P(T) = 0.5 + 0.5 = 1$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Final Exam Study Guide — Practice Questions",
+        "url": "../guides/FinalExam.html#practice-final-exam-20-questions-solutions"
+      }
+    ]
+  }
+]

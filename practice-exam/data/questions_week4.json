@@ -1,0 +1,911 @@
+[
+  {
+    "id": "w4-mc-001",
+    "week": 4,
+    "topic": "Continuous Distribution Point Probability",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "For any **continuous** random variable $X$ (such as Normal, Uniform, or Exponential), what is $P(X = c)$ for any single exact point $c$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$f(c)$, the height of the PDF at $c$",
+        "rationale": "Incorrect: The PDF height $f(c)$ is a *density* (which can even exceed $1$), not a probability."
+      },
+      {
+        "id": "b",
+        "text": "$0$",
+        "rationale": "Correct: Probability equals the *area* under the PDF curve; a single vertical line has width $0$ and therefore area $0$, so $P(X \\le c) = P(X < c)$."
+      },
+      {
+        "id": "c",
+        "text": "$1 / n$",
+        "rationale": "Incorrect: That applies to a discrete uniform distribution over $n$ outcomes, not a continuous variable."
+      },
+      {
+        "id": "d",
+        "text": "$0.5$",
+        "rationale": "Incorrect: $0.5$ is $P(X \\le \\mu)$ for a symmetric distribution, not $P(X = c)$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "For continuous random variables, probabilities are integrals over intervals. The integral over a single point $[c, c]$ is always $0$.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Continuous Uniform Distribution",
+        "url": "../guides/Week4.html#the-continuous-uniform-distribution-section-6.1"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-002",
+    "week": 4,
+    "topic": "Continuous Uniform Probability",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Assembly time for a plastic module follows a **Continuous Uniform** distribution between $a = 20$ and $b = 45$ seconds. What is the probability that assembly takes between $25$ and $35$ seconds?",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.4,
+    "tolerance": 0.01,
+    "solution": "For $X \\sim \\text{Uniform}(20, 45)$, the density height is $\\frac{1}{45 - 20} = \\frac{1}{25} = 0.04$. Therefore, $$P(25 \\le X \\le 35) = \\frac{35 - 25}{45 - 20} = \\frac{10}{25} = 0.40$$",
+    "r_solution": "punif(35, min = 20, max = 45) - punif(25, min = 20, max = 45)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Continuous Uniform Distribution",
+        "url": "../guides/Week4.html#the-continuous-uniform-distribution-section-6.1"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-003",
+    "week": 4,
+    "topic": "Continuous Uniform Standard Deviation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "For $X \\sim \\text{Uniform}(a = 10, b = 34)$, compute the **standard deviation** $\\sigma = \\frac{b - a}{\\sqrt{12}}$ (rounded to 2 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 6.93,
+    "tolerance": 0.02,
+    "solution": "$$\\sigma = \\frac{34 - 10}{\\sqrt{12}} = \\frac{24}{3.4641} \\approx 6.9282 \\approx 6.93$$",
+    "r_solution": "round((34 - 10) / sqrt(12), 2)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Continuous Uniform Distribution",
+        "url": "../guides/Week4.html#the-continuous-uniform-distribution-section-6.1"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-004",
+    "week": 4,
+    "topic": "Normal Distribution Probability",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Daily waste generation per person is normally distributed with $\\mu = 4.4$ lb and $\\sigma = 1.2$ lb. What is the probability that a randomly selected person generates **more than $6.2$ lb**? (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.0668,
+    "tolerance": 0.001,
+    "solution": "Standardize: $z = \\frac{6.2 - 4.4}{1.2} = 1.50$. Then $P(X > 6.2) = P(Z > 1.50) = 1 - \\Phi(1.50) \\approx 0.0668$.",
+    "r_solution": "round(pnorm(6.2, mean = 4.4, sd = 1.2, lower.tail = FALSE), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Normal Distribution",
+        "url": "../guides/Week4.html#the-normal-standard-normal-distributions-section-6.2"
+      }
+    ]
+  },
+  {
+    "id": "w4-r-005",
+    "week": 4,
+    "topic": "Normal Quantiles in R (qnorm)",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "Test scores follow $N(\\mu = 500, \\sigma = 100)$. What cutoff score separates the **top $10\\%$** of applicants from the bottom $90\\%$?",
+    "r_code": "qnorm(0.90, mean = 500, sd = 100)",
+    "options": [
+      {
+        "id": "a",
+        "text": "$371.84$",
+        "rationale": "Incorrect: That is `qnorm(0.10, 500, 100)`, the bottom 10th percentile."
+      },
+      {
+        "id": "b",
+        "text": "$628.16$",
+        "rationale": "Correct: $z_{0.90} \\approx 1.2816$, so $x = 500 + 1.2816(100) \\approx 628.16$."
+      },
+      {
+        "id": "c",
+        "text": "$664.49$",
+        "rationale": "Incorrect: That uses $z = 1.6449$, which is the top $5\\%$ cutoff (`qnorm(0.95)`), not top $10\\%$."
+      },
+      {
+        "id": "d",
+        "text": "$696.00$",
+        "rationale": "Incorrect: That uses $z = 1.96$, corresponding to the top $2.5\\%$ cutoff (`qnorm(0.975)`)."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The top $10\\%$ corresponds to the 90th percentile ($p = 0.90$): `qnorm(0.90, mean = 500, sd = 100)` $= 500 + 1.28155(100) \\approx 628.16$.",
+    "r_solution": "round(qnorm(0.90, mean = 500, sd = 100), 2)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Normal Distribution",
+        "url": "../guides/Week4.html#the-normal-standard-normal-distributions-section-6.2"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-006",
+    "week": 4,
+    "topic": "Normal Approximation to Binomial (Continuity Correction)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When approximating a Binomial probability $P(X \\ge 30)$ using a Normal distribution (where $np \\ge 5$ and $nq \\ge 5$), what endpoint must be used after applying the **continuity correction**?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$P(X_{\\text{norm}} \\ge 30.5)$",
+        "rationale": "Incorrect: Using $30.5$ excludes the discrete bar for $X = 30$, approximating $P(X > 30) = P(X \\ge 31)$ instead."
+      },
+      {
+        "id": "b",
+        "text": "$P(X_{\\text{norm}} \\ge 29.5)$",
+        "rationale": "Correct: Each discrete integer $k$ spans $[k - 0.5, k + 0.5]$; to include $30$ in the upper tail, integrate starting at $29.5$."
+      },
+      {
+        "id": "c",
+        "text": "$P(X_{\\text{norm}} \\ge 30.0)$",
+        "rationale": "Incorrect: Omitting the $\\pm 0.5$ continuity correction cuts the discrete bar for $X = 30$ in half."
+      },
+      {
+        "id": "d",
+        "text": "$P(X_{\\text{norm}} \\le 29.5)$",
+        "rationale": "Incorrect: That approximates $P(X \\le 29)$, the complement of $P(X \\ge 30)$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The discrete outcome $X = 30$ occupies the continuous interval $[29.5, 30.5]$. Including $30$ and everything above it requires integrating from **$29.5$** upward: $P(X_{\\text{norm}} \\ge 29.5)$.",
+    "r_solution": "n <- 100; p <- 0.25\nmu <- n * p; sig <- sqrt(n * p * (1 - p))\nprint(sprintf(\"Exact = %.4f | Corrected = %.4f | Uncorrected = %.4f\", 1 - pbinom(29, n, p), pnorm(29.5, mu, sig, lower.tail = FALSE), pnorm(30, mu, sig, lower.tail = FALSE)))",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Normal Approximation to Binomial",
+        "url": "../guides/Week4.html#normal-approximation-to-the-binomial-section-6.3"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-007",
+    "week": 4,
+    "topic": "Normal Approximation to Binomial (Rule of Thumb)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "Which set of Binomial parameters satisfies the textbook rule of thumb ($np \\ge 5$ **and** $n(1 - p) \\ge 5$) for applying the Normal approximation?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$n = 40, p = 0.08$",
+        "rationale": "Incorrect: $np = 40(0.08) = 3.2 < 5$, so the Binomial distribution is too right-skewed."
+      },
+      {
+        "id": "b",
+        "text": "$n = 30, p = 0.90$",
+        "rationale": "Incorrect: $n(1 - p) = 30(0.10) = 3.0 < 5$, so the distribution is too left-skewed."
+      },
+      {
+        "id": "c",
+        "text": "$n = 50, p = 0.15$",
+        "rationale": "Correct: $np = 7.5 \\ge 5$ and $n(1 - p) = 42.5 \\ge 5$, so both conditions hold."
+      },
+      {
+        "id": "d",
+        "text": "$n = 8, p = 0.50$",
+        "rationale": "Incorrect: Both $np = 4$ and $n(1 - p) = 4$ fall below $5$."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Both expected successes $np$ and expected failures $nq = n(1-p)$ must be at least $5$. Only $n = 50, p = 0.15$ satisfies both ($7.5 \\ge 5$ and $42.5 \\ge 5$).",
+    "r_solution": "50 * 0.15 >= 5 && 50 * 0.85 >= 5",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Normal Approximation to Binomial",
+        "url": "../guides/Week4.html#normal-approximation-to-the-binomial-section-6.3"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-008",
+    "week": 4,
+    "topic": "Exponential Distribution Probability",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Machine failures follow a Poisson process with rate $\\lambda = 0.25$ failures per hour (so mean time between failures is $\\mu = 1/\\lambda = 4$ hours). What is the probability that the time until the next failure is **less than 2 hours**? (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.3935,
+    "tolerance": 0.001,
+    "solution": "For $T \\sim \\text{Exponential}(\\lambda = 0.25)$, $$P(T < 2) = 1 - e^{-\\lambda t} = 1 - e^{-0.25(2)} = 1 - e^{-0.5} \\approx 0.3935$$",
+    "r_solution": "round(pexp(2, rate = 0.25), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Exponential Distribution",
+        "url": "../guides/Week4.html#the-exponential-distribution-section-6.4"
+      }
+    ]
+  },
+  {
+    "id": "w4-r-009",
+    "week": 4,
+    "topic": "R Exponential Parameter Pitfall (rate vs. mean)",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "The average interarrival time between customer support tickets is $\\mu = 5$ minutes. Which R call correctly computes $P(T > 8)$ minutes?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "`pexp(8, rate = 5, lower.tail = FALSE)`",
+        "rationale": "Incorrect: Classic R pitfall! `rate` is $\\lambda = 1/\\mu = 1/5 = 0.2$, not the mean $\\mu = 5$."
+      },
+      {
+        "id": "b",
+        "text": "`pexp(8, rate = 1/5, lower.tail = FALSE)`",
+        "rationale": "Correct: Passing `rate = 1/5` specifies $\\lambda = 0.2$ per minute, and `lower.tail = FALSE` returns $e^{-0.2(8)} = e^{-1.6} \\approx 0.2019$."
+      },
+      {
+        "id": "c",
+        "text": "`pexp(8, rate = 1/5)`",
+        "rationale": "Incorrect: Without `lower.tail = FALSE`, this returns $P(T \\le 8) \\approx 0.7981$."
+      },
+      {
+        "id": "d",
+        "text": "`dexp(8, rate = 1/5)`",
+        "rationale": "Incorrect: `dexp()` returns the PDF density height at $8$, not an upper-tail probability."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "R's exponential functions take `rate` $= \\lambda = 1/\\mu$. With $\\mu = 5$, $\\lambda = 0.2$, and `pexp(8, rate = 0.2, lower.tail = FALSE)` computes $e^{-1.6} \\approx 0.2019$.",
+    "r_solution": "pexp(8, rate = 1/5, lower.tail = FALSE)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Exponential Distribution",
+        "url": "../guides/Week4.html#the-exponential-distribution-section-6.4"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-010",
+    "week": 4,
+    "topic": "Normal Q-Q Plot Diagnostics",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When inspecting a Normal Q-Q plot (`qqnorm(x); qqline(x)`), how do **heavy tails (leptokurtic / outlier-prone data)** appear relative to the diagonal reference line?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "All points hug the straight diagonal line tightly from end to end.",
+        "rationale": "Incorrect: Points tightly following the straight line indicate approximate normality."
+      },
+      {
+        "id": "b",
+        "text": "An S-shaped curve where left-tail points bend below the line and right-tail points bend above the line.",
+        "rationale": "Correct: Extreme negative values fall below the normal prediction and extreme positive values rise above it, producing a classic heavy-tailed S-curve."
+      },
+      {
+        "id": "c",
+        "text": "A horizontal flat line at $y = 0$.",
+        "rationale": "Incorrect: A flat horizontal line occurs only if all observations are identical constants."
+      },
+      {
+        "id": "d",
+        "text": "Points randomly scattered in a circular cloud with no upward trend.",
+        "rationale": "Incorrect: Q-Q plots sort both theoretical and sample quantiles, so points are always monotonically non-decreasing."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "In a Normal Q-Q plot, heavy tails deviate outward at both ends—bending downward below the reference line on the left and upward above the reference line on the right.",
+    "r_solution": "set.seed(42)\nx <- rt(100, df = 3)\nqqnorm(x)\nqqline(x, col = \"red\")",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Checking Normality Visually",
+        "url": "../guides/Week4.html#checking-normality-visually-ceo-ages-salaries.csv"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-011",
+    "week": 4,
+    "topic": "Wilcox Contaminated Normal Distribution",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "In Rand Wilcox's **contaminated (mixed) normal** example ($90\\%$ drawn from $N(0, 1)$ and $10\\%$ drawn from $N(0, 10^2)$), what happens to the variance compared to a standard normal $N(0, 1)$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The variance increases slightly from $1.0$ to $1.1$.",
+        "rationale": "Incorrect: The $10\\%$ component has variance $10^2 = 100$, not $10$, so the impact is far larger."
+      },
+      {
+        "id": "b",
+        "text": "The variance explodes more than tenfold, from $1.0$ to $10.9$, even though the density curve looks visually almost normal.",
+        "rationale": "Correct: $\\sigma^2 = 0.9(1) + 0.1(100) = 10.9$! This demonstrates why subtle heavy-tail contamination severely inflates standard errors and ruins power of classical mean-based methods."
+      },
+      {
+        "id": "c",
+        "text": "The variance stays equal to $1.0$ because both components are centered at $0$.",
+        "rationale": "Incorrect: Even with identical means ($0$), mixing a wide-variance tail component dramatically inflates total variance."
+      },
+      {
+        "id": "d",
+        "text": "The variance decreases to $0.9$ because $90\\%$ of observations are standard normal.",
+        "rationale": "Incorrect: Adding a high-variance mixture component can never reduce total variance."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Wilcox (Section 4.7) highlights that a $90\\%\\,N(0,1) + 10\\%\\,N(0, 10^2)$ mixture looks nearly bell-shaped on a graph yet has variance $0.9(1) + 0.1(100) = 10.9$, drastically inflating classical standard errors.",
+    "r_solution": "0.9 * 1^2 + 0.1 * 10^2",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Wilcox Contaminated Normal",
+        "url": "../guides/Week4.html#the-contaminated-mixed-normal-distribution"
+      }
+    ]
+  },
+  {
+    "id": "w4-tf-012",
+    "week": 4,
+    "topic": "Log Transformation Back-Transformation (Wilcox)",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: Taking $\\exp(\\overline{\\ln X})$ after log-transforming skewed positive data always recovers the original arithmetic mean $\\bar{x}$.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Incorrect: $\\exp(\\overline{\\ln X})$ equals the *geometric mean*, which is strictly less than the arithmetic mean whenever values vary (by Jensen's inequality)."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Correct: Exponentiating the mean of log-transformed values yields the geometric mean (often closer to the median), not the original arithmetic mean."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "By Jensen's inequality, $\\exp\\left(\\frac{1}{n}\\sum \\ln x_i\\right) = \\left(\\prod x_i\\right)^{1/n} \\le \\bar{x}$. Wilcox warns that log-transforming changes the parameter being estimated and may not even eliminate skewness or outliers.",
+    "r_solution": "x <- c(10, 20, 50, 200)\nprint(sprintf(\"Arithmetic mean = %.2f | Back-transformed log mean = %.2f\", mean(x), exp(mean(log(x)))))",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Limitations of Log Transformations",
+        "url": "../guides/Week4.html#skewness-limitations-of-logarithmic-transformations"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-013",
+    "week": 4,
+    "topic": "Probability vs. Non-Probability Sampling",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A market researcher divides a customer database into three mutually exclusive revenue tiers (Enterprise, Mid-Market, SMB) and draws a random sample from **every** tier. Which sampling technique is this?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Cluster sampling",
+        "rationale": "Incorrect: Cluster sampling randomly selects *some* groups (clusters) and samples within only the chosen clusters, not every group."
+      },
+      {
+        "id": "b",
+        "text": "Stratified random sampling",
+        "rationale": "Correct: Stratified sampling partitions the population into homogeneous strata and randomly samples from every stratum."
+      },
+      {
+        "id": "c",
+        "text": "Convenience sampling",
+        "rationale": "Incorrect: Convenience sampling is non-probability sampling based on ease of access."
+      },
+      {
+        "id": "d",
+        "text": "Systematic sampling",
+        "rationale": "Incorrect: Systematic sampling selects every $k$-th element from an ordered frame."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "**Stratified random sampling** divides the population into homogeneous strata and draws a random sample from *each* stratum, ensuring representation across every subgroup and reducing sampling error.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Sampling Techniques",
+        "url": "../guides/Week4.html#probability-random-vs.-non-probability-nonrandom-sampling"
+      }
+    ]
+  },
+  {
+    "id": "w4-ma-014",
+    "week": 4,
+    "topic": "Non-Probability Sampling Methods",
+    "type": "multiple_answers",
+    "points": 2,
+    "prompt": "Select all sampling techniques below that are classified as **non-probability (nonrandom) sampling** methods.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Convenience sampling",
+        "rationale": "Correct: Units are chosen purely for ease of access rather than known random selection probabilities."
+      },
+      {
+        "id": "b",
+        "text": "Judgment (purposive) sampling",
+        "rationale": "Correct: The researcher subjectively picks units believed to be representative."
+      },
+      {
+        "id": "c",
+        "text": "Snowball sampling",
+        "rationale": "Correct: Existing participants recruit future participants from their networks."
+      },
+      {
+        "id": "d",
+        "text": "Quota sampling",
+        "rationale": "Correct: Nonrandom selection is used to fill predetermined subgroup quotas."
+      },
+      {
+        "id": "e",
+        "text": "Systematic random sampling",
+        "rationale": "Incorrect: Systematic sampling with a random start is a *probability* sampling method."
+      }
+    ],
+    "correct_option_ids": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "tolerance": null,
+    "solution": "Convenience, judgment, snowball, and quota sampling are non-probability methods (no known nonzero selection probability). Simple random, stratified, systematic, and cluster sampling are probability methods.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Sampling Techniques",
+        "url": "../guides/Week4.html#probability-random-vs.-non-probability-nonrandom-sampling"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-015",
+    "week": 4,
+    "topic": "Sampling Error vs. Nonsampling Error",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "An online survey uses leading wording that nudges respondents to answer 'Yes.' Increasing the sample size from $n = 200$ to $n = 20{,}000$ will have what effect on this error?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "It eliminates the error completely because $n$ is large.",
+        "rationale": "Incorrect: Increasing sample size shrinks *sampling error*, not measurement/response bias."
+      },
+      {
+        "id": "b",
+        "text": "It reduces the error by a factor of $10$.",
+        "rationale": "Incorrect: The $\\sqrt{n}$ reduction applies only to random sampling error ($\\sigma/\\sqrt{n}$)."
+      },
+      {
+        "id": "c",
+        "text": "It will NOT remove the error because biased survey wording is a nonsampling error.",
+        "rationale": "Correct: Nonsampling errors (leading questions, nonresponse bias, frame errors) persist regardless of sample size."
+      },
+      {
+        "id": "d",
+        "text": "It converts the nonsampling error into a finite population correction.",
+        "rationale": "Incorrect: The FPC adjusts sampling variance for finite populations, not survey wording bias."
+      }
+    ],
+    "correct_option_id": "c",
+    "tolerance": null,
+    "solution": "Leading question wording creates **nonsampling error** (measurement bias). Enlarging $n$ reduces random sampling error but cannot cure systematic nonsampling bias.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Sampling Techniques & Error Types",
+        "url": "../guides/Week4.html#sampling-techniques-frames-error-types-section-7.1"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-016",
+    "week": 4,
+    "topic": "Central Limit Theorem (CLT)",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A heavily right-skewed population of claim amounts has $\\mu = \\$1{,}200$ and $\\sigma = \\$400$. If we draw random samples of size $n = 64$, what does the **Central Limit Theorem** state about the sampling distribution of $\\bar{x}$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "It remains heavily right-skewed with mean $\\$1{,}200$ and standard deviation $\\$400$.",
+        "rationale": "Incorrect: As $n$ grows ($n \\ge 30$), the distribution of $\\bar{x}$ becomes approximately normal with standard error $\\sigma / \\sqrt{n} = \\$50$."
+      },
+      {
+        "id": "b",
+        "text": "It is approximately normal with $\\mu_{\\bar{x}} = \\$1{,}200$ and $\\sigma_{\\bar{x}} = \\$50$.",
+        "rationale": "Correct: By the CLT, $\\bar{x} \\approx N(\\mu, \\sigma / \\sqrt{n}) = N(1200, 400 / \\sqrt{64}) = N(1200, 50)$."
+      },
+      {
+        "id": "c",
+        "text": "It is approximately normal with $\\mu_{\\bar{x}} = \\$1{,}200$ and $\\sigma_{\\bar{x}} = \\$6.25$.",
+        "rationale": "Incorrect: Dividing $\\sigma$ by $n = 64$ instead of $\\sqrt{n} = 8$ gives $6.25$ (wrong denominator!)."
+      },
+      {
+        "id": "d",
+        "text": "Individual observations $x_i$ become normally distributed once $n = 64$.",
+        "rationale": "Incorrect: The CLT applies to the *sample mean* $\\bar{x}$, not to the raw population distribution of $x_i$."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "The Central Limit Theorem establishes that for sufficiently large $n$, the sampling distribution of $\\bar{x}$ is approximately normal with mean $\\mu_{\\bar{x}} = \\mu = 1200$ and standard error $\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{400}{\\sqrt{64}} = 50$.",
+    "r_solution": "400 / sqrt(64)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Central Limit Theorem",
+        "url": "../guides/Week4.html#sampling-distribution-of-barx-the-central-limit-theorem-section-7.2"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-017",
+    "week": 4,
+    "topic": "Sampling Distribution of the Mean Probability",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "A coffee filler dispenses a mean of $\\mu = 12.0$ oz with $\\sigma = 0.6$ oz. If a quality team samples $n = 36$ cups, what is the probability that the **sample mean** $\\bar{x}$ is less than $11.8$ oz? (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.0228,
+    "tolerance": 0.001,
+    "solution": "Standard error: $\\sigma_{\\bar{x}} = \\frac{0.6}{\\sqrt{36}} = 0.10$. Then $z = \\frac{11.8 - 12.0}{0.10} = -2.00$, giving $P(\\bar{x} < 11.8) = P(Z < -2.00) \\approx 0.0228$.",
+    "r_solution": "round(pnorm(11.8, mean = 12.0, sd = 0.6 / sqrt(36)), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Central Limit Theorem",
+        "url": "../guides/Week4.html#sampling-distribution-of-barx-the-central-limit-theorem-section-7.2"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-018",
+    "week": 4,
+    "topic": "Finite Population Correction (FPC) Factor",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "When sampling **without replacement** from a finite population of size $N = 200$ with sample size $n = 50$, should the **Finite Population Correction (FPC)** factor $\\sqrt{\\frac{N - n}{N - 1}}$ be applied, and what is its value?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "No, because $n < 100$.",
+        "rationale": "Incorrect: The trigger is the sampling fraction $n / N > 0.05$, not whether $n > 100$."
+      },
+      {
+        "id": "b",
+        "text": "Yes ($n / N = 25\\% > 5\\%$); $\\text{FPC} \\approx 0.868$.",
+        "rationale": "Correct: Since $50 / 200 = 0.25 > 0.05$, apply $\\text{FPC} = \\sqrt{\\frac{200 - 50}{200 - 1}} = \\sqrt{\\frac{150}{199}} \\approx 0.8682$."
+      },
+      {
+        "id": "c",
+        "text": "Yes ($n / N = 25\\% > 5\\%$); $\\text{FPC} \\approx 0.754$.",
+        "rationale": "Incorrect: $0.754 = 150 / 199$ forgets to take the square root!"
+      },
+      {
+        "id": "d",
+        "text": "Yes, and the FPC *increases* the standard error above $\\sigma / \\sqrt{n}$.",
+        "rationale": "Incorrect: Since $N - n < N - 1$, the FPC is strictly less than $1$ and *reduces* the standard error."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Whenever $n / N > 0.05$ without replacement, multiply the standard error by $\\text{FPC} = \\sqrt{\\frac{N - n}{N - 1}} = \\sqrt{\\frac{150}{199}} \\approx 0.8682$.",
+    "r_solution": "round(sqrt((200 - 50) / (200 - 1)), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Central Limit Theorem",
+        "url": "../guides/Week4.html#sampling-distribution-of-barx-the-central-limit-theorem-section-7.2"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-019",
+    "week": 4,
+    "topic": "Standard Error of the Sample Proportion",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "In a large population where $p = 0.40$ of households subscribe to fiber internet, a random sample of $n = 400$ households is selected. Compute the **standard error of the sample proportion** $\\sigma_{\\hat{p}} = \\sqrt{\\frac{p(1 - p)}{n}}$ (rounded to 4 decimal places).",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.0245,
+    "tolerance": 0.0005,
+    "solution": "$$\\sigma_{\\hat{p}} = \\sqrt{\\frac{0.40(0.60)}{400}} = \\sqrt{\\frac{0.24}{400}} = \\sqrt{0.0006} \\approx 0.0245$$",
+    "r_solution": "round(sqrt(0.40 * 0.60 / 400), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Sampling Distribution of p-hat",
+        "url": "../guides/Week4.html#sampling-distribution-of-the-sample-proportion-hatp-section-7.3"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-020",
+    "week": 4,
+    "topic": "Sampling Distribution of Sample Proportion",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "If $p = 0.40$ and $n = 400$ ($\\sigma_{\\hat{p}} \\approx 0.0245$), what is the approximate probability that the sample proportion $\\hat{p}$ exceeds $0.45$?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.0206$",
+        "rationale": "Correct: $z = (0.45 - 0.40) / 0.024495 \\approx 2.0412$, and $P(Z > 2.0412) \\approx 0.0206$."
+      },
+      {
+        "id": "b",
+        "text": "$0.9794$",
+        "rationale": "Incorrect: $0.9794$ is the lower-tail probability $P(\\hat{p} \\le 0.45)$, not $P(\\hat{p} > 0.45)$."
+      },
+      {
+        "id": "c",
+        "text": "$0.0412$",
+        "rationale": "Incorrect: $0.0412$ doubles the upper tail (two-tailed probability $P(|Z| > 2.0412)$)."
+      },
+      {
+        "id": "d",
+        "text": "$0.4591$",
+        "rationale": "Incorrect: Using $\\sqrt{p(1-p)} = 0.4899$ without dividing by $\\sqrt{n}$ gives $z = 0.102$."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "Check normality: $np = 160 \\ge 5$ and $nq = 240 \\ge 5$. Compute $z = \\frac{0.45 - 0.40}{\\sqrt{0.24 / 400}} \\approx 2.0412$. Thus $P(\\hat{p} > 0.45) = 1 - \\Phi(2.0412) \\approx 0.0206$.",
+    "r_solution": "se <- sqrt(0.40 * 0.60 / 400)\nround(pnorm(0.45, mean = 0.40, sd = se, lower.tail = FALSE), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Sampling Distribution of p-hat",
+        "url": "../guides/Week4.html#sampling-distribution-of-the-sample-proportion-hatp-section-7.3"
+      }
+    ]
+  },
+  {
+    "id": "w4-r-021",
+    "week": 4,
+    "topic": "Reproducible Sampling in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What is the purpose of calling `set.seed(123)` right before `sample(1:500, size = 25, replace = FALSE)` in an R analysis script?",
+    "r_code": "set.seed(123)\nsample_ids <- sample(1:500, size = 25, replace = FALSE)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It fixes the pseudorandom number generator state so the exact same 25 IDs are reproduced every time the script runs.",
+        "rationale": "Correct: `set.seed()` guarantees reproducibility for audits, peer review, and knitr/Quarto rendering."
+      },
+      {
+        "id": "b",
+        "text": "It forces `sample()` to sample with replacement.",
+        "rationale": "Incorrect: Replacement behavior is controlled strictly by `replace = TRUE/FALSE`."
+      },
+      {
+        "id": "c",
+        "text": "It ensures the sample mean equals exactly $123$.",
+        "rationale": "Incorrect: The seed integer is an arbitrary starting state for the RNG, not a target statistic."
+      },
+      {
+        "id": "d",
+        "text": "It stratifies the 500 IDs into 123 equal groups.",
+        "rationale": "Incorrect: `set.seed()` has nothing to do with stratification."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`set.seed()` initializes R's pseudorandom number generator to a deterministic starting state so anyone re-running the script gets the identical random sample.",
+    "r_solution": "set.seed(123)\nsample(1:500, size = 5, replace = FALSE)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Reproducible Sampling",
+        "url": "../guides/Week4.html#sampling-techniques-frames-error-types-section-7.1"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-022",
+    "week": 4,
+    "topic": "Effect of Sample Size on Standard Error",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "To cut the standard error of the sample mean $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$ in **half**, by what factor must the sample size $n$ be multiplied?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$2\\times$",
+        "rationale": "Incorrect: Doubling $n$ only divides $\\sigma_{\\bar{x}}$ by $\\sqrt{2} \\approx 1.414$."
+      },
+      {
+        "id": "b",
+        "text": "$4\\times$",
+        "rationale": "Correct: Because $n$ sits inside the square root, multiplying $n$ by $4$ divides $\\sigma_{\\bar{x}}$ by $\\sqrt{4} = 2$."
+      },
+      {
+        "id": "c",
+        "text": "$\\sqrt{2}\\times$",
+        "rationale": "Incorrect: Multiplying $n$ by $\\sqrt{2}$ reduces $\\sigma_{\\bar{x}}$ by only a factor of $2^{1/4} \\approx 1.19$."
+      },
+      {
+        "id": "d",
+        "text": "$16\\times$",
+        "rationale": "Incorrect: Multiplying $n$ by $16$ cuts $\\sigma_{\\bar{x}}$ to one-fourth ($1/4$), not one-half."
+      }
+    ],
+    "correct_option_id": "b",
+    "tolerance": null,
+    "solution": "Since $\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$, replacing $n$ with $4n$ produces $\\frac{\\sigma}{\\sqrt{4n}} = \\frac{1}{2}\\frac{\\sigma}{\\sqrt{n}}$.",
+    "r_solution": "sigma <- 10\nprint(sprintf(\"n=25 SE=%.2f | n=100 SE=%.2f\", sigma / sqrt(25), sigma / sqrt(100)))",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Central Limit Theorem",
+        "url": "../guides/Week4.html#sampling-distribution-of-barx-the-central-limit-theorem-section-7.2"
+      }
+    ]
+  },
+  {
+    "id": "w4-tf-023",
+    "week": 4,
+    "topic": "Memoryless Property of Exponential Distribution",
+    "type": "true_false",
+    "points": 2,
+    "prompt": "True or False: The Exponential distribution is closely linked to the Poisson distribution—if events occur as a Poisson process with rate $\\lambda$, the waiting time between consecutive events follows an Exponential($\\lambda$) distribution.",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "True",
+        "rationale": "Correct: Poisson counts events in a fixed interval, while Exponential models the continuous time elapsed between consecutive Poisson arrivals."
+      },
+      {
+        "id": "b",
+        "text": "False",
+        "rationale": "Incorrect: This exact duality is a fundamental property of Poisson processes."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "If the number of arrivals in time $t$ follows $\\text{Poisson}(\\lambda t)$, then $P(T > t) = P(0 \\text{ arrivals in } t) = e^{-\\lambda t}$, which is precisely the Exponential survival function.",
+    "r_solution": "print(sprintf(\"Pois P(X=0) = %.5f | Exp P(T>2) = %.5f\", dpois(0, 0.25 * 2), pexp(2, 0.25, lower.tail = FALSE)))",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Exponential Distribution",
+        "url": "../guides/Week4.html#the-exponential-distribution-section-6.4"
+      }
+    ]
+  },
+  {
+    "id": "w4-mc-024",
+    "week": 4,
+    "topic": "Sampling Frame vs. Target Population",
+    "type": "multiple_choice",
+    "points": 2,
+    "prompt": "A city wants to survey all adult residents, but draws its sample solely from a list of registered homeowners. What type of error does this mismatch create?",
+    "r_code": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Frame error (coverage bias)",
+        "rationale": "Correct: The sampling frame (homeowners) excludes renters, failing to match the target population (all adult residents)."
+      },
+      {
+        "id": "b",
+        "text": "Random sampling error",
+        "rationale": "Incorrect: Random sampling error is chance variation across samples from a valid frame, not systematic exclusion of renters."
+      },
+      {
+        "id": "c",
+        "text": "Continuity correction error",
+        "rationale": "Incorrect: Continuity correction pertains to approximating discrete distributions with continuous ones."
+      },
+      {
+        "id": "d",
+        "text": "Multicollinearity",
+        "rationale": "Incorrect: Multicollinearity is a multiple regression issue involving correlated predictors."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "A **frame error** occurs when the list from which the sample is actually drawn (the sampling frame) omits or misrepresents segments of the target population.",
+    "r_solution": null,
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Sampling Frames & Error Types",
+        "url": "../guides/Week4.html#sampling-techniques-frames-error-types-section-7.1"
+      }
+    ]
+  },
+  {
+    "id": "w4-num-025",
+    "week": 4,
+    "topic": "Normal Approximation to Binomial Calculation",
+    "type": "numerical",
+    "points": 2,
+    "prompt": "Using the Normal approximation **with continuity correction**, approximate $P(X \\le 18)$ for $X \\sim \\text{Binomial}(n = 100, p = 0.20)$. (Round to 4 decimal places.)",
+    "r_code": null,
+    "options": null,
+    "correct_answer": 0.3538,
+    "tolerance": 0.002,
+    "solution": "Compute $\\mu = np = 20$ and $\\sigma = \\sqrt{100(0.20)(0.80)} = 4$. With continuity correction, $P(X \\le 18) \\approx P(X_{\\text{norm}} \\le 18.5)$. Then $z = \\frac{18.5 - 20}{4} = -0.375$, giving $\\Phi(-0.375) \\approx 0.3538$.",
+    "r_solution": "mu <- 100 * 0.20\nsig <- sqrt(100 * 0.20 * 0.80)\nround(pnorm(18.5, mean = mu, sd = sig), 4)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Normal Approximation to Binomial",
+        "url": "../guides/Week4.html#normal-approximation-to-the-binomial-section-6.3"
+      }
+    ]
+  },
+  {
+    "id": "w4-r-026",
+    "week": 4,
+    "topic": "Finding Two-Sided Normal Tail Cutoffs in R",
+    "type": "r_code",
+    "points": 2,
+    "prompt": "What interval does `qnorm(c(0.025, 0.975), mean = 100, sd = 15)` return?",
+    "r_code": "qnorm(c(0.025, 0.975), mean = 100, sd = 15)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The middle $95\\%$ interval of $N(100, 15^2)$, approximately $[70.60, 129.40]$",
+        "rationale": "Correct: Leaving $2.5\\%$ in each tail captures the central $95\\%$: $100 \\pm 1.96(15) = [70.60, 129.40]$."
+      },
+      {
+        "id": "b",
+        "text": "The middle $97.5\\%$ interval of $N(100, 15^2)$",
+        "rationale": "Incorrect: $0.975 - 0.025 = 0.95$ ($95\\%$), not $97.5\\%$."
+      },
+      {
+        "id": "c",
+        "text": "The probability between $0.025$ and $0.975$",
+        "rationale": "Incorrect: `qnorm()` maps probabilities to *quantiles* (x-values), not vice versa."
+      },
+      {
+        "id": "d",
+        "text": "The middle $90\\%$ interval of $N(100, 15^2)$, approximately $[75.33, 124.67]$",
+        "rationale": "Incorrect: The middle $90\\%$ uses `c(0.05, 0.95)` ($\\pm 1.645\\sigma$)."
+      }
+    ],
+    "correct_option_id": "a",
+    "tolerance": null,
+    "solution": "`qnorm(c(0.025, 0.975), 100, 15)` computes the 2.5th and 97.5th percentiles, enclosing the middle $95\\%$ of $N(100, 15^2)$: $100 \\pm 1.96(15) = [70.60, 129.40]$.",
+    "r_solution": "round(qnorm(c(0.025, 0.975), mean = 100, sd = 15), 2)",
+    "references": [
+      {
+        "label": "Week 4 Study Guide — Normal Distribution",
+        "url": "../guides/Week4.html#the-normal-standard-normal-distributions-section-6.2"
+      }
+    ]
+  }
+]

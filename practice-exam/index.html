@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas Practice Exam — Business Statistics with R</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for fast LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Highlight.js for R syntax highlighting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/core.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/r.min.js" crossorigin="anonymous"></script>
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Canvas-style Global Top Bar -->
+  <header class="canvas-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button id="brandHomeBtn" class="brand-badge" type="button" title="Return to Exam Setup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          <span>MSDS 401</span>
+        </button>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../guides/FinalExam.html" target="_blank" rel="noopener">Cumulative Study Guide</a>
+          <span class="crumb-sep" aria-hidden="true">›</span>
+          <span id="breadcrumbCurrent" class="crumb-current">Practice Exam</span>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../guides/Week1.html" target="_blank" rel="noopener">Study Guides</a>
+        <a class="topbar-link" href="https://github.com/telpirion/CumulativeStudyGuide" target="_blank" rel="noopener">Repository</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-shell">
+    <!-- Loading / Error Banner -->
+    <div id="globalAlert" class="global-alert hidden" role="alert"></div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: PRE-EXAM CONFIGURATION SCREEN                             -->
+    <!-- =================================================================== -->
+    <section id="setupScreen" class="screen">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Business Statistics with R — Practice Exam</h1>
+          <p class="page-subtitle">
+            Canvas-style interactive exam simulator covering Weeks 1–9 and the Practice Final Exam.
+            All questions load dynamically and progress is saved locally in your browser.
+          </p>
+        </div>
+        <div id="bankSummaryBadge" class="bank-summary-badge">
+          Loading question bank…
+        </div>
+      </div>
+
+      <!-- Resume Unfinished Attempt Banner -->
+      <div id="resumeBanner" class="resume-banner hidden">
+        <div class="resume-banner-info">
+          <div class="resume-banner-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Unfinished Exam in Progress
+          </div>
+          <p id="resumeBannerMeta" class="resume-banner-meta"></p>
+        </div>
+        <div class="resume-banner-actions">
+          <button id="resumeExamBtn" type="button" class="btn btn-primary">Resume Quiz</button>
+          <button id="discardResumeBtn" type="button" class="btn btn-outline-danger">Discard</button>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Left Config Panel: Modules -->
+        <div class="card config-card">
+          <div class="card-header-bar">
+            <h2>1. Select Course Modules</h2>
+            <div class="quick-actions">
+              <button id="selectAllWeeksBtn" type="button" class="btn-link">All Weeks</button>
+              <span class="sep">|</span>
+              <button id="selectMidtermBtn" type="button" class="btn-link">Weeks 1–5</button>
+              <span class="sep">|</span>
+              <button id="selectPostMidtermBtn" type="button" class="btn-link">Weeks 6–9</button>
+              <span class="sep">|</span>
+              <button id="selectFinalOnlyBtn" type="button" class="btn-link">Practice Final</button>
+              <span class="sep">|</span>
+              <button id="clearWeeksBtn" type="button" class="btn-link">Clear</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="moduleCheckboxGrid" class="module-grid">
+              <!-- Populated from data/manifest.json -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Config Panel: Exam Settings -->
+        <div class="card config-card">
+          <div class="card-header-bar">
+            <h2>2. Quiz Settings &amp; Mode</h2>
+          </div>
+          <div class="card-body settings-stack">
+            <!-- Mode Toggle -->
+            <div class="setting-group">
+              <label class="setting-label">Quiz Mode</label>
+              <div class="mode-cards">
+                <label class="mode-card" id="modeExamCard">
+                  <input type="radio" name="quizMode" value="exam" checked />
+                  <div class="mode-card-content">
+                    <span class="mode-card-title">Exam Mode</span>
+                    <span class="mode-card-desc">Timed countdown; solutions and rationales hidden until submission.</span>
+                  </div>
+                </label>
+                <label class="mode-card" id="modePracticeCard">
+                  <input type="radio" name="quizMode" value="practice" />
+                  <div class="mode-card-content">
+                    <span class="mode-card-title">Practice / Study Mode</span>
+                    <span class="mode-card-desc">Untimed with optional immediate "Check Answer" feedback and R code.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Timer Duration (Exam Mode only) -->
+            <div class="setting-group" id="timerDurationGroup">
+              <label for="timerMinutesSelect" class="setting-label">Time Limit (Exam Mode)</label>
+              <select id="timerMinutesSelect" class="form-select">
+                <option value="30">30 minutes</option>
+                <option value="60" selected>60 minutes</option>
+                <option value="90">90 minutes</option>
+                <option value="120">120 minutes</option>
+              </select>
+            </div>
+
+            <!-- Question Types -->
+            <div class="setting-group">
+              <label class="setting-label">Question Types</label>
+              <div class="pill-checkbox-group" id="typeFilterGroup">
+                <label class="pill-check">
+                  <input type="checkbox" value="all" id="typeAllCheckbox" checked />
+                  <span>All Types</span>
+                </label>
+                <label class="pill-check">
+                  <input type="checkbox" name="qType" value="multiple_choice" checked />
+                  <span>Multiple Choice</span>
+                </label>
+                <label class="pill-check">
+                  <input type="checkbox" name="qType" value="true_false" checked />
+                  <span>True / False</span>
+                </label>
+                <label class="pill-check">
+                  <input type="checkbox" name="qType" value="r_code" checked />
+                  <span>R Code &amp; Output</span>
+                </label>
+                <label class="pill-check">
+                  <input type="checkbox" name="qType" value="numerical" checked />
+                  <span>Numerical Calculation</span>
+                </label>
+                <label class="pill-check">
+                  <input type="checkbox" name="qType" value="multiple_answers" checked />
+                  <span>Multiple Answers</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question Count & View Layout -->
+            <div class="setting-row-2col">
+              <div class="setting-group">
+                <label for="questionCountSelect" class="setting-label">Question Count</label>
+                <select id="questionCountSelect" class="form-select">
+                  <option value="10">10 Questions</option>
+                  <option value="20" selected>20 Questions</option>
+                  <option value="30">30 Questions</option>
+                  <option value="50">50 Questions</option>
+                  <option value="all">All Matching</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label for="layoutModeSelect" class="setting-label">Display Style</label>
+                <select id="layoutModeSelect" class="form-select">
+                  <option value="single" selected>One Question at a Time</option>
+                  <option value="all">Show All Questions</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Shuffle Options -->
+            <div class="setting-group inline-toggles">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="shuffleQuestionsToggle" checked />
+                <span>Shuffle question order</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="shuffleOptionsToggle" checked />
+                <span>Shuffle answer choices</span>
+              </label>
+            </div>
+
+            <!-- Launch Bar -->
+            <div class="launch-bar">
+              <div id="matchingPreview" class="matching-preview">
+                Select at least one module to begin.
+              </div>
+              <button id="startExamBtn" type="button" class="btn btn-primary btn-lg">
+                Take the Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attempt History & Backup -->
+      <div class="card history-card">
+        <div class="card-header-bar">
+          <h2>Attempt History</h2>
+          <div class="history-tools">
+            <button id="exportHistoryBtn" type="button" class="btn btn-sm btn-secondary">Export JSON</button>
+            <label class="btn btn-sm btn-secondary file-btn">
+              Import JSON
+              <input id="importHistoryInput" type="file" accept="application/json,.json" hidden />
+            </label>
+            <button id="clearHistoryBtn" type="button" class="btn btn-sm btn-outline-danger">Clear History</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="historyContainer" class="history-empty">
+            No completed exam attempts yet. Your graded scores and review logs will appear here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: ACTIVE EXAM INTERFACE (CANVAS LAYOUT)                     -->
+    <!-- =================================================================== -->
+    <section id="examScreen" class="screen hidden">
+      <div class="exam-top-strip">
+        <div class="exam-meta-left">
+          <h1 id="examHeaderTitle" class="exam-title">Practice Exam</h1>
+          <span id="examModeBadge" class="badge badge-blue">Exam Mode</span>
+          <span id="examProgressText" class="exam-progress-text">0 of 20 answered</span>
+        </div>
+        <div class="exam-meta-right">
+          <div class="segmented-toggle" role="group" aria-label="Display style">
+            <button id="viewSingleBtn" type="button" class="seg-btn active">One at a Time</button>
+            <button id="viewAllBtn" type="button" class="seg-btn">Show All</button>
+          </div>
+          <button id="saveExitBtn" type="button" class="btn btn-sm btn-secondary">Save &amp; Exit</button>
+        </div>
+      </div>
+
+      <div class="exam-progress-track" aria-hidden="true">
+        <div id="examProgressFill" class="exam-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="canvas-exam-layout">
+        <!-- Main Left Column: Question Cards -->
+        <div class="exam-main-col">
+          <div id="questionCardsContainer" class="question-cards-container">
+            <!-- Dynamically rendered question card(s) -->
+          </div>
+
+          <div id="examPaginationBar" class="exam-pagination-bar">
+            <button id="prevQuestionBtn" type="button" class="btn btn-secondary">← Previous</button>
+            <span id="paginationStatus" class="pagination-status">Question 1 of 20</span>
+            <div class="pagination-right">
+              <button id="nextQuestionBtn" type="button" class="btn btn-primary">Next →</button>
+              <button id="bottomSubmitBtn" type="button" class="btn btn-success hidden">Submit Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Sidebar: Canvas Question Navigator -->
+        <aside class="exam-sidebar" aria-label="Question Navigator">
+          <div class="sidebar-card">
+            <div class="sidebar-section">
+              <div class="sidebar-heading-row">
+                <h3>Questions</h3>
+                <div class="nav-filter-pills" role="group" aria-label="Filter navigator">
+                  <button type="button" class="mini-pill active" data-nav-filter="all">All</button>
+                  <button type="button" class="mini-pill" data-nav-filter="flagged">Flagged</button>
+                  <button type="button" class="mini-pill" data-nav-filter="unanswered">Open</button>
+                </div>
+              </div>
+              <div id="questionNavGrid" class="question-nav-grid">
+                <!-- Numbered badges 1..N -->
+              </div>
+              <div class="nav-legend">
+                <span><i class="legend-dot dot-unanswered"></i> Unanswered</span>
+                <span><i class="legend-dot dot-answered"></i> Answered</span>
+                <span><i class="legend-dot dot-flagged"></i> Flagged</span>
+              </div>
+            </div>
+
+            <div class="sidebar-section timer-section">
+              <div class="timer-header">
+                <span id="timerLabel" class="timer-label">Time Running:</span>
+                <button id="toggleTimerVisBtn" type="button" class="btn-link">Hide</button>
+              </div>
+              <div id="timerDisplay" class="timer-display">60:00</div>
+              <div id="attemptStartedNote" class="timer-subnote"></div>
+            </div>
+
+            <div class="sidebar-section sidebar-submit-section">
+              <div id="sidebarSummaryLine" class="sidebar-summary-line">0 answered · 0 flagged</div>
+              <button id="sidebarSubmitBtn" type="button" class="btn btn-primary btn-block">
+                Submit Quiz
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: POST-SUBMISSION GRADED REVIEW SCREEN                      -->
+    <!-- =================================================================== -->
+    <section id="reviewScreen" class="screen hidden">
+      <!-- Score Summary Banner -->
+      <div class="card review-summary-card">
+        <div class="review-banner-top">
+          <div>
+            <div class="review-kicker">Quiz Submission Results</div>
+            <h1 id="reviewTitle" class="review-title">Graded Exam Summary</h1>
+            <p id="reviewSubtitle" class="review-subtitle"></p>
+          </div>
+          <div class="score-callout">
+            <div id="reviewPercent" class="score-percent">0%</div>
+            <div id="reviewPoints" class="score-points">0 / 0 pts</div>
+            <div id="reviewCorrectCount" class="score-sub">0 of 0 correct</div>
+          </div>
+        </div>
+
+        <div class="review-stats-strip">
+          <div class="stat-box">
+            <span class="stat-label">Time Elapsed</span>
+            <span id="reviewTimeElapsed" class="stat-value">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Mode</span>
+            <span id="reviewModeValue" class="stat-value">Exam Mode</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Flagged</span>
+            <span id="reviewFlaggedValue" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Submitted</span>
+            <span id="reviewSubmittedAt" class="stat-value">—</span>
+          </div>
+        </div>
+
+        <!-- Breakdown by Week / Module -->
+        <div class="breakdown-section">
+          <h3>Performance Breakdown by Module</h3>
+          <div id="weekBreakdownList" class="breakdown-list">
+            <!-- Dynamically generated progress bars -->
+          </div>
+        </div>
+
+        <!-- Review Actions -->
+        <div class="review-actions-bar">
+          <button id="retakeMissedBtn" type="button" class="btn btn-primary">
+            Retake Missed Questions Only
+          </button>
+          <button id="retakeSameBtn" type="button" class="btn btn-secondary">
+            Retake Same Quiz
+          </button>
+          <button id="backToSetupBtn" type="button" class="btn btn-secondary">
+            New Exam Configuration
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Filter Bar -->
+      <div class="review-filter-bar">
+        <div class="review-filter-group" role="group" aria-label="Filter reviewed questions">
+          <button type="button" class="filter-tab active" data-review-filter="all">All Questions</button>
+          <button type="button" class="filter-tab" data-review-filter="incorrect">Incorrect Only</button>
+          <button type="button" class="filter-tab" data-review-filter="correct">Correct Only</button>
+          <button type="button" class="filter-tab" data-review-filter="flagged">Flagged</button>
+        </div>
+        <div class="review-expand-tools">
+          <button id="toggleAllRationalesBtn" type="button" class="btn btn-sm btn-secondary">
+            Hide Distractor Rationales
+          </button>
+        </div>
+      </div>
+
+      <!-- Per-Question Graded Review Cards -->
+      <div id="reviewCardsContainer" class="review-cards-container">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="submitModalTitle">Submit Quiz?</h2>
+        <button id="closeSubmitModalBtn" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="submitModalMessage"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelSubmitBtn" type="button" class="btn btn-secondary">Return to Quiz</button>
+        <button id="confirmSubmitBtn" type="button" class="btn btn-primary">Submit Quiz Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Logic -->
+  <script defer src="./app.js"></script>
+</body>
+</html>

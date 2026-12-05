@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "total_questions": 248,
+  "modules": [
+    {
+      "id": "week1",
+      "week": 1,
+      "title": "Data Foundations & Graphical Displays",
+      "subtitle": "Measurement levels, frequency tables, histograms, ogives, Pareto charts & R basics",
+      "file": "data/questions_week1.json",
+      "count": 24,
+      "type_counts": {
+        "multiple_choice": 12,
+        "true_false": 2,
+        "r_code": 5,
+        "numerical": 4,
+        "multiple_answers": 1
+      }
+    },
+    {
+      "id": "week2",
+      "week": 2,
+      "title": "Descriptive Statistics & Robust Analytics",
+      "subtitle": "Center, spread, Chebyshev, Empirical Rule, skewness, kurtosis, Wilcox trimmed/Winsorized & correlation",
+      "file": "data/questions_week2.json",
+      "count": 26,
+      "type_counts": {
+        "numerical": 10,
+        "multiple_choice": 11,
+        "r_code": 4,
+        "true_false": 1
+      }
+    },
+    {
+      "id": "week3",
+      "week": 3,
+      "title": "Probability, Bayes' Theorem & Discrete Distributions",
+      "subtitle": "Probability laws, counting, diachronic Bayes, Binomial, Poisson & Hypergeometric",
+      "file": "data/questions_week3.json",
+      "count": 26,
+      "type_counts": {
+        "multiple_choice": 10,
+        "numerical": 10,
+        "multiple_answers": 1,
+        "r_code": 4,
+        "true_false": 1
+      }
+    },
+    {
+      "id": "week4",
+      "week": 4,
+      "title": "Continuous & Sampling Distributions",
+      "subtitle": "Uniform, Normal, Exponential, continuity correction, Q-Q plots, CLT, FPC & Wilcox contaminated normal",
+      "file": "data/questions_week4.json",
+      "count": 26,
+      "type_counts": {
+        "multiple_choice": 12,
+        "numerical": 7,
+        "r_code": 4,
+        "true_false": 2,
+        "multiple_answers": 1
+      }
+    },
+    {
+      "id": "week5",
+      "week": 5,
+      "title": "Statistical Estimation & Robust Intervals",
+      "subtitle": "Mean/proportion/variance CIs, Wilson Score, sample size n, Wilcox 20% trimmed CI & bootstrap",
+      "file": "data/questions_week5.json",
+      "count": 26,
+      "type_counts": {
+        "multiple_choice": 13,
+        "numerical": 7,
+        "r_code": 4,
+        "true_false": 2
+      }
+    },
+    {
+      "id": "week6",
+      "week": 6,
+      "title": "Hypothesis Testing & Categorical Data",
+      "subtitle": "Type I/II errors, Power/OC curves, z/t/proportion/variance tests & Chi-Square GoF/Independence",
+      "file": "data/questions_week6.json",
+      "count": 26,
+      "type_counts": {
+        "multiple_choice": 12,
+        "numerical": 8,
+        "r_code": 4,
+        "multiple_answers": 1,
+        "true_false": 1
+      }
+    },
+    {
+      "id": "week7",
+      "week": 7,
+      "title": "Inferences About Two Populations",
+      "subtitle": "Two-sample z, pooled vs. Welch t-tests, matched pairs, two-proportion z & two-variance F-test",
+      "file": "data/questions_week7.json",
+      "count": 24,
+      "type_counts": {
+        "multiple_choice": 9,
+        "r_code": 5,
+        "numerical": 8,
+        "true_false": 2
+      }
+    },
+    {
+      "id": "week8",
+      "week": 8,
+      "title": "ANOVA & Simple Linear Regression",
+      "subtitle": "One-way/RBD/Two-way ANOVA, Tukey-Kramer, OLS regression, residuals, R² & LINE assumptions",
+      "file": "data/questions_week8.json",
+      "count": 24,
+      "type_counts": {
+        "multiple_choice": 12,
+        "numerical": 7,
+        "r_code": 3,
+        "multiple_answers": 1,
+        "true_false": 1
+      }
+    },
+    {
+      "id": "week9",
+      "week": 9,
+      "title": "Regression Inference, Diagnostics & Multiple Regression",
+      "subtitle": "Slope t/CI, CI vs. PI, Wilcox 5 distorting features, rlm(), Adjusted R², dummies, VIF & log10",
+      "file": "data/questions_week9.json",
+      "count": 26,
+      "type_counts": {
+        "multiple_choice": 12,
+        "numerical": 7,
+        "r_code": 5,
+        "multiple_answers": 1,
+        "true_false": 1
+      }
+    },
+    {
+      "id": "final",
+      "week": 10,
+      "title": "Official Practice Final Exam",
+      "subtitle": "20 cumulative multiple-choice questions from PracticeFinalExam.pdf with full rationales",
+      "file": "data/questions_final.json",
+      "count": 20,
+      "type_counts": {
+        "multiple_choice": 20
+      }
+    }
+  ]
+}
