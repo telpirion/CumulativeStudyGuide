@@ -24,6 +24,7 @@ statistical foundations and their application in R. Each module includes:
 ### Quick Links to Rendered Study Guides
 
 - 📝 [**Canvas-Style Interactive Practice Exam (Web App)**](https://telpirion.github.io/CumulativeStudyGuide/practice-exam/) — Client-side Canvas quiz simulator with 248 questions (Weeks 1–9 & Practice Final), Exam/Practice modes, KaTeX math, R verification code, and `localStorage` persistence
+- 🧭 [**Exam Decision Notes & Formula Router (`ExamDecisionNotes.md`)**](ExamDecisionNotes.md) — Fast open-notes lookup sheet mapping test question clues to the exact equation, distribution, sensitivity rule, and weekly study guide (Weeks 1–9)
 - 📘 [**Week 1 Study Guide (HTML)**](guides/Week1.html) — Introduction to Statistics & Charts and Graphs
 - 📘 [**Week 2 Study Guide (HTML)**](guides/Week2.html) — Descriptive Statistics & Modern Robust Analytics
 - 📓 [**Week 2 Practice & Exercises (Jupyter Notebook)**](https://colab.research.google.com/github/telpirion/CumulativeStudyGuide/blob/main/Week2.ipynb) — 41 Chapter 3 review questions with full mathematical solutions and 6 applied R exercises
@@ -55,6 +56,7 @@ CumulativeStudyGuide/
 ├── _quarto.yml               # Quarto configuration (routes preview/render output to guides/)
 ├── AGENTS.md                 # Repository coding and notebook instructions
 ├── CumulativeStudyGuide.code-workspace
+├── ExamDecisionNotes.md      # Fast open-notes decision guide mapping clues to equations & weekly guides
 ├── data/                     # Datasets for exercises and practical demonstrations
 │   ├── geyser.csv            # Old Faithful Geyser eruption intervals (WEEK1 & WEEK2)
 │   ├── home_prices.csv       # Home attributes and selling prices

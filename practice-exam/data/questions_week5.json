@@ -132,7 +132,7 @@
       {
         "id": "d",
         "text": "$t_{0.05, 17} = 1.740$",
-        "rationale": "Incorrect: Uses a one-tailed $\\alpha = 0.05$ critical value (`qt(0.95, 17)`) instead of a two-sided $95\\%$ CI ($\u0007lpha/2 = 0.025$)."
+        "rationale": "Incorrect: Uses a one-tailed $\\alpha = 0.05$ critical value (`qt(0.95, 17)`) instead of a two-sided $95\\%$ CI ($\\alpha/2 = 0.025$)."
       }
     ],
     "correct_option_id": "b",
